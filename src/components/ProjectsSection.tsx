@@ -23,18 +23,21 @@ export const ProjectsSection: React.FC = () => {
       className="pt-16 md:pt-20 pb-28 md:pb-36 bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="max-w-3xl mb-8 md:mb-10">
-          <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
-            Featured Projects
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-semibold text-[#111111] tracking-tight mt-2">
-            Selected Engineering Work
-          </h2>
-          <p className="text-base text-slate-600 leading-relaxed font-sans mt-4">
+        {/* Section Header — asymmetric editorial: big serif heading low-left, intro top-right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
+          <div className="lg:col-span-5 reveal">
+            <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
+              Featured Projects
+            </span>
+
+            <h2 className="text-5xl sm:text-6xl font-semibold text-[#111111] tracking-tight mt-2">
+              Selected Engineering Work
+            </h2>
+          </div>
+          <p className="lg:col-span-7 text-base sm:text-lg text-slate-600 leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             Applied technical research and engineering projects specializing in
             biomedical computer vision, statistical time-series forecasting,
-            healthcare & applied machine learning, and embedded IoT systems.
+            healthcare &amp; applied machine learning, and embedded IoT systems.
           </p>
         </div>
 
@@ -42,12 +45,12 @@ export const ProjectsSection: React.FC = () => {
             and each expanded panel spans the full row width right after its card */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: Thesis Project */}
-            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-[60%] opacity-90"
+                  className="project-visual w-[60%] opacity-90"
                 >
                   <circle
                     cx="100"
@@ -104,12 +107,12 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 2: Time Series */}
-            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
-              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "28px", "--tilt": "-1.5deg", "--reveal-delay": "80ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-[60%] opacity-90"
+                  className="project-visual w-[60%] opacity-90"
                 >
                   <line
                     x1="20"
@@ -189,12 +192,12 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 3: Water Level Monitoring System (IoT) */}
-            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
-              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "14px", "--reveal-delay": "160ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#E9F1BE] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-[60%] opacity-90"
+                  className="project-visual w-[60%] opacity-90"
                 >
                   {/* tank outline */}
                   <rect
@@ -648,12 +651,12 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 4: TaskToDo (Web App / Logic & Firebase) */}
-            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
-              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "240ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#EDE7F3] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-[60%] opacity-90"
+                  className="project-visual w-[60%] opacity-90"
                 >
                   {/* checklist card */}
                   <rect
@@ -716,12 +719,12 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 5: Cervical Precancer Lesion Classification (LAB × CatBoost) */}
-            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "28px", "--reveal-delay": "320ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-[60%] opacity-90"
+                  className="project-visual w-[60%] opacity-90"
                 >
                   {/* a-b chromaticity plane with three class clusters */}
                   <line x1="20" y1="70" x2="180" y2="70" stroke="#1e293b" strokeWidth="1" />
@@ -793,12 +796,12 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 6: Diabetes Readmission Prediction (XGBoost × Random Forest) */}
-            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
-              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "14px", "--reveal-delay": "400ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-[60%] opacity-90"
+                  className="project-visual w-[60%] opacity-90"
                 >
                   {/* two overlapping ROC-style curves */}
                   <line x1="30" y1="115" x2="180" y2="115" stroke="#1e293b" strokeWidth="1" />
@@ -1210,12 +1213,12 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 7: Poultry Disease Classification (CNN × ResNet50) */}
-            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
-              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "480ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#E9F1BE] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-[60%] opacity-90"
+                  className="project-visual w-[60%] opacity-90"
                 >
                   {/* stylized conv-net layers */}
                   <rect x="25" y="35" width="18" height="70" rx="2" fill="rgba(163,230,53,0.12)" stroke="#a3e635" strokeWidth="1" />

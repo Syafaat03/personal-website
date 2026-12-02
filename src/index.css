@@ -64,6 +64,146 @@
 }
 
 /* =====================================================
+   Motion — Canva-inspired, subtle only
+   Scroll-reveal + hero entrance + hover lift/tilt.
+   All transforms are driven by CSS custom properties
+   (--offset / --tilt / --reveal-delay) so staggered
+   and tilted cards keep their offset after revealing.
+   ===================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient-drift {
+  0% { background-position: 0% 40%; }
+  100% { background-position: 100% 60%; }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Hero entrance (above the fold, runs on load, staggered via --hero-delay) */
+.hero-anim {
+  opacity: 0;
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+/* Slow peach-gradient drift on the hero banner / contact footer */
+.hero-gradient {
+  background-size: 180% 180%;
+  animation: gradient-drift 14s ease-in-out infinite alternate;
+}
+
+/* Hero photo: slightly tilted, breaks the banner edge; straightens on hover */
+.hero-photo {
+  transform: rotate(-1.5deg);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.hero-photo:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.015);
+}
+
+.float-soft {
+  animation: float-soft 5s ease-in-out infinite;
+}
+
+/* Scroll-reveal: fade + rise; --offset keeps a card's staggered
+   vertical position, --tilt keeps a card's rotation after revealing */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) rotate(var(--tilt, 0deg));
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(var(--offset, 0px)) rotate(var(--tilt, 0deg));
+}
+
+/* Hover lift for cards (revealed or not) */
+.card-lift {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.3s ease;
+}
+.reveal.is-visible.card-lift:hover {
+  transform: translateY(calc(var(--offset, 0px) - 6px)) rotate(var(--tilt, 0deg));
+  box-shadow: 0 18px 36px -18px rgba(17, 17, 17, 0.25);
+}
+.card-lift:hover {
+  box-shadow: 0 18px 36px -18px rgba(17, 17, 17, 0.25);
+}
+
+/* Project card artwork zooms gently on card hover */
+.project-visual {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .project-visual {
+  transform: scale(1.08) rotate(-1deg);
+}
+
+/* Buttons: lift + grow slightly on hover, press down on click */
+.btn-lift {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.btn-lift:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 24px -10px rgba(17, 17, 17, 0.35);
+}
+.btn-lift:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Nav links: orange underline slides in from the left */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 2px;
+  width: 100%;
+  background: #f08a2e;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Skill badges: pale yellow-green highlight on hover (template Services row) */
+.skill-badge:hover {
+  background: #e9f1be;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .hero-anim {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-gradient,
+  .float-soft {
+    animation: none !important;
+  }
+}
+
+/* =====================================================
    Print styles — fallback for manual browser print
    (Ctrl/Cmd+P). The in-app "Download PDF" button no
    longer uses window.print(); it renders via

@@ -38,24 +38,24 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-28 md:py-36 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
+      className="hero-gradient py-28 md:py-36 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Section Header */}
         <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
           Connect
         </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight mt-2 mb-4">
+        <h2 className="reveal text-5xl sm:text-6xl md:text-7xl font-semibold text-[#111111] tracking-tight mt-2 mb-4">
           Get in Touch
         </h2>
 
-        <p className="text-base sm:text-lg text-slate-700 font-sans max-w-lg mx-auto mb-12 leading-relaxed">
+        <p className="reveal text-base sm:text-lg text-slate-700 font-sans max-w-lg mx-auto mb-12 leading-relaxed" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
           Open for AI &amp; Computer Vision research, data analytics, and
           software engineering opportunities.
         </p>
 
         {/* Action Center */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-white border border-black/10 max-w-lg mx-auto mb-16 space-y-5 shadow-2xl">
+        <div className="reveal card-lift p-8 sm:p-10 rounded-3xl bg-white border border-black/10 max-w-lg mx-auto mb-16 space-y-5 shadow-2xl" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>
           {/* Email row with Copy & Send */}
           <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-black/10">
             <span className="font-sans text-xs sm:text-sm text-slate-800 truncate px-1">
@@ -65,7 +65,7 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleCopyEmail}
-                className="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-200 text-slate-800 text-xs font-sans font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+                className="btn-lift px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-200 text-slate-800 text-xs font-sans font-medium flex items-center gap-1.5 transition-all cursor-pointer"
                 title="Copy email"
               >
                 {copied ? (
@@ -78,7 +78,7 @@ export const ContactSection: React.FC = () => {
 
               <a
                 href={`mailto:${contact.email}`}
-                className="px-3.5 py-1.5 rounded-lg bg-black hover:bg-[#2a2a2a] text-white text-xs font-sans font-semibold flex items-center gap-1 transition-all"
+                className="btn-lift px-3.5 py-1.5 rounded-lg bg-black hover:bg-[#2a2a2a] text-white text-xs font-sans font-semibold flex items-center gap-1 transition-all"
               >
                 <span>Mail</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

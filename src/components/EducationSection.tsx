@@ -18,15 +18,18 @@ export const EducationSection: React.FC = () => {
       className="pt-16 md:pt-20 pb-28 md:pb-36 bg-[#EDE7F3]/60"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8 md:mb-10">
-          <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
-            Credentials
-          </span>
-          <h2 className="text-4xl sm:text-5xl font-semibold text-[#111111] tracking-tight mt-2">
-            Education &amp; Credentials
-          </h2>
-          <p className="text-base text-slate-600 leading-relaxed font-sans mt-4">
+        {/* Section Header — asymmetric editorial: big serif heading low-left, intro top-right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
+          <div className="lg:col-span-5 reveal">
+            <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
+              Credentials
+            </span>
+
+            <h2 className="text-5xl sm:text-6xl font-semibold text-[#111111] tracking-tight mt-2">
+              Education &amp; Credentials
+            </h2>
+          </div>
+          <p className="lg:col-span-7 text-base sm:text-lg text-slate-600 leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             Academic degree, professional network certifications, specialized
             AI and automation training, and scientific publications.
           </p>
@@ -34,13 +37,14 @@ export const EducationSection: React.FC = () => {
 
         {/* Credential cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {educationAndCertifications.map((item) => {
+          {educationAndCertifications.map((item, idx) => {
             const Icon = iconMap[item.type] || Award;
 
             return (
               <div
                 key={item.id}
-                className="p-6 rounded-[24px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col justify-between"
+                className="reveal card-lift p-6 rounded-[24px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col justify-between"
+                style={{ "--offset": idx % 4 === 1 ? "16px" : idx % 4 === 2 ? "32px" : idx % 4 === 3 ? "16px" : "0px", "--reveal-delay": `${(idx % 4) * 80}ms` } as React.CSSProperties}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

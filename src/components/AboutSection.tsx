@@ -29,30 +29,32 @@ export const AboutSection: React.FC = () => {
       className="pt-16 md:pt-20 pb-28 md:pb-36 bg-[#FDEBD7]/60"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8 md:mb-10">
-          <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
-            About Me
-          </span>
+        {/* Section Header — asymmetric editorial: big serif heading low-left, intro top-right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
+          <div className="lg:col-span-5 reveal">
+            <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
+              About Me
+            </span>
 
-          <h2 className="text-4xl sm:text-5xl font-semibold text-[#111111] tracking-tight mt-2">
-            AI, Data &amp; Computer Systems
-          </h2>
-
-          <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-sans mt-6">
+            <h2 className="text-5xl sm:text-6xl font-semibold text-[#111111] tracking-tight mt-2">
+              AI, Data &amp; Computer Systems
+            </h2>
+          </div>
+          <p className="lg:col-span-7 text-base sm:text-lg text-slate-600 leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             {about.paragraph}
           </p>
         </div>
 
         {/* Focus Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pillars.map((pillar) => {
+          {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
 
             return (
               <div
                 key={pillar.title}
-                className="p-6 rounded-[24px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col justify-between"
+                className="reveal card-lift p-6 rounded-[24px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col justify-between"
+                style={{ "--offset": idx === 1 ? "24px" : idx === 2 ? "12px" : "0px", "--reveal-delay": `${idx * 90}ms` } as React.CSSProperties}
               >
                 <div>
                   {/* Pillar Header */}

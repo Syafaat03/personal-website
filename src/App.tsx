@@ -8,9 +8,11 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { EducationSection } from './components/EducationSection';
 import { ContactSection } from './components/ContactSection';
 import { ResumeModal } from './components/ResumeModal';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
+  useScrollReveal();
 
   return (
     <div className="min-h-screen bg-white text-[#111111] relative selection:bg-[#F08A2E] selection:text-white font-sans overflow-x-hidden">

@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             className="flex items-center gap-2 group cursor-pointer"
             id="nav-logo"
           >
-            <div className="w-8 h-8 rounded-lg bg-black/10 flex items-center justify-center text-[#B45309] font-bold text-sm">
+            <div className="w-8 h-8 rounded-lg bg-black/10 flex items-center justify-center text-[#B45309] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               S
             </div>
             <span className="font-sans font-bold text-sm text-[#111111] tracking-tight group-hover:text-[#B45309] transition-colors">
@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                   e.preventDefault();
                   scrollTo(link.href);
                 }}
-                className="hover:text-[#111111] transition-colors py-1 cursor-pointer"
+                className="nav-link hover:text-[#111111] transition-colors py-1 cursor-pointer"
               >
                 {link.label}
               </a>
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
             <button
               onClick={onOpenResume}
-              className="px-4 py-2 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-sans font-semibold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md shadow-black/10 cursor-pointer"
+              className="btn-lift px-4 py-2 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-sans font-semibold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md shadow-black/10 cursor-pointer"
               id="nav-resume-btn"
             >
               <Download className="w-3.5 h-3.5" />

@@ -29,19 +29,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
       className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[24px] bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A] px-6 py-10 sm:px-10 md:px-14 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="hero-gradient rounded-[24px] bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A] px-6 py-10 sm:px-10 md:px-14 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-6">
 
             {/* Availability */}
-            <div className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
+            <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-slate-700" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse shadow-sm shadow-emerald-400/50" />
               <span>Open to opportunities</span>
             </div>
 
             {/* Main Heading */}
-            <div>
+            <div className="hero-anim" style={{ "--hero-delay": "120ms" } as React.CSSProperties}>
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#111111] leading-[1.05]">
                 {hero.fullName}
               </h1>
@@ -52,7 +52,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
 
             {/* Bio */}
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl font-sans">
+            <p className="hero-anim text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl font-sans" style={{ "--hero-delay": "240ms" } as React.CSSProperties}>
               Computer Systems graduate from{" "}
               <span className="text-[#111111] font-medium">
                 Universitas Sriwijaya
@@ -64,19 +64,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </p>
 
             {/* Location */}
-            <div className="flex items-center gap-2 text-sm text-slate-600 font-sans">
+            <div className="hero-anim flex items-center gap-2 text-sm text-slate-600 font-sans" style={{ "--hero-delay": "340ms" } as React.CSSProperties}>
               <MapPin className="w-4 h-4 text-slate-600" />
               <span>Palembang, Sumatera Selatan</span>
             </div>
 
             {/* Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="hero-anim flex flex-wrap items-center gap-4 pt-2" style={{ "--hero-delay": "420ms" } as React.CSSProperties}>
 
               {/* Download CV */}
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="px-6 py-3 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs uppercase tracking-wider flex items-center gap-2.5 transition-all shadow-lg shadow-black/10 cursor-pointer"
+                className="btn-lift px-6 py-3 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs uppercase tracking-wider flex items-center gap-2.5 transition-all shadow-lg shadow-black/10 cursor-pointer"
                 id="hero-btn-download-cv"
               >
                 <Download className="w-4 h-4" />
@@ -87,7 +87,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <button
                 type="button"
                 onClick={() => scrollToSection("#contact")}
-                className="px-6 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-800 hover:text-[#111111] font-medium text-sm flex items-center gap-2 transition-all cursor-pointer"
+                className="btn-lift px-6 py-3 rounded-full bg-white hover:bg-slate-200 text-slate-800 hover:text-[#111111] font-medium text-sm flex items-center gap-2 transition-all cursor-pointer"
                 id="hero-btn-contact-me"
               >
                 <Mail className="w-4 h-4 text-slate-600" />
@@ -97,7 +97,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-5 pt-3 text-sm text-slate-600 font-sans">
+            <div className="hero-anim flex items-center gap-5 pt-3 text-sm text-slate-600 font-sans" style={{ "--hero-delay": "520ms" } as React.CSSProperties}>
 
               <a
                 href={hero.actions.github}
@@ -125,11 +125,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </div>
 
           {/* Right Column */}
-          <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
+          <div className="hero-anim lg:col-span-5 flex flex-col items-center lg:items-end" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
             <div className="w-full max-w-[340px] space-y-4">
 
               {/* Photo */}
-              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[3/4] w-full shadow-xl shadow-black/10">
+              <div className="hero-photo relative overflow-hidden rounded-3xl bg-white aspect-[3/4] w-full shadow-xl shadow-black/10">
                 <img
                   src="/images/syafaat_photo.jpg"
                   alt={`${hero.fullName}, S.Kom`}
@@ -140,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
               {/* Degree Badge */}
               <div className="flex justify-center">
-                <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 shadow-md">
+                <div className="float-soft inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 shadow-md">
 
                   <div className="w-2 h-2 rounded-full bg-[#F08A2E] animate-pulse" />
 
