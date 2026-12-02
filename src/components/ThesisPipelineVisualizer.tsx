@@ -136,20 +136,20 @@ export const ThesisPipelineVisualizer: React.FC<
   ];
 
   return (
-    <div className="rounded-2xl bg-[#0E131B] border border-cyan-500/20 overflow-hidden shadow-2xl font-sans">
+    <div className="rounded-[24px] bg-white border border-black/10 overflow-hidden shadow-2xl font-sans">
       {/* Header Banner */}
-      <div className="p-4 sm:p-5 bg-gradient-to-r from-[#0C1220] to-[#0E131B] border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 bg-gradient-to-r from-[#FDEBD7] to-[#DCEAF7] border-b border-black/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-400 font-semibold text-xs">
+            <span className="px-2 py-0.5 rounded-md bg-[#FDEBD7] text-[#B45309] font-semibold text-xs">
               Research Pipeline Architecture
             </span>
             <span className="text-slate-500 text-xs">•</span>
-            <span className="text-slate-400 text-xs">
+            <span className="text-slate-600 text-xs">
               Cervical Colposcopy Specimen Case
             </span>
           </div>
-          <h4 className="text-base sm:text-lg font-bold text-[#F1F5F9]">
+          <h4 className="text-base sm:text-lg font-bold text-[#111111]">
             YOLO Seg → Prompt Generation → SAM 2 / SAM 3 → Metrics Evaluation
           </h4>
         </div>
@@ -157,7 +157,7 @@ export const ThesisPipelineVisualizer: React.FC<
         {onClose && (
           <button
             onClick={onClose}
-            className="self-end md:self-center px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+            className="self-end md:self-center px-3 py-1.5 rounded-lg bg-black/10 hover:bg-slate-200 text-slate-700 hover:text-[#111111] border border-black/20 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
             <span>Hide Visualizer</span>
@@ -166,7 +166,7 @@ export const ThesisPipelineVisualizer: React.FC<
       </div>
 
       {/* 4-Step Interactive Pipeline Navigator */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-1 p-2 bg-[#060910] border-b border-slate-800 text-xs">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-1 p-2 bg-white border-b border-black/10 text-xs">
         {pipelineSteps.map((step, index) => {
           const Icon = step.icon;
           const isActive = activeStep === index;
@@ -176,29 +176,29 @@ export const ThesisPipelineVisualizer: React.FC<
               onClick={() => setActiveStep(index)}
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 relative ${
                 isActive
-                  ? "bg-cyan-600/15 border-cyan-500 text-cyan-300 shadow-md shadow-blue-600/10"
-                  : "bg-[#0C1220]/80 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                  ? "bg-black/15 border-black/20 text-[#B45309] shadow-md shadow-blue-600/10"
+                  : "bg-white/90 border-black/10 text-slate-600 hover:border-black/20 hover:text-slate-800"
               }`}
             >
               <div className="flex items-center justify-between">
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
                     isActive
-                      ? "bg-cyan-500 text-white"
-                      : "bg-slate-800 text-slate-400"
+                      ? "bg-[#F08A2E] text-[#111111]"
+                      : "bg-slate-200 text-slate-600"
                   }`}
                 >
                   STEP {step.number}
                 </span>
                 <Icon
-                  className={`w-4 h-4 ${isActive ? "text-cyan-400" : "text-slate-500"}`}
+                  className={`w-4 h-4 ${isActive ? "text-[#B45309]" : "text-slate-500"}`}
                 />
               </div>
               <div>
-                <div className="text-xs sm:text-sm font-bold text-[#F1F5F9] truncate">
+                <div className="text-xs sm:text-sm font-bold text-[#111111] truncate">
                   {step.title}
                 </div>
-                <div className="text-[10px] text-slate-400 truncate">
+                <div className="text-[10px] text-slate-600 truncate">
                   {step.subtitle}
                 </div>
               </div>
@@ -208,12 +208,12 @@ export const ThesisPipelineVisualizer: React.FC<
       </div>
 
       {/* Step Context / Summary Bar */}
-      <div className="p-3.5 sm:p-4 bg-[#0C1220]/70 border-b border-slate-800/80 flex items-start gap-3">
-        <div className="p-1.5 rounded bg-cyan-500/10 text-cyan-400 shrink-0 mt-0.5">
+      <div className="p-3.5 sm:p-4 bg-white/70 border-b border-black/10 flex items-start gap-3">
+        <div className="p-1.5 rounded bg-[#FDEBD7] text-[#B45309] shrink-0 mt-0.5">
           <Info className="w-4 h-4" />
         </div>
-        <div className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans flex-1">
-          <span className="font-semibold text-cyan-400">
+        <div className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans flex-1">
+          <span className="font-semibold text-[#B45309]">
             {pipelineSteps[activeStep].badge}:{" "}
           </span>
           {pipelineSteps[activeStep].summary}
@@ -226,7 +226,7 @@ export const ThesisPipelineVisualizer: React.FC<
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Specimen Visual Canvas */}
             <div className="lg:col-span-7 flex flex-col items-center">
-              <div className="relative w-full max-w-[420px] aspect-square rounded-2xl bg-[#03060C] border border-slate-800 p-3 shadow-inner flex items-center justify-center overflow-hidden">
+              <div className="relative w-full max-w-[420px] aspect-square rounded-[24px] bg-[#FDEBD7] border border-black/10 p-3 shadow-inner flex items-center justify-center overflow-hidden">
                 <svg
                   viewBox="0 0 400 400"
                   className="w-full h-full rounded-xl"
@@ -334,7 +334,7 @@ export const ThesisPipelineVisualizer: React.FC<
                   />
                 </svg>
 
-                <div className="absolute top-4 left-4 px-2.5 py-1 rounded bg-[#060910]/90 border border-slate-800 text-[11px] text-cyan-400 font-medium">
+                <div className="absolute top-4 left-4 px-2.5 py-1 rounded bg-white/90 border border-black/10 text-[11px] text-[#B45309] font-medium">
                   Step 1: YOLO Segmentation
                 </div>
               </div>
@@ -342,11 +342,11 @@ export const ThesisPipelineVisualizer: React.FC<
 
             {/* Step 1 Specs */}
             <div className="lg:col-span-5 space-y-4 font-sans">
-              <div className="p-4 rounded-xl bg-[#0C1220] border border-slate-800 space-y-3">
-                <div className="text-xs text-cyan-400 font-bold uppercase tracking-wider">
+              <div className="p-4 rounded-xl bg-white border border-black/10 space-y-3">
+                <div className="text-xs text-[#B45309] font-bold uppercase tracking-wider">
                   Initial Localization Characteristics
                 </div>
-                <div className="space-y-2 text-xs text-slate-300">
+                <div className="space-y-2 text-xs text-slate-700">
                   <p className="">
                     The YOLOv11-seg detector generates rapid candidate region
                     localization. While robust at predicting bounding box
@@ -356,31 +356,31 @@ export const ThesisPipelineVisualizer: React.FC<
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 space-y-2 text-xs">
-                  <div className="flex justify-between text-slate-400">
+                <div className="pt-3 border-t border-black/10 space-y-2 text-xs">
+                  <div className="flex justify-between text-slate-600">
                     <span>Detector Architecture:</span>
-                    <span className="text-slate-200">YOLOv11-seg</span>
+                    <span className="text-slate-800">YOLOv11-seg</span>
                   </div>
-                  <div className="flex justify-between text-slate-400">
+                  <div className="flex justify-between text-slate-600">
                     <span>Lesion Area Detected:</span>
-                    <span className="text-cyan-400 font-bold">
+                    <span className="text-[#B45309] font-bold">
                       43,657 px² (LARGE)
                     </span>
                   </div>
-                  <div className="flex justify-between text-slate-400">
+                  <div className="flex justify-between text-slate-600">
                     <span>Confidence Score:</span>
-                    <span className="text-emerald-400 font-bold">0.94</span>
+                    <span className="text-emerald-700 font-bold">0.94</span>
                   </div>
-                  <div className="flex justify-between text-slate-400">
+                  <div className="flex justify-between text-slate-600">
                     <span>Baseline IoU / Dice:</span>
-                    <span className="text-slate-200">0.4602 / 0.6303</span>
+                    <span className="text-slate-800">0.4602 / 0.6303</span>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={() => setActiveStep(1)}
-                className="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <span>Proceed to Step 2: Prompt Generation</span>
                 <ChevronRight className="w-4 h-4" />
@@ -401,8 +401,8 @@ export const ThesisPipelineVisualizer: React.FC<
                 onClick={() => setPromptSubStage(idx)}
                 className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                   promptSubStage === idx
-                    ? "bg-cyan-600/15 border-cyan-500 text-cyan-300 shadow-md shadow-blue-600/10"
-                    : "bg-[#0C1220] border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                    ? "bg-black/15 border-black/20 text-[#B45309] shadow-md shadow-blue-600/10"
+                    : "bg-white border-black/10 text-slate-600 hover:border-black/20 hover:text-slate-800"
                 }`}
               >
                 <div className="text-[10px] opacity-70">2.{stg.id}</div>
@@ -416,7 +416,7 @@ export const ThesisPipelineVisualizer: React.FC<
           {/* Canvas Simulation */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 flex flex-col items-center">
-              <div className="relative w-full max-w-[420px] aspect-square rounded-2xl bg-[#03060C] border border-slate-800 p-3 shadow-inner flex items-center justify-center overflow-hidden">
+              <div className="relative w-full max-w-[420px] aspect-square rounded-[24px] bg-[#FDEBD7] border border-black/10 p-3 shadow-inner flex items-center justify-center overflow-hidden">
                 <svg
                   viewBox="0 0 400 400"
                   className="w-full h-full rounded-xl"
@@ -726,7 +726,7 @@ export const ThesisPipelineVisualizer: React.FC<
                   />
                 </svg>
 
-                <div className="absolute top-4 left-4 px-2.5 py-1 rounded bg-[#060910]/90 border border-slate-800 text-[11px] text-cyan-400 font-medium">
+                <div className="absolute top-4 left-4 px-2.5 py-1 rounded bg-white/90 border border-black/10 text-[11px] text-[#B45309] font-medium">
                   Sub-step 2.{promptSubStage + 1}
                 </div>
               </div>
@@ -738,11 +738,11 @@ export const ThesisPipelineVisualizer: React.FC<
                   onClick={() =>
                     setPromptSubStage(Math.max(0, promptSubStage - 1))
                   }
-                  className="px-3 py-1 rounded bg-[#0C1220] border border-slate-800 text-xs text-slate-300 disabled:opacity-30 hover:text-cyan-400 cursor-pointer"
+                  className="px-3 py-1 rounded bg-white border border-black/10 text-xs text-slate-700 disabled:opacity-30 hover:text-[#B45309] cursor-pointer"
                 >
                   ← Prev
                 </button>
-                <span className="text-xs text-slate-400">
+                <span className="text-xs text-slate-600">
                   {promptSubStage + 1} of 8
                 </span>
                 <button
@@ -750,7 +750,7 @@ export const ThesisPipelineVisualizer: React.FC<
                   onClick={() =>
                     setPromptSubStage(Math.min(7, promptSubStage + 1))
                   }
-                  className="px-3 py-1 rounded bg-cyan-600 text-xs font-semibold text-white disabled:opacity-30 hover:bg-cyan-500 cursor-pointer"
+                  className="px-3 py-1 rounded bg-black text-xs font-semibold text-white disabled:opacity-30 hover:bg-[#2a2a2a] cursor-pointer"
                 >
                   Next →
                 </button>
@@ -759,46 +759,46 @@ export const ThesisPipelineVisualizer: React.FC<
 
             {/* Prompt details & Legend */}
             <div className="lg:col-span-5 space-y-4 font-sans">
-              <div className="p-4 rounded-xl bg-[#0C1220] border border-slate-800 space-y-2">
-                <div className="text-xs text-cyan-400 font-bold uppercase">
+              <div className="p-4 rounded-xl bg-white border border-black/10 space-y-2">
+                <div className="text-xs text-[#B45309] font-bold uppercase">
                   {promptStages[promptSubStage].name}
                 </div>
-                <p className="text-xs text-slate-200 leading-relaxed">
+                <p className="text-xs text-slate-800 leading-relaxed">
                   {promptStages[promptSubStage].desc}
                 </p>
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+                <div className="pt-2 border-t border-black/10 text-[11px] text-slate-600">
                   {promptStages[promptSubStage].stats}
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#0C1220] border border-slate-800 space-y-2 text-xs">
-                <div className="text-[11px] text-slate-400 uppercase tracking-wider pb-1 border-b border-slate-800 font-semibold">
+              <div className="p-4 rounded-xl bg-white border border-black/10 space-y-2 text-xs">
+                <div className="text-[11px] text-slate-600 uppercase tracking-wider pb-1 border-b border-black/10 font-semibold">
                   Prompt Point Schema
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-[11px]">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#F97316]" />
-                    <span className="text-slate-300">Centroid (pos)</span>
+                    <span className="text-slate-700">Centroid (pos)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]" />
-                    <span className="text-slate-300">Contour inward (pos)</span>
+                    <span className="text-slate-700">Contour inward (pos)</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#A855F7]" />
-                    <span className="text-slate-300">
+                    <span className="text-slate-700">
                       Interior eroded (pos)
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
-                    <span className="text-slate-300">Boundary neg</span>
+                    <span className="text-slate-700">Boundary neg</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#38BDF8]" />
-                    <span className="text-slate-300">Far neg</span>
+                    <span className="text-slate-700">Far neg</span>
                   </div>
-                  <div className="flex items-center gap-2 font-bold text-emerald-400">
+                  <div className="flex items-center gap-2 font-bold text-emerald-700">
                     <span>Total: 13 Pos · 7 Neg</span>
                   </div>
                 </div>
@@ -806,7 +806,7 @@ export const ThesisPipelineVisualizer: React.FC<
 
               <button
                 onClick={() => setActiveStep(2)}
-                className="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <span>Proceed to Step 3: SAM 2 / SAM 3</span>
                 <ChevronRight className="w-4 h-4" />
@@ -819,7 +819,7 @@ export const ThesisPipelineVisualizer: React.FC<
       {/* ================= STEP 3: SAM 2 / SAM 3 ================= */}
       {activeStep === 2 && (
         <div className="p-4 sm:p-6 space-y-6 font-sans">
-          <div className="text-xs text-slate-300 leading-relaxed max-w-2xl">
+          <div className="text-xs text-slate-700 leading-relaxed max-w-2xl">
             SAM 2 and SAM 3 process the identical prompt coordinate set (13
             positive, 7 negative points) in a zero-shot inference pipeline.
             Below is the comparative mask prediction delineation:
@@ -827,11 +827,11 @@ export const ThesisPipelineVisualizer: React.FC<
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Ground Truth */}
-            <div className="p-4 rounded-xl bg-[#0C1220] border border-slate-800 space-y-3 text-center">
-              <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">
+            <div className="p-4 rounded-xl bg-white border border-black/10 space-y-3 text-center">
+              <div className="text-xs text-slate-600 uppercase tracking-wider font-semibold">
                 Reference Ground Truth
               </div>
-              <div className="w-full aspect-square rounded-lg bg-[#060910] border border-slate-800 flex items-center justify-center p-2">
+              <div className="w-full aspect-square rounded-lg bg-white border border-black/10 flex items-center justify-center p-2">
                 <svg viewBox="0 0 200 200" className="w-full h-full">
                   <circle cx="100" cy="100" r="85" fill="#3B0F18" />
                   <path
@@ -843,22 +843,22 @@ export const ThesisPipelineVisualizer: React.FC<
                   />
                 </svg>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 Manual Pathologist Annotation
               </div>
             </div>
 
             {/* SAM 2 (Champion) */}
-            <div className="p-4 rounded-xl bg-[#0C1220] border border-emerald-500/50 space-y-3 text-center shadow-lg shadow-emerald-500/10">
+            <div className="p-4 rounded-xl bg-white border border-emerald-500/50 space-y-3 text-center shadow-lg shadow-emerald-500/10">
               <div className="flex items-center justify-center gap-2">
-                <span className="text-xs text-emerald-400 uppercase tracking-wider font-bold">
+                <span className="text-xs text-emerald-700 uppercase tracking-wider font-bold">
                   YOLO + SAM 2 Contour
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[10px] text-emerald-400 font-bold">
+                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[10px] text-emerald-700 font-bold">
                   ★ BEST (IoU: 0.4959)
                 </span>
               </div>
-              <div className="w-full aspect-square rounded-lg bg-[#060910] border border-emerald-500/30 flex items-center justify-center p-2">
+              <div className="w-full aspect-square rounded-lg bg-white border border-emerald-500/30 flex items-center justify-center p-2">
                 <svg viewBox="0 0 200 200" className="w-full h-full">
                   <circle cx="100" cy="100" r="85" fill="#3B0F18" />
                   <path
@@ -870,22 +870,22 @@ export const ThesisPipelineVisualizer: React.FC<
                   />
                 </svg>
               </div>
-              <div className="text-[11px] text-emerald-400 font-semibold">
+              <div className="text-[11px] text-emerald-700 font-semibold">
                 Dice: 0.6630 · Highest Precision Contour
               </div>
             </div>
 
             {/* SAM 3 */}
-            <div className="p-4 rounded-xl bg-[#0C1220] border border-slate-800 space-y-3 text-center">
+            <div className="p-4 rounded-xl bg-white border border-black/10 space-y-3 text-center">
               <div className="flex items-center justify-center gap-2">
-                <span className="text-xs text-cyan-400 uppercase tracking-wider font-semibold">
+                <span className="text-xs text-[#B45309] uppercase tracking-wider font-semibold">
                   YOLO + SAM 3 Contour
                 </span>
-                <span className="px-1.5 py-0.5 rounded bg-cyan-500/10 text-[10px] text-cyan-400 font-medium">
+                <span className="px-1.5 py-0.5 rounded bg-[#FDEBD7] text-[10px] text-[#B45309] font-medium">
                   IoU: 0.4591
                 </span>
               </div>
-              <div className="w-full aspect-square rounded-lg bg-[#060910] border border-slate-800 flex items-center justify-center p-2">
+              <div className="w-full aspect-square rounded-lg bg-white border border-black/10 flex items-center justify-center p-2">
                 <svg viewBox="0 0 200 200" className="w-full h-full">
                   <circle cx="100" cy="100" r="85" fill="#3B0F18" />
                   <path
@@ -897,7 +897,7 @@ export const ThesisPipelineVisualizer: React.FC<
                   />
                 </svg>
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-slate-600">
                 Dice: 0.6294 · Comparative Run
               </div>
             </div>
@@ -906,7 +906,7 @@ export const ThesisPipelineVisualizer: React.FC<
           <div className="flex justify-end pt-2">
             <button
               onClick={() => setActiveStep(3)}
-              className="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer"
             >
               <span>Proceed to Step 4: Metrics Evaluation</span>
               <ChevronRight className="w-4 h-4" />
@@ -918,11 +918,11 @@ export const ThesisPipelineVisualizer: React.FC<
       {/* ================= STEP 4: METRICS EVALUATION ================= */}
       {activeStep === 3 && (
         <div className="p-4 sm:p-6 space-y-6 font-sans">
-          <div className="text-xs text-slate-300 leading-relaxed max-w-2xl">
+          <div className="text-xs text-slate-700 leading-relaxed max-w-2xl">
             Quantitative benchmark comparison against expert Pathologist Ground
             Truth across the two thesis metrics:{" "}
-            <strong className="text-cyan-400">IoU</strong> and{" "}
-            <strong className="text-cyan-400">
+            <strong className="text-[#B45309]">IoU</strong> and{" "}
+            <strong className="text-[#B45309]">
               Dice Similarity Coefficient
             </strong>
             .
@@ -932,7 +932,7 @@ export const ThesisPipelineVisualizer: React.FC<
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-800 text-slate-400 text-[11px] uppercase">
+                <tr className="border-b border-black/10 text-slate-600 text-[11px] uppercase">
                   <th className="py-2.5 px-3">Method</th>
                   <th className="py-2.5 px-3 text-right">IoU</th>
                   <th className="py-2.5 px-3 text-right">Dice</th>
@@ -940,23 +940,23 @@ export const ThesisPipelineVisualizer: React.FC<
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60">
-                <tr className="hover:bg-slate-800/30 transition-colors">
+                <tr className="hover:bg-slate-200/30 transition-colors">
                   <td className="py-3 px-3">
-                    <div className="font-semibold text-slate-300">
+                    <div className="font-semibold text-slate-700">
                       YOLO Only
                     </div>
                     <div className="text-[10px] text-[#94A3B8]">
                       Baseline localization bounding box detection
                     </div>
                   </td>
-                  <td className="py-3 px-3 text-right font-bold text-slate-200">
+                  <td className="py-3 px-3 text-right font-bold text-slate-800">
                     0.4602
                   </td>
-                  <td className="py-3 px-3 text-right font-bold text-slate-200">
+                  <td className="py-3 px-3 text-right font-bold text-slate-800">
                     0.6303
                   </td>
                   <td className="py-3 px-3 text-center">
-                    <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px]">
                       Baseline
                     </span>
                   </td>
@@ -964,7 +964,7 @@ export const ThesisPipelineVisualizer: React.FC<
 
                 <tr className="hover:bg-emerald-950/20 bg-emerald-950/10 transition-colors border-l-2 border-emerald-500">
                   <td className="py-3 px-3">
-                    <div className="font-bold text-emerald-400 flex items-center gap-1.5">
+                    <div className="font-bold text-emerald-700 flex items-center gap-1.5">
                       <span>YOLO + SAM2 Contour</span>
                       <span className="px-1.5 py-0.2 text-[9px] rounded bg-emerald-500/20 text-emerald-300">
                         BEST
@@ -974,36 +974,36 @@ export const ThesisPipelineVisualizer: React.FC<
                       SAM 2 adaptive contour prompt methodology
                     </div>
                   </td>
-                  <td className="py-3 px-3 text-right font-bold text-emerald-400 text-sm">
+                  <td className="py-3 px-3 text-right font-bold text-emerald-700 text-sm">
                     0.4959
                   </td>
-                  <td className="py-3 px-3 text-right font-bold text-emerald-400 text-sm">
+                  <td className="py-3 px-3 text-right font-bold text-emerald-700 text-sm">
                     0.6630
                   </td>
                   <td className="py-3 px-3 text-center">
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 font-bold text-[11px]">
                       ★ Highest Score
                     </span>
                   </td>
                 </tr>
 
-                <tr className="hover:bg-slate-800/30 transition-colors">
+                <tr className="hover:bg-slate-200/30 transition-colors">
                   <td className="py-3 px-3">
-                    <div className="font-semibold text-slate-300">
+                    <div className="font-semibold text-slate-700">
                       YOLO + SAM3 Contour
                     </div>
                     <div className="text-[10px] text-[#94A3B8]">
                       SAM 3 adaptive contour prompt methodology
                     </div>
                   </td>
-                  <td className="py-3 px-3 text-right text-slate-300">
+                  <td className="py-3 px-3 text-right text-slate-700">
                     0.4591
                   </td>
-                  <td className="py-3 px-3 text-right text-slate-300">
+                  <td className="py-3 px-3 text-right text-slate-700">
                     0.6294
                   </td>
                   <td className="py-3 px-3 text-center">
-                    <span className="px-2 py-0.5 rounded bg-slate-800/80 text-slate-400 text-[10px]">
+                    <span className="px-2 py-0.5 rounded bg-black/10 text-slate-600 text-[10px]">
                       Comparative
                     </span>
                   </td>
@@ -1013,10 +1013,10 @@ export const ThesisPipelineVisualizer: React.FC<
           </div>
 
           {/* Summary takeaway */}
-          <div className="p-4 rounded-xl bg-[#0C1220] border border-slate-800 flex items-start gap-3">
-            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-            <div className="text-xs text-slate-300 leading-relaxed">
-              <strong className="text-[#F1F5F9]">
+          <div className="p-4 rounded-xl bg-white border border-black/10 flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+            <div className="text-xs text-slate-700 leading-relaxed">
+              <strong className="text-[#111111]">
                 Thesis Research Finding:{" "}
               </strong>
               The <strong>YOLO + SAM2 Contour</strong> methodology demonstrates

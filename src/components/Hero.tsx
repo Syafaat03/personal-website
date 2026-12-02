@@ -26,35 +26,35 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section
       id="hero"
-      className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden"
+      className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="rounded-[24px] bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A] px-6 py-10 sm:px-10 md:px-14 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-6">
 
             {/* Availability */}
-            <div className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-300">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400/50" />
+            <div className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse shadow-sm shadow-emerald-400/50" />
               <span>Open to opportunities</span>
             </div>
 
             {/* Main Heading */}
             <div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-sans leading-tight">
+              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#111111] leading-[1.05]">
                 {hero.fullName}
               </h1>
 
-              <h2 className="text-xl sm:text-2xl font-bold text-cyan-500 mt-2 font-sans">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#B45309] mt-2 font-sans">
                 AI &amp; Computer Vision | Computer Systems Graduate
               </h2>
             </div>
 
             {/* Bio */}
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl font-sans">
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl font-sans">
               Computer Systems graduate from{" "}
-              <span className="text-white font-medium">
+              <span className="text-[#111111] font-medium">
                 Universitas Sriwijaya
               </span>{" "}
               with experience in artificial intelligence, computer vision,
@@ -64,8 +64,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </p>
 
             {/* Location */}
-            <div className="flex items-center gap-2 text-sm text-slate-400 font-sans">
-              <MapPin className="w-4 h-4 text-slate-400" />
+            <div className="flex items-center gap-2 text-sm text-slate-600 font-sans">
+              <MapPin className="w-4 h-4 text-slate-600" />
               <span>Palembang, Sumatera Selatan</span>
             </div>
 
@@ -76,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm flex items-center gap-2.5 transition-all shadow-lg shadow-blue-600/25 cursor-pointer"
+                className="px-6 py-3 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs uppercase tracking-wider flex items-center gap-2.5 transition-all shadow-lg shadow-black/10 cursor-pointer"
                 id="hero-btn-download-cv"
               >
                 <Download className="w-4 h-4" />
@@ -87,23 +87,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <button
                 type="button"
                 onClick={() => scrollToSection("#contact")}
-                className="px-6 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-white font-medium text-sm flex items-center gap-2 transition-all cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-800 hover:text-[#111111] font-medium text-sm flex items-center gap-2 transition-all cursor-pointer"
                 id="hero-btn-contact-me"
               >
-                <Mail className="w-4 h-4 text-slate-400" />
+                <Mail className="w-4 h-4 text-slate-600" />
                 <span>Contact Me</span>
               </button>
 
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-5 pt-3 text-sm text-slate-400 font-sans">
+            <div className="flex items-center gap-5 pt-3 text-sm text-slate-600 font-sans">
 
               <a
                 href={hero.actions.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-white transition-colors"
+                className="flex items-center gap-2 hover:text-[#111111] transition-colors"
               >
                 <Github className="w-4 h-4" />
                 <span>GitHub</span>
@@ -115,9 +115,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href={hero.actions.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-cyan-400 transition-colors"
+                className="flex items-center gap-2 hover:text-[#B45309] transition-colors"
               >
-                <Linkedin className="w-4 h-4 text-cyan-500" />
+                <Linkedin className="w-4 h-4 text-[#B45309]" />
                 <span>LinkedIn</span>
               </a>
 
@@ -129,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             <div className="w-full max-w-[340px] space-y-4">
 
               {/* Photo */}
-              <div className="relative overflow-hidden rounded-3xl bg-[#0C1220] aspect-[3/4] w-full shadow-2xl shadow-black/50">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[3/4] w-full shadow-xl shadow-black/10">
                 <img
                   src="/images/syafaat_photo.jpg"
                   alt={`${hero.fullName}, S.Kom`}
@@ -140,11 +140,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
               {/* Degree Badge */}
               <div className="flex justify-center">
-                <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0C1220]/80 shadow-md">
+                <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 shadow-md">
 
-                  <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-[#F08A2E] animate-pulse" />
 
-                  <span className="text-sm font-bold text-white tracking-wide font-sans">
+                  <span className="text-sm font-bold text-[#111111] tracking-wide font-sans">
                     S.Kom
                   </span>
 
@@ -152,7 +152,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                     •
                   </span>
 
-                  <span className="text-xs text-slate-400 font-sans">
+                  <span className="text-xs text-slate-600 font-sans">
                     UNSRI
                   </span>
 

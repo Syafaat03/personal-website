@@ -20,18 +20,18 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="pt-16 md:pt-20 pb-28 md:pb-36 border-t border-slate-800/40"
+      className="pt-16 md:pt-20 pb-28 md:pb-36 bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-8 md:mb-10">
-          <span className="text-xs font-semibold text-cyan-400 tracking-wider uppercase font-mono">
+          <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
             Featured Projects
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+          <h2 className="text-4xl sm:text-5xl font-semibold text-[#111111] tracking-tight mt-2">
             Selected Engineering Work
           </h2>
-          <p className="text-base text-slate-400 leading-relaxed font-sans mt-4">
+          <p className="text-base text-slate-600 leading-relaxed font-sans mt-4">
             Applied technical research and engineering projects specializing in
             biomedical computer vision, statistical time-series forecasting,
             healthcare & applied machine learning, and embedded IoT systems.
@@ -42,8 +42,8 @@ export const ProjectsSection: React.FC = () => {
             and each expanded panel spans the full row width right after its card */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 1: Thesis Project */}
-            <div className="col-span-1 border border-slate-800/80 rounded-xl bg-[#090E18] overflow-hidden flex flex-col transition-colors duration-200 hover:border-slate-700">
-              <div className="h-32 bg-[#03060C] border-b border-slate-800/80 relative flex items-center justify-center">
+            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -65,38 +65,38 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-white leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
                   title={p1.title}
                 >
                   {p1.title}
                 </h3>
-                <div className="text-xs text-slate-400 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
                   {p1.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-cyan-400 font-bold">.4959</span>
+                    <span className="text-[#B45309] font-bold">.4959</span>
                     <span className="text-slate-500 ml-1">IoU</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-cyan-400 font-bold">.6630</span>
+                    <span className="text-[#B45309] font-bold">.6630</span>
                     <span className="text-slate-500 ml-1">Dice</span>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     YOLOv11-seg
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     SAM 2/3
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     PyTorch
                   </span>
                 </div>
                 <button
                   onClick={() => toggleDetail("p1")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-cyan-400 cursor-pointer text-left underline decoration-transparent hover:decoration-cyan-400 transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#B45309] cursor-pointer text-left underline decoration-transparent hover:decoration-[#B45309] transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -104,8 +104,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 2: Time Series */}
-            <div className="col-span-1 border border-slate-800/80 rounded-xl bg-[#090E18] overflow-hidden flex flex-col transition-colors duration-200 hover:border-slate-700">
-              <div className="h-32 bg-[#03060C] border-b border-slate-800/80 relative flex items-center justify-center">
+            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -153,35 +153,35 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-white leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
                   title={p2.title}
                 >
                   {p2.title}
                 </h3>
-                <div className="text-xs text-slate-400 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
                   {p2.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-amber-400 font-bold">2.45</span>
+                    <span className="text-amber-700 font-bold">2.45</span>
                     <span className="text-slate-500 ml-1">MAE</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-emerald-400 font-bold">13</span>
+                    <span className="text-emerald-700 font-bold">13</span>
                     <span className="text-slate-500 ml-1">Months</span>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     ARIMA
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     Holt-Winters
                   </span>
                 </div>
                 <button
                   onClick={() => toggleDetail("p2")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-amber-400 cursor-pointer text-left underline decoration-transparent hover:decoration-amber-400 transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-amber-700 cursor-pointer text-left underline decoration-transparent hover:decoration-amber-400 transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -189,8 +189,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 3: Water Level Monitoring System (IoT) */}
-            <div className="col-span-1 border border-slate-800/80 rounded-xl bg-[#090E18] overflow-hidden flex flex-col transition-colors duration-200 hover:border-slate-700">
-              <div className="h-32 bg-[#03060C] border-b border-slate-800/80 relative flex items-center justify-center">
+            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -242,42 +242,42 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-white leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
                   title={p3.title}
                 >
                   {p3.title}
                 </h3>
-                <div className="text-xs text-slate-400 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
                   {p3.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-emerald-400 font-bold">≤5%</span>
+                    <span className="text-emerald-700 font-bold">≤5%</span>
                     <span className="text-slate-500 ml-1">Alarm</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-emerald-400 font-bold">≥90%</span>
+                    <span className="text-emerald-700 font-bold">≥90%</span>
                     <span className="text-slate-500 ml-1">Cutoff</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-emerald-400 font-bold">3</span>
+                    <span className="text-emerald-700 font-bold">3</span>
                     <span className="text-slate-500 ml-1">Team</span>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     ESP32
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     HC-SR04
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     ThingsBoard
                   </span>
                 </div>
                 <button
                   onClick={() => toggleDetail("p3")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-emerald-400 cursor-pointer text-left underline decoration-transparent hover:decoration-emerald-400 transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-emerald-700 cursor-pointer text-left underline decoration-transparent hover:decoration-emerald-400 transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -286,22 +286,22 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Thesis) — spans the full grid row width */}
           {expandedId === "p1" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-slate-800/80 rounded-xl bg-[#0C1220] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
-                  <h4 className="font-bold text-lg text-white mb-2">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
                     {p1.title}
                   </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {p1.summary}
                   </p>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {p1.approach}
                   </p>
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-cyan-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-[#B45309] leading-none">
                       0.4959
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -309,7 +309,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-cyan-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-[#B45309] leading-none">
                       0.6630
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -320,67 +320,67 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   YOLO Detection
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   Prompt Generation
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   SAM 2/3 Segmentation
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   IoU/Dice Evaluation
                 </div>
               </div>
 
               <div className="flex flex-col gap-3 max-w-xl">
                 <div className="grid grid-cols-[180px_1fr_60px] items-center gap-4">
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-600">
                     YOLO Only (Baseline)
                   </div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-slate-600 rounded-full"
                       style={{ width: "46.02%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs text-slate-400 text-right">
+                  <div className="font-mono text-xs text-slate-600 text-right">
                     0.4602
                   </div>
                 </div>
                 <div className="grid grid-cols-[180px_1fr_60px] items-center gap-4">
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-600">
                     YOLO + SAM 3 (Contour)
                   </div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-slate-500 rounded-full"
                       style={{ width: "45.91%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs text-slate-400 text-right">
+                  <div className="font-mono text-xs text-slate-600 text-right">
                     0.4591
                   </div>
                 </div>
                 <div className="grid grid-cols-[180px_1fr_60px] items-center gap-4">
-                  <div className="text-xs font-bold text-white">
+                  <div className="text-xs font-bold text-[#111111]">
                     YOLO + SAM 2 (Contour)
                   </div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-cyan-400 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.3)]"
+                      className="h-full bg-[#F08A2E] rounded-full shadow-none"
                       style={{ width: "49.59%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs font-bold text-cyan-400 text-right">
+                  <div className="font-mono text-xs font-bold text-[#B45309] text-right">
                     0.4959
                   </div>
                 </div>
@@ -388,7 +388,7 @@ export const ProjectsSection: React.FC = () => {
 
               <button
                 onClick={() => setExpandedId(null)}
-                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-400 cursor-pointer underline hover:text-slate-300 transition-colors"
+                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
               >
                 Close details
               </button>
@@ -397,22 +397,22 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Time Series) — spans the full grid row width */}
           {expandedId === "p2" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-slate-800/80 rounded-xl bg-[#0C1220] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
-                  <h4 className="font-bold text-lg text-white mb-2">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
                     {p2.title}
                   </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {p2.summary}
                   </p>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {p2.approach}
                   </p>
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-amber-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-amber-700 leading-none">
                       2.45
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -420,7 +420,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-emerald-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-emerald-700 leading-none">
                       13
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -431,31 +431,31 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   Data Preparation
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   ADF Stationarity Test
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   ARIMA & Holt-Winters Fitting
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   MAE / RMSE Evaluation
                 </div>
               </div>
 
               <div className="flex flex-col gap-4 max-w-xl">
-                <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/40">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       Customer_Count
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -463,7 +463,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-cyan-400">
+                    <div className="font-mono text-sm font-bold text-[#B45309]">
                       MAE 2.45
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -472,9 +472,9 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/40">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       Reconnect
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -482,7 +482,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-amber-400">
+                    <div className="font-mono text-sm font-bold text-amber-700">
                       MAE 46.00
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -493,7 +493,7 @@ export const ProjectsSection: React.FC = () => {
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       New_Connections
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -501,7 +501,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-cyan-400">
+                    <div className="font-mono text-sm font-bold text-[#B45309]">
                       MAE 139.50
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -513,7 +513,7 @@ export const ProjectsSection: React.FC = () => {
 
               <button
                 onClick={() => setExpandedId(null)}
-                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-400 cursor-pointer underline hover:text-slate-300 transition-colors"
+                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
               >
                 Close details
               </button>
@@ -522,22 +522,22 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Water Level Monitoring) — spans the full grid row width */}
           {expandedId === "p3" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-slate-800/80 rounded-xl bg-[#0C1220] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
-                  <h4 className="font-bold text-lg text-white mb-2">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
                     {p3.title}
                   </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {p3.summary}
                   </p>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {p3.approach}
                   </p>
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-emerald-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-emerald-700 leading-none">
                       ≤5%
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -545,7 +545,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-emerald-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-emerald-700 leading-none">
                       ≥90%
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -553,7 +553,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-emerald-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-emerald-700 leading-none">
                       3
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -564,31 +564,31 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   Ultrasonic Sensing
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   ESP32 Processing
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   Relay/Buzzer Actuation
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   ThingsBoard Dashboard
                 </div>
               </div>
 
               <div className="flex flex-col gap-4 max-w-xl">
-                <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/40">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       Critical Low (≤5%)
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -596,7 +596,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-emerald-400">
+                    <div className="font-mono text-sm font-bold text-emerald-700">
                       PUMP: ON
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -605,9 +605,9 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/40">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       Normal Range (&gt;5% – &lt;90%)
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -615,7 +615,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-slate-300">
+                    <div className="font-mono text-sm font-bold text-slate-700">
                       ALARM: OFF
                     </div>
                   </div>
@@ -623,7 +623,7 @@ export const ProjectsSection: React.FC = () => {
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       Overflow Risk (≥90%)
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -631,7 +631,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-amber-400">
+                    <div className="font-mono text-sm font-bold text-amber-700">
                       PUMP: OFF
                     </div>
                   </div>
@@ -640,7 +640,7 @@ export const ProjectsSection: React.FC = () => {
 
               <button
                 onClick={() => setExpandedId(null)}
-                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-400 cursor-pointer underline hover:text-slate-300 transition-colors"
+                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
               >
                 Close details
               </button>
@@ -648,8 +648,8 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 4: TaskToDo (Web App / Logic & Firebase) */}
-            <div className="col-span-1 border border-slate-800/80 rounded-xl bg-[#090E18] overflow-hidden flex flex-col transition-colors duration-200 hover:border-slate-700">
-              <div className="h-32 bg-[#03060C] border-b border-slate-800/80 relative flex items-center justify-center">
+            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -681,34 +681,34 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-white leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
                   title={p4.title}
                 >
                   {p4.title}
                 </h3>
-                <div className="text-xs text-slate-400 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
                   {p4.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-violet-400 font-bold">4</span>
+                    <span className="text-violet-700 font-bold">4</span>
                     <span className="text-slate-500 ml-1">Team</span>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     Firebase
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     Task Logic
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     Deployment
                   </span>
                 </div>
                 <button
                   onClick={() => toggleDetail("p4")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-violet-400 cursor-pointer text-left underline decoration-transparent hover:decoration-violet-400 transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-violet-700 cursor-pointer text-left underline decoration-transparent hover:decoration-violet-400 transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -716,8 +716,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 5: Cervical Precancer Lesion Classification (LAB × CatBoost) */}
-            <div className="col-span-1 border border-slate-800/80 rounded-xl bg-[#090E18] overflow-hidden flex flex-col transition-colors duration-200 hover:border-slate-700">
-              <div className="h-32 bg-[#03060C] border-b border-slate-800/80 relative flex items-center justify-center">
+            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -750,42 +750,42 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-white leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
                   title={p5.title}
                 >
                   {p5.title}
                 </h3>
-                <div className="text-xs text-slate-400 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
                   {p5.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-rose-400 font-bold">5</span>
+                    <span className="text-rose-700 font-bold">5</span>
                     <span className="text-slate-500 ml-1">Team</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-rose-400 font-bold">Lead</span>
+                    <span className="text-rose-700 font-bold">Lead</span>
                     <span className="text-slate-500 ml-1">Role</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-rose-400 font-bold">44%</span>
+                    <span className="text-rose-700 font-bold">44%</span>
                     <span className="text-slate-500 ml-1">Test</span>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     CatBoost
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     LAB Color Space
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     Feature Engineering
                   </span>
                 </div>
                 <button
                   onClick={() => toggleDetail("p5")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-rose-400 cursor-pointer text-left underline decoration-transparent hover:decoration-rose-400 transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-rose-700 cursor-pointer text-left underline decoration-transparent hover:decoration-rose-400 transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -793,8 +793,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 6: Diabetes Readmission Prediction (XGBoost × Random Forest) */}
-            <div className="col-span-1 border border-slate-800/80 rounded-xl bg-[#090E18] overflow-hidden flex flex-col transition-colors duration-200 hover:border-slate-700">
-              <div className="h-32 bg-[#03060C] border-b border-slate-800/80 relative flex items-center justify-center">
+            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -821,17 +821,17 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-white leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
                   title={p6.title}
                 >
                   {p6.title}
                 </h3>
-                <div className="text-xs text-slate-400 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
                   {p6.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-sky-400 font-bold">64.7%</span>
+                    <span className="text-sky-700 font-bold">64.7%</span>
                     <span className="text-slate-500 ml-1">XGB Acc</span>
                   </span>
                   <span className="font-mono text-xs">
@@ -840,19 +840,19 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     XGBoost
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     Random Forest
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     SMOTE
                   </span>
                 </div>
                 <button
                   onClick={() => toggleDetail("p6")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-sky-400 cursor-pointer text-left underline decoration-transparent hover:decoration-sky-400 transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-sky-700 cursor-pointer text-left underline decoration-transparent hover:decoration-sky-400 transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -861,22 +861,22 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (TaskToDo) — spans the full grid row width */}
           {expandedId === "p4" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-slate-800/80 rounded-xl bg-[#0C1220] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
-                  <h4 className="font-bold text-lg text-white mb-2">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
                     {p4.title}
                   </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {p4.summary}
                   </p>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {p4.approach}
                   </p>
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-violet-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-violet-700 leading-none">
                       4
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -887,28 +887,28 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Login & Auth
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Task Dashboard
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Task Checklist
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Schedule Import
                 </div>
               </div>
 
-              <p className="text-sm text-slate-400 leading-relaxed max-w-xl mb-6">
+              <p className="text-sm text-slate-600 leading-relaxed max-w-xl mb-6">
                 {p4.result}
               </p>
 
@@ -917,7 +917,7 @@ export const ProjectsSection: React.FC = () => {
                   href={p4.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-violet-500/10 hover:bg-violet-500/20 text-violet-400 border border-violet-500/20 rounded-lg text-sm font-medium transition-colors mb-6"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-violet-500/10 hover:bg-violet-500/20 text-violet-700 border border-violet-500/20 rounded-lg text-sm font-medium transition-colors mb-6"
                 >
                   <ExternalLink className="w-4 h-4" />
                   Visit Web App
@@ -927,7 +927,7 @@ export const ProjectsSection: React.FC = () => {
               <div className="pt-2">
                 <button
                   onClick={() => setExpandedId(null)}
-                  className="bg-transparent border-none p-0 text-xs text-slate-400 cursor-pointer underline hover:text-slate-300 transition-colors"
+                  className="bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
                 >
                   Close details
                 </button>
@@ -937,22 +937,22 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Cervical Precancer Lesion Classification) — spans the full grid row width */}
           {expandedId === "p5" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-slate-800/80 rounded-xl bg-[#0C1220] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
-                  <h4 className="font-bold text-lg text-white mb-2">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
                     {p5.title}
                   </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {p5.summary}
                   </p>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {p5.approach}
                   </p>
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-rose-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-rose-700 leading-none">
                       5
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -960,7 +960,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-rose-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-rose-700 leading-none">
                       Lead
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -968,7 +968,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-slate-300 leading-none">
+                    <div className="font-mono text-3xl font-bold text-slate-700 leading-none">
                       44%
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -979,23 +979,23 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   RGB → LAB Conversion
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   Luminance Normalization
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   40-Feature Extraction
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   CatBoost Classification
                 </div>
               </div>
@@ -1003,38 +1003,38 @@ export const ProjectsSection: React.FC = () => {
               {/* Train / Valid / Test accuracy comparison bars */}
               <div className="flex flex-col gap-3 max-w-xl mb-8">
                 <div className="grid grid-cols-[100px_1fr_50px] items-center gap-4">
-                  <div className="text-xs text-slate-400">Train (n=93)</div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="text-xs text-slate-600">Train (n=93)</div>
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-slate-500 rounded-full"
                       style={{ width: "97%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs text-slate-400 text-right">
+                  <div className="font-mono text-xs text-slate-600 text-right">
                     97%
                   </div>
                 </div>
                 <div className="grid grid-cols-[100px_1fr_50px] items-center gap-4">
-                  <div className="text-xs text-slate-400">Valid (n=24)</div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="text-xs text-slate-600">Valid (n=24)</div>
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-amber-400 rounded-full"
+                      className="h-full bg-amber-500 rounded-full"
                       style={{ width: "71%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs text-amber-400 text-right">
+                  <div className="font-mono text-xs text-amber-700 text-right">
                     71%
                   </div>
                 </div>
                 <div className="grid grid-cols-[100px_1fr_50px] items-center gap-4">
-                  <div className="text-xs font-bold text-white">Test (n=34)</div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="text-xs font-bold text-[#111111]">Test (n=34)</div>
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-rose-400 rounded-full shadow-[0_0_10px_rgba(251,113,133,0.3)]"
+                      className="h-full bg-rose-500 rounded-full shadow-[0_0_10px_rgba(251,113,133,0.3)]"
                       style={{ width: "44%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs font-bold text-rose-400 text-right">
+                  <div className="font-mono text-xs font-bold text-rose-700 text-right">
                     44%
                   </div>
                 </div>
@@ -1042,15 +1042,15 @@ export const ProjectsSection: React.FC = () => {
 
               {/* Per-class feature-extraction accuracy */}
               <div className="flex flex-col gap-4 max-w-xl">
-                <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/40">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
                   <div>
-                    <div className="text-sm font-bold text-white">Milky</div>
+                    <div className="text-sm font-bold text-[#111111]">Milky</div>
                     <div className="text-xs text-slate-500 mt-0.5">
                       Most homogeneous, easiest to separate
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-rose-400">
+                    <div className="font-mono text-sm font-bold text-rose-700">
                       66.65%
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -1059,15 +1059,15 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/40">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
                   <div>
-                    <div className="text-sm font-bold text-white">Opaque</div>
+                    <div className="text-sm font-bold text-[#111111]">Opaque</div>
                     <div className="text-xs text-slate-500 mt-0.5">
                       Moderate texture/intensity variation
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-amber-400">
+                    <div className="font-mono text-sm font-bold text-amber-700">
                       61.47%
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -1078,7 +1078,7 @@ export const ProjectsSection: React.FC = () => {
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       Transparent
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -1086,7 +1086,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-slate-300">
+                    <div className="font-mono text-sm font-bold text-slate-700">
                       59.57%
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -1098,7 +1098,7 @@ export const ProjectsSection: React.FC = () => {
 
               <button
                 onClick={() => setExpandedId(null)}
-                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-400 cursor-pointer underline hover:text-slate-300 transition-colors"
+                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
               >
                 Close details
               </button>
@@ -1107,22 +1107,22 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Diabetes Readmission) — spans the full grid row width */}
           {expandedId === "p6" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-slate-800/80 rounded-xl bg-[#0C1220] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
-                  <h4 className="font-bold text-lg text-white mb-2">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
                     {p6.title}
                   </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {p6.summary}
                   </p>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {p6.approach}
                   </p>
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-sky-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-sky-700 leading-none">
                       64.7%
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -1141,37 +1141,37 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   EDA & Imputation
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   SMOTE Balancing
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   GridSearchCV Tuning
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0" />{" "}
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   Metric Evaluation
                 </div>
               </div>
 
               <div className="flex flex-col gap-4 max-w-xl">
-                <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-800/40">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
                   <div>
-                    <div className="text-sm font-bold text-white">XGBoost</div>
+                    <div className="text-sm font-bold text-[#111111]">XGBoost</div>
                     <div className="text-xs text-slate-500 mt-0.5">
                       200 estimators, depth 6 — best F1 & recall
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-sky-400">
+                    <div className="font-mono text-sm font-bold text-sky-700">
                       Acc 64.7%
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -1182,7 +1182,7 @@ export const ProjectsSection: React.FC = () => {
 
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-bold text-white">
+                    <div className="text-sm font-bold text-[#111111]">
                       Random Forest
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
@@ -1202,7 +1202,7 @@ export const ProjectsSection: React.FC = () => {
 
               <button
                 onClick={() => setExpandedId(null)}
-                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-400 cursor-pointer underline hover:text-slate-300 transition-colors"
+                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
               >
                 Close details
               </button>
@@ -1210,8 +1210,8 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 7: Poultry Disease Classification (CNN × ResNet50) */}
-            <div className="col-span-1 border border-slate-800/80 rounded-xl bg-[#090E18] overflow-hidden flex flex-col transition-colors duration-200 hover:border-slate-700">
-              <div className="h-32 bg-[#03060C] border-b border-slate-800/80 relative flex items-center justify-center">
+            <div className="col-span-1 border border-black/10 rounded-xl bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1236,12 +1236,12 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-white leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
                   title={p7.title}
                 >
                   {p7.title}
                 </h3>
-                <div className="text-xs text-slate-400 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
                   {p7.summary}
                 </div>
                 <div className="flex gap-4">
@@ -1255,13 +1255,13 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     CNN
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     ResNet50
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-slate-800 rounded bg-[#03060C] text-slate-400">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
                     TensorFlow
                   </span>
                 </div>
@@ -1276,16 +1276,16 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Poultry Disease Classification) — spans the full grid row width */}
           {expandedId === "p7" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-slate-800/80 rounded-xl bg-[#0C1220] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
-                  <h4 className="font-bold text-lg text-white mb-2">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
                     {p7.title}
                   </h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
                     {p7.summary}
                   </p>
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {p7.approach}
                   </p>
                 </div>
@@ -1299,7 +1299,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-slate-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-slate-600 leading-none">
                       67.41%
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -1310,22 +1310,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   Resize & Normalize
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   80/10/10 Split
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   CNN / ResNet50 Training
                 </div>
                 <span className="text-slate-600">—</span>
-                <div className="flex items-center gap-2 text-slate-300 px-3 py-1.5 border border-slate-800 rounded-full bg-[#090E18]">
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   Confusion Matrix Analysis
                 </div>
@@ -1333,8 +1333,8 @@ export const ProjectsSection: React.FC = () => {
 
               <div className="flex flex-col gap-3 max-w-xl">
                 <div className="grid grid-cols-[110px_1fr_60px] items-center gap-4">
-                  <div className="text-xs font-bold text-white">CNN</div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="text-xs font-bold text-[#111111]">CNN</div>
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-lime-400 rounded-full shadow-[0_0_10px_rgba(163,230,53,0.3)]"
                       style={{ width: "90.09%" }}
@@ -1345,14 +1345,14 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                 </div>
                 <div className="grid grid-cols-[110px_1fr_60px] items-center gap-4">
-                  <div className="text-xs text-slate-400">ResNet50</div>
-                  <div className="h-2 bg-slate-800/80 rounded-full overflow-hidden">
+                  <div className="text-xs text-slate-600">ResNet50</div>
+                  <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-slate-500 rounded-full"
                       style={{ width: "67.41%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs text-slate-400 text-right">
+                  <div className="font-mono text-xs text-slate-600 text-right">
                     67.41%
                   </div>
                 </div>
@@ -1360,7 +1360,7 @@ export const ProjectsSection: React.FC = () => {
 
               <button
                 onClick={() => setExpandedId(null)}
-                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-400 cursor-pointer underline hover:text-slate-300 transition-colors"
+                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
               >
                 Close details
               </button>

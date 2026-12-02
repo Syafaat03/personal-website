@@ -219,19 +219,19 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
         }
       }}
     >
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-[#0C1220] border border-slate-800 rounded-xl shadow-2xl flex flex-col my-auto overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[92vh] bg-white border border-black/10 rounded-xl shadow-2xl flex flex-col my-auto overflow-hidden">
 
         {/* =====================================================
             MODAL HEADER
         ====================================================== */}
-        <div className="no-print flex items-center justify-between px-6 py-3.5 border-b border-slate-800 bg-[#060910]">
+        <div className="no-print flex items-center justify-between px-6 py-3.5 border-b border-black/10 bg-white">
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-cyan-400">
+            <span className="text-xs font-semibold text-[#B45309]">
               CURRICULUM VITAE
             </span>
 
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-slate-600">
               • Professional Resume
             </span>
           </div>
@@ -243,7 +243,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               type="button"
               onClick={handleDownloadPdf}
               disabled={isGenerating}
-              className="px-3.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+              className="px-3.5 py-1.5 rounded-lg bg-black hover:bg-[#2a2a2a] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
             >
               {isGenerating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -257,7 +257,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-[#0C1220] hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-white hover:bg-slate-200 text-slate-600 hover:text-[#111111] transition-colors cursor-pointer"
               aria-label="Close resume"
             >
               <X className="w-5 h-5" />

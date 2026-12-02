@@ -1,42 +1,66 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    /* Adapted Canva palette: warm peach, soft blue, pale yellow-green, lavender */
+    --peach: #fdebd7;
+    --peach-deep: #f08a2e;
+    --sky-pastel: #dceaf7;
+    --leaf-pastel: #e9f1be;
+    --lavender-pastel: #ede7f3;
+    --ink: #111111;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0B0F14;
-    color: #F1F5F9;
+    background-color: #ffffff;
+    color: #111111;
   }
 
-  h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
-    font-family: var(--font-sans);
+  /* Huge serif headings, Canva editorial style (h1/h2 only; card titles stay sans) */
+  h1,
+  h2,
+  h1.font-sans,
+  h2.font-sans {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .font-heading,
+  .font-display {
+    font-family: var(--font-display);
   }
 
   code, pre, .font-mono {
-    font-family: var(--font-sans);
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   }
 }
 
-/* Custom minimal technical scrollbar */
+/* Light minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0F14;
+  background: #f5f0e8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #d6c9b8;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #c4b39e;
 }
 
 /* =====================================================

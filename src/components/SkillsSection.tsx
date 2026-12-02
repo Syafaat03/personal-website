@@ -22,20 +22,20 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="pt-16 md:pt-20 pb-28 md:pb-36 border-t border-slate-800/40"
+      className="pt-16 md:pt-20 pb-28 md:pb-36 bg-[#DCEAF7]/60"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-8 md:mb-10">
-          <span className="text-xs font-semibold text-cyan-400 tracking-wider uppercase font-mono">
+          <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
             Expertise
           </span>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+          <h2 className="text-4xl sm:text-5xl font-semibold text-[#111111] tracking-tight mt-2">
             Skills &amp; Competencies
           </h2>
 
-          <p className="text-base text-slate-400 leading-relaxed font-sans mt-4">
+          <p className="text-base text-slate-600 leading-relaxed font-sans mt-4">
             A practical toolkit spanning artificial intelligence, data,
             computer systems, software, and collaborative problem-solving.
           </p>
@@ -49,17 +49,17 @@ export const SkillsSection: React.FC = () => {
             return (
               <div
                 key={category.title}
-                className={`p-6 rounded-2xl bg-[#090E18]/40 border border-slate-800/60 hover:border-slate-700/80 transition-all flex flex-col ${
+                className={`p-6 rounded-[24px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col ${
                   idx === 3 ? "lg:col-span-1" : ""
                 }`}
               >
                 {/* Category Header */}
-                <div className="flex items-center gap-3 mb-6 pb-3 border-b border-slate-800/40">
-                  <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <div className="flex items-center gap-3 mb-6 pb-3 border-b border-black/10">
+                  <div className="p-2 rounded-xl bg-[#FDEBD7] text-[#B45309]">
                     <Icon className="w-4 h-4" />
                   </div>
 
-                  <h3 className="text-sm font-bold text-white tracking-wide font-sans">
+                  <h3 className="text-sm font-bold text-[#111111] tracking-wide font-sans">
                     {category.title}
                   </h3>
                 </div>
@@ -74,8 +74,8 @@ export const SkillsSection: React.FC = () => {
                         key={skill}
                         className={`px-3 py-1.5 rounded-lg text-xs font-medium font-sans border transition-colors ${
                           isCore
-                            ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/20 shadow-[0_0_10px_rgba(34,211,238,0.05)]"
-                            : "bg-[#060910] text-slate-300 border-transparent hover:border-slate-800"
+                            ? "bg-[#FDEBD7] text-[#B45309] border-black/10 shadow-none"
+                            : "bg-white text-slate-700 border-transparent hover:border-black/10"
                         }`}
                       >
                         {skill}

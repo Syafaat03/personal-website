@@ -38,47 +38,47 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-28 md:py-36 border-t border-slate-800/40"
+      className="py-28 md:py-36 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Section Header */}
-        <span className="text-xs font-semibold text-cyan-400 tracking-wider uppercase font-mono">
+        <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
           Connect
         </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mt-2 mb-4">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight mt-2 mb-4">
           Get in Touch
         </h2>
 
-        <p className="text-base sm:text-lg text-slate-300 font-sans max-w-lg mx-auto mb-12 leading-relaxed">
+        <p className="text-base sm:text-lg text-slate-700 font-sans max-w-lg mx-auto mb-12 leading-relaxed">
           Open for AI &amp; Computer Vision research, data analytics, and
           software engineering opportunities.
         </p>
 
         {/* Action Center */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#090E18]/40 border border-slate-800/60 max-w-lg mx-auto mb-16 space-y-5 shadow-2xl">
+        <div className="p-8 sm:p-10 rounded-3xl bg-white border border-black/10 max-w-lg mx-auto mb-16 space-y-5 shadow-2xl">
           {/* Email row with Copy & Send */}
-          <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#060910] border border-slate-800/50">
-            <span className="font-sans text-xs sm:text-sm text-slate-200 truncate px-1">
+          <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-black/10">
+            <span className="font-sans text-xs sm:text-sm text-slate-800 truncate px-1">
               {contact.email}
             </span>
 
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleCopyEmail}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-200 text-slate-800 text-xs font-sans font-medium flex items-center gap-1.5 transition-all cursor-pointer"
                 title="Copy email"
               >
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-emerald-700" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-slate-400" />
+                  <Copy className="w-3.5 h-3.5 text-slate-600" />
                 )}
                 <span>{copied ? "Copied" : "Copy"}</span>
               </button>
 
               <a
                 href={`mailto:${contact.email}`}
-                className="px-3.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-sans font-semibold flex items-center gap-1 transition-all"
+                className="px-3.5 py-1.5 rounded-lg bg-black hover:bg-[#2a2a2a] text-white text-xs font-sans font-semibold flex items-center gap-1 transition-all"
               >
                 <span>Mail</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -92,9 +92,9 @@ export const ContactSection: React.FC = () => {
               href={contact.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="py-3 px-4 rounded-xl bg-[#060910] hover:bg-slate-800 text-slate-200 hover:text-white font-sans text-xs font-medium flex items-center justify-center gap-2 transition-all"
+              className="py-3 px-4 rounded-xl bg-white hover:bg-slate-200 text-slate-800 hover:text-[#111111] font-sans text-xs font-medium flex items-center justify-center gap-2 transition-all"
             >
-              <Linkedin className="w-4 h-4 text-cyan-400" />
+              <Linkedin className="w-4 h-4 text-[#B45309]" />
               <span>LinkedIn</span>
             </a>
 
@@ -102,7 +102,7 @@ export const ContactSection: React.FC = () => {
               href={contact.github}
               target="_blank"
               rel="noreferrer"
-              className="py-3 px-4 rounded-xl bg-[#060910] hover:bg-slate-800 text-slate-200 hover:text-white font-sans text-xs font-medium flex items-center justify-center gap-2 transition-all"
+              className="py-3 px-4 rounded-xl bg-white hover:bg-slate-200 text-slate-800 hover:text-[#111111] font-sans text-xs font-medium flex items-center justify-center gap-2 transition-all"
             >
               <Github className="w-4 h-4" />
               <span>GitHub</span>
@@ -111,12 +111,12 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Footer info */}
-        <div className="pt-8 border-t border-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-slate-500">
+        <div className="pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-slate-500">
           <span>
             © {new Date().getFullYear()} Syafaat Muhammad Bahril Huda, S.Kom.
             All rights reserved.
           </span>
-          <a href="#hero" className="hover:text-cyan-400 transition-colors">
+          <a href="#hero" className="hover:text-[#B45309] transition-colors">
             Back to Top ↑
           </a>
         </div>

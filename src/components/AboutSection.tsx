@@ -26,20 +26,20 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="pt-16 md:pt-20 pb-28 md:pb-36 border-t border-slate-800/40"
+      className="pt-16 md:pt-20 pb-28 md:pb-36 bg-[#FDEBD7]/60"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-8 md:mb-10">
-          <span className="text-xs font-semibold text-cyan-400 tracking-wider uppercase font-mono">
+          <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
             About Me
           </span>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">
+          <h2 className="text-4xl sm:text-5xl font-semibold text-[#111111] tracking-tight mt-2">
             AI, Data &amp; Computer Systems
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-sans mt-6">
+          <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-sans mt-6">
             {about.paragraph}
           </p>
         </div>
@@ -52,22 +52,22 @@ export const AboutSection: React.FC = () => {
             return (
               <div
                 key={pillar.title}
-                className="p-6 rounded-2xl bg-[#090E18]/40 border border-slate-800/60 hover:border-slate-700/80 transition-all flex flex-col justify-between"
+                className="p-6 rounded-[24px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col justify-between"
               >
                 <div>
                   {/* Pillar Header */}
-                  <div className="flex items-center gap-3 mb-6 pb-3 border-b border-slate-800/40">
-                    <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400">
+                  <div className="flex items-center gap-3 mb-6 pb-3 border-b border-black/10">
+                    <div className="p-2 rounded-xl bg-[#FDEBD7] text-[#B45309]">
                       <Icon className="w-4 h-4" />
                     </div>
 
-                    <h3 className="text-sm font-bold text-white tracking-wide font-sans">
+                    <h3 className="text-sm font-bold text-[#111111] tracking-wide font-sans">
                       {pillar.title}
                     </h3>
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>
