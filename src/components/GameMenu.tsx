@@ -33,12 +33,18 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * sphere, no Three.js.
  *
  * The orbit geometry: 5 items, STEP degrees apart, item radius
- * 210px from a centre on the left screen edge, so only the
- * compass's right half is visible. The orbit was shrunk 25%
- * (3 Dec 2026 final polish: was 600px wide / 280px radius) and
- * the content offset narrowed with it, so the outermost curve
- * sits 32-48px clear of the first letter of the name instead of
- * crowding it. Buttons sit at fixed screen angles; the compass
+ * 310px from a centre on the left screen edge, so only the
+ * compass's right half is visible. The disc was ENLARGED
+ * 3 Dec 2026 (user: "kompasnya aja yang besarin sampe menutupi
+ * yang hitam itu" — enlarge the compass itself until it covers
+ * the black area): 450px / 210px to 650px / 310px, centre still
+ * on the left edge, so the bigger disc covers the black empty
+ * area instead of leaving a large black space around it. The
+ * buttons moved outward with it (same 15px inset from the rim),
+ * and the Home hero's left padding grew with it (lg:pl-36) so
+ * the buttons clear the first letter of the name by ~30px
+ * instead of sitting on it. Buttons sit at fixed screen angles;
+ * the compass
  * case stays still behind them and only its rose + needle turn.
  * The compass is a soft disc (circular mask + radial edge fade), a
  * subtle accent that never competes with the main content. There is NO divider line between the
@@ -66,10 +72,12 @@ import { ArmillarySphere } from "./ArmillarySphere";
 const STEP = 22; // degrees between neighbouring items on the wheel:
   // widened 3 Dec 2026 (was 14 with 7 items) so the 5 main icons
   // are not crowded on the orbit arc
-const RADIUS = 210; // px from the wheel centre to each menu button
-  // (was 280; shrunk 25% in the 3 Dec 2026 final polish so the
-  // orbit is a subtle arc, not a wall, and clears the name by
-  // 32-48px together with the narrowed lg:pl-56 content offset)
+const RADIUS = 310; // px from the wheel centre to each menu button
+  // (was 210 on the 450px disc; enlarged 3 Dec 2026 when the disc
+  // grew to 650px, so the buttons stay on the new outer edge with
+  // the same 15px inset from the rim instead of being buried
+  // inside the bigger disc; the Home hero's left padding grew
+  // with it so the buttons still clear the name by ~30px)
 
 interface MenuItem {
   id: PageId;
@@ -136,9 +144,11 @@ export const GameMenu: React.FC<GameMenuProps> = ({
   return (
     <>
     {/* Desktop: the 3D brass compass, fixed on the left edge. The
-        wrapper is 450px wide, centred on the left screen edge
-        (left: -225px), so only its right half is visible. The
-        compass turns slowly in place; the buttons below are placed
+        wrapper is 650px wide, centred on the left screen edge
+        (left: -325px), so only its right half is visible — enlarged
+        3 Dec 2026 (was 450px) so it covers the black empty area
+        instead of leaving a large black space around it. The
+        compass case stays still; the buttons below are placed
         at FIXED screen positions on its outer edge and never move. */}
     <nav
       aria-label="Section menu"
@@ -146,7 +156,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
     >
       <div
         aria-hidden="true"
-        className="absolute left-[-225px] top-1/2 -mt-[225px] h-[450px] w-[450px]"
+        className="absolute left-[-325px] top-1/2 -mt-[325px] h-[650px] w-[650px]"
       >
         {/* Sharp pale cold-gold light (#FFF0D4) from the top-right of
             the sphere, almost no ambient light (AAA lighting,
