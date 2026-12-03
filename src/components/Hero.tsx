@@ -162,7 +162,9 @@ export const Hero: React.FC<HeroProps> = ({
       {/* ============ DESKTOP HERO (lg and up): 3 columns ============
           LEFT: the armillary sphere orbit menu (GameMenu.tsx).
           CENTRE: name + short tagline only, no buttons at all.
-          RIGHT: photo + the 4 selling stats beside it.
+          RIGHT: standalone portrait photo card, taller than the
+          centre text column, with the 4 selling stats in a small
+          glass card overlapping its bottom-left corner.
           Stats are factual counts only: 8 featured projects, 3
           experience roles, 10 credentials, GPA 3.81 (told by the
           user 3 Dec 2026). The thesis IoU 0.4959 / Dice 0.6630
@@ -224,182 +226,163 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          {/* Right: ONE WIDE CARD (3 Dec 2026, user request:
-              "card atribut itu terapkan ke card foto atau jadiin
-              satu saja cardnya tapi lebar, terus potong aja atas
-              kepala saya yang sisa itu jadi ga kek persegi panjang
-              gitu"): the photo and the Attributes panel share ONE
-              landscape frame, photo on the left, the 4 selling
-              stats on the right inside the same wet-obsidian
-              card. No separate photo frame, no separate panel
-              frame. Staggered layout (3 Dec 2026): the card is
-              shifted up (-16px, -24px at xl) and slightly right,
-              so the composition runs on a gentle diagonal — name
-              block left-centre, card up-right — instead of a flat
-              horizontal line; the 4/3 photo window also makes the
-              card more compact than the old 15/14 one. The card is
-              vertically centred in the column (the grid has
-              items-center; this column no longer stretches), so
+          {/* Right: STANDALONE PORTRAIT CARD + OVERLAPPING GLASS
+              STATS PANEL (3 Dec 2026, user request: split photo and
+              stats — the wide landscape card felt like a banner).
+              The photo is a portrait card on its own (about 4:5,
+              400px at lg / 440px at xl / 460px at 2xl, so there is
+              breathing room on the right and it never reads as a
+              long horizontal strip), slightly taller than the
+              centre text column and prominent, not aligned with
+              it. The 4 selling stats (GPA 3.81, Projects 8,
+              Experience Roles 3, Credentials 10) live in a small
+              glass card that overlaps the photo's BOTTOM-LEFT
+              corner, straddling it (24px out to the left, 32px
+              below) — not aligned, but balanced and modern.
+              Bottom-left, not bottom-right, because the panel
+              then reaches toward the centre instead of eating the
+              breathing room on the right, and it balances the
+              card's up-right stagger. Staggered layout kept: the
+              whole unit is shifted up (-16px, -24px at xl) and
+              slightly right, so the composition runs on a gentle
+              diagonal instead of a flat horizontal line.
+              SOFT EDGES (user: "hapus tepi tegas foto"): the
+              photo wrapper has NO border and NO hard edge — a
+              four-sided edge-fade mask melts all four sides into
+              the dark background, so the photo never looks like a
+              pasted rectangle. Corner ornaments stay on the
+              unit's outer corners as light accents only.
+              CROP, re-measured from the real studio photo
+              (1792x2390, hair top ~30%, face top ~33%, medal disc
+              ~78-86%, sash x ~29-61%): a 4:5 window alone would
+              show 93.75% of the image height, so it cannot crop
+              the empty space above his head — the img is scaled
+              1.26x about its bottom centre (transform-origin
+              50% 100%, object-position 50% 100%), so the window
+              shows 23.2-100% of the image: ~9% of the window
+              above his hair, face large, medal fully visible at
+              70-82% of the window, and the glass panel's top edge
+              sits below the medal (clearance ~20px at lg, ~29px
+              at xl, ~34px at 2xl). Colour grade saturate(0.9)
+              contrast(1.05) and the warm champagne overlay stay.
               Home still fits exactly 100dvh. */}
-          <div className="hero-anim col-span-7 min-h-0 self-center -translate-y-4 xl:-translate-y-6 xl:translate-x-2" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
-            <div className="wet-obsidian-panel relative flex w-full items-stretch overflow-hidden rounded-none">
-            {/* Photo, left inside the shared card. ENLARGED CARD
-                (3 Dec 2026, user: "kartunya aja yang digedein" —
-                enlarge ONLY the card, not a separate zoom/crop of
-                the photo): the whole wide card itself is bigger —
-                the photo scales with it (object-fit cover, same
-                crop) and the stats stay beside it inside the same
-                bigger card. The photo is NOT zoomed/cropped
-                further. Size changes: photo cap 360px -> 440px,
-                stats text-2xl -> text-3xl, stats padding py-4 ->
-                py-6 (2xl:py-8 -> 2xl:py-10), row gaps space-y-3 ->
-                space-y-5, and the grid gaps narrowed (gap-10 ->
-                gap-8, xl:gap-14 -> xl:gap-10) so the card gets
-                more width from the centre column. Card height is
-                still driven by the stats column, so the photo
-                fills the taller card.
-                THE SEAM (3 Dec 2026, user: "ini mah masih dua
-                kartu yang digabung"): the divider border was
-                already gone, but the seam stayed visible because
-                the photo's dark studio background ended in a hard
-                vertical edge where the panel's wet-obsidian
-                background began. Fixed two ways: (a) the stats
-                zone has NO background of its own now
-                (bg-transparent — it inherits the single card
-                background), and (b) the photo's RIGHT edge fades
-                horizontally into the card (mask composite of the
-                right-edge fade + the bottom fade, plus a gradient
-                overlay), so there is no hard vertical edge where
-                the photo ends. Photo and stats read as one
-                continuous surface. Corner ornaments stay only on
-                the card's outer corners.
-                Crop math, measured from the real studio photo
-                (1792x2390, hair top ~33%, face top ~38%, medal
-                ~74-82%): object-position 50% 75% (50% 66% at
-                2xl) keeps a small margin above his hair with the
-                medal fully visible. The img fills the window
-                (width/height 100%, object-fit cover). Grade,
-                vignette and glint stay. The bottom fade is only a
-                whisper at the very bottom edge (mask starts at
-                97%) because the medal sits low in the window. */}
-            <div className="hero-photo photo-card relative w-[46%] max-w-[440px] shrink-0 overflow-hidden">
-              <img
-                src="/images/syafaat_photo.jpg"
-                alt={`${hero.fullName}, S.Kom`}
-                width={1792}
-                height={2390}
-                fetchpriority="high"
-                referrerPolicy="no-referrer"
-                className="absolute inset-0 h-full w-full object-cover object-[50%_75%] 2xl:object-[50%_66%]"
+          <div className="hero-anim col-span-7 flex min-h-0 items-center justify-center" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
+            <div className="relative -translate-y-4 xl:-translate-y-6 xl:translate-x-2">
+              {/* Portrait photo card, standalone. The wrapper
+                  carries the edge-fade mask (not the img): the
+                  mask melts the whole card — photo, warm grade,
+                  vignette — into the background on all four
+                  sides, so no hard rectangle shows. */}
+              <div
+                className="photo-card relative w-[400px] overflow-hidden xl:w-[440px] 2xl:w-[460px]"
                 style={{
-                  /* Colour grade: slightly muted saturation and a
-                     touch more contrast so skin tones and the
-                     yellow sash sit in the gold-black palette
-                     without looking orange; the warm champagne
-                     overlay below is the thin warm tint. */
-                  filter: "saturate(0.9) contrast(1.05)",
-                  /* Bottom fade so he blends into the card instead
-                     of looking pasted: only a whisper at the very
-                     bottom edge now (starts at 97%). No
-                     transparent PNG cut-out (no background-removal
-                     tool here, and binaries cannot be pushed by
-                     snapshot) — the JPG + this mask + the vignette
-                     is the alternative. The old 85% fade is gone
-                     because the graduation medal sits low in the
-                     cropped window (about 78-94% of the window
-                     height) and an 85% fade washed its lower
-                     half; only the waist below the medal
-                     dissolves now.
-                     RIGHT-EDGE FADE (3 Dec 2026, the seam fix):
-                     the mask is the intersection of the right-edge
-                     fade (photo dissolves into the stats zone
-                     from 78% across) and the bottom fade, so the
-                     photo has no hard vertical edge where it
-                     meets the stats — one continuous surface. */
+                  aspectRatio: "4 / 5",
+                  /* Four-sided edge fade: top 2.5%, sides 3%,
+                     bottom 4% dissolve into the dark background.
+                     The top fade stays above his hair (hair top
+                     is ~9% of the window) and the bottom fade
+                     starts below the medal (medal ends ~82% of
+                     the window), so neither touches him. */
                   WebkitMaskImage:
-                    "linear-gradient(to right, #000 78%, transparent 100%), linear-gradient(to bottom, #000 97%, transparent 100%)",
+                    "linear-gradient(to bottom, transparent 0, #000 2.5%, #000 96%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%)",
                   maskImage:
-                    "linear-gradient(to right, #000 78%, transparent 100%), linear-gradient(to bottom, #000 97%, transparent 100%)",
+                    "linear-gradient(to bottom, transparent 0, #000 2.5%, #000 96%, transparent 100%), linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%)",
                   WebkitMaskComposite: "source-in",
                   maskComposite: "intersect",
                 }}
-              />
-              {/* Right-edge blend overlay: reinforces the mask by
-                  washing the photo's right edge into the card's
-                  dark tone, so the studio background cannot end
-                  in a visible vertical line. */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-r from-transparent to-[rgba(12,11,10,0.92)]"
-              />
-              {/* Warm colour grade so the photo reads as part of the
-                  same dark-gold canvas instead of pasted on: a warm
-                  champagne wash from the top, melting into shadow at
-                  the bottom (final polish, 3 Dec 2026). */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(165deg, rgba(181,158,114,0.16) 0%, rgba(181,158,114,0.04) 32%, transparent 62%)",
-                }}
-              />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.62)_100%)]" />
-              {/* Thin gold inner glow. */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{ boxShadow: "inset 0 0 42px rgba(181,158,114,0.28), inset 0 0 120px rgba(0,0,0,0.35)" }}
-              />
-              {/* Light-reflection glint: sweeps across the card on
-                  hover (index.css .photo-glint); off when motion is
-                  paused or reduced. */}
-              <span aria-hidden="true" className="photo-glint" />
-            </div>
+              >
+                <img
+                  src="/images/syafaat_photo.jpg"
+                  alt={`${hero.fullName}, S.Kom`}
+                  width={1792}
+                  height={2390}
+                  fetchpriority="high"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 h-full w-full object-cover object-[50%_100%]"
+                  style={{
+                    /* Colour grade: slightly muted saturation and
+                       a touch more contrast so skin tones and the
+                       yellow sash sit in the gold-black palette
+                       without looking orange; the warm champagne
+                       overlay below is the thin warm tint.
+                       TOP CROP via scale (see block comment): the
+                       4:5 window alone cannot crop the empty
+                       space above his head, so the img is scaled
+                       1.26x about its bottom centre — the window
+                       shows 23.2-100% of the image height. */
+                    filter: "saturate(0.9) contrast(1.05)",
+                    transform: "scale(1.26)",
+                    transformOrigin: "50% 100%",
+                  }}
+                />
+                {/* Warm colour grade so the photo reads as part of
+                    the same dark-gold canvas instead of pasted on:
+                    a warm champagne wash from the top, melting
+                    into shadow at the bottom (final polish, 3 Dec
+                    2026). */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(165deg, rgba(181,158,114,0.16) 0%, rgba(181,158,114,0.04) 32%, transparent 62%)",
+                  }}
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.62)_100%)]" />
+                {/* Thin gold inner glow. */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{ boxShadow: "inset 0 0 42px rgba(181,158,114,0.28), inset 0 0 120px rgba(0,0,0,0.35)" }}
+                />
+                {/* Light-reflection glint: sweeps across the card
+                    on hover (index.css .photo-glint); off when
+                    motion is paused or reduced. */}
+                <span aria-hidden="true" className="photo-glint" />
+              </div>
 
-            {/* ATTRIBUTES & RECORD, right inside the same card
-                (3 Dec 2026): only the 4 selling stats — GPA,
-                Projects, Experience Roles, Credentials. The
-                technical IoU 0.4959 / Dice 0.6630 metrics and the
-                thesis note live on the Projects page
-                (ThesisPipelineVisualizer / ProjectsSection, where
-                the thesis is explained). No divider lines between
-                rows: the numbers show clean. Stat numbers are
-                Cormorant Garamond (.font-stat) with tabular
-                numerals, so the values align vertically. The stats
-                are vertically centred beside the photo, with no
-                large empty area above or below them. */}
-            <div className="flex min-h-0 flex-1 flex-col justify-center bg-transparent px-7 py-6 2xl:py-10">
-              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">
-                Attributes &amp; Record
-              </p>
-              <div className="mt-4 space-y-5">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs font-medium text-[#CFC6B4]">GPA</span>
-                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">3.81</span>
-                </div>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs font-medium text-[#CFC6B4]">Projects</span>
-                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">8</span>
-                </div>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs font-medium text-[#CFC6B4]">Experience Roles</span>
-                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">3</span>
-                </div>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs font-medium text-[#CFC6B4]">Credentials</span>
-                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">10</span>
+              {/* Corner ornaments on the unit's outer corners
+                  (light accents only — the photo itself has no
+                  frame and no hard edge). */}
+              <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-6 w-6 border-t-2 border-l-2 border-[#B59E72]" />
+              <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-6 w-6 border-t-2 border-r-2 border-[#B59E72]" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#B59E72]" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#B59E72]" />
+
+              {/* GLASS STATS PANEL, overlapping the photo's
+                  bottom-left corner (3 Dec 2026): only the 4
+                  selling stats — GPA, Projects, Experience Roles,
+                  Credentials. The technical IoU 0.4959 / Dice
+                  0.6630 metrics and the thesis note live on the
+                  Projects page (ThesisPipelineVisualizer /
+                  ProjectsSection, where the thesis is explained).
+                  Translucent dark glass with backdrop blur, so
+                  the photo shows through faintly behind it; stat
+                  numbers are Cormorant Garamond (.font-stat)
+                  with tabular numerals. The panel straddles the
+                  corner (24px left, 32px below) and its top edge
+                  stays below the graduation medal at every
+                  breakpoint. */}
+              <div className="absolute -bottom-8 -left-6 w-[300px] rounded-2xl border border-[#B59E72]/35 bg-[#14100C]/55 p-4 shadow-2xl shadow-black/60 backdrop-blur-md">
+                <div className="grid grid-cols-2 gap-x-5 gap-y-3.5">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">3.81</span>
+                    <span className="text-[10px] font-medium text-[#CFC6B4]">GPA</span>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">8</span>
+                    <span className="text-[10px] font-medium text-[#CFC6B4]">Projects</span>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">3</span>
+                    <span className="text-[10px] font-medium text-[#CFC6B4]">Experience Roles</span>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">10</span>
+                    <span className="text-[10px] font-medium text-[#CFC6B4]">Credentials</span>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            {/* Corner ornaments on the CARD's corners (moved off
-                the photo: there is one frame now, so the ornaments
-                mark it, not a second frame around the photo). */}
-            <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-6 w-6 border-t-2 border-l-2 border-[#B59E72]" />
-            <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-6 w-6 border-t-2 border-r-2 border-[#B59E72]" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#B59E72]" />
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#B59E72]" />
             </div>
           </div>
         </div>
