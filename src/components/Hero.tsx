@@ -243,26 +243,41 @@ export const Hero: React.FC<HeroProps> = ({
               Home still fits exactly 100dvh. */}
           <div className="hero-anim col-span-7 min-h-0 self-center -translate-y-4 xl:-translate-y-6 xl:translate-x-2" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
             <div className="wet-obsidian-panel relative flex w-full items-stretch overflow-hidden rounded-none">
-            {/* Photo, left inside the shared card. Bust-up crop
-                (3 Dec 2026): the window is aspect 4/3 now (was
-                15/14), so with the 3:4 studio photo (1792x2390,
-                hair top ~28%, face top 32.6%, sash 49-83%, medal
-                ~72%, measured from the real file) it shows 56% of
-                the image height, and object-position 50% 55% puts
-                the window at 24-80% of the image: only a small
-                margin above his hair, the face ~24% of the frame
-                (was ~19%), chest, sash and medal fully visible,
-                waist below the medal cropped. The prescribed
-                object-position "center 20%" was NOT used as
-                literal CSS: at 20% the window would sit at 6-76%
-                of the image, leaving 31% of the frame as empty
-                space above his head — the exact leftover the user
-                asked to cut; 55% is the value that actually puts
-                the window at 24-80%. The img fills the window
-                (width/height 100%, object-fit cover). Grade,
-                vignette, glint and bottom fade stay; the corner
-                ornaments moved to the card's corners. */}
-            <div className="hero-photo photo-card relative aspect-[4/3] w-[46%] shrink-0 overflow-hidden border-r border-[#5C4928]/50">
+            {/* Photo, left inside the shared card. NO forced aspect
+                (3 Dec 2026, user request: "jangan ada batas karena
+                mereka satu kesatuan, jangan paksa persegi,
+                sesuaikan dengan ukuran foto, tapi jika terlalu
+                banyak kosong diatas kepala di foto maka crop saja
+                fotonya"): the old aspect-[4/3] window is gone, and
+                so is the hairline aged-bronze divider (border-r)
+                that split the photo from the stats — the photo and
+                the stats are one seamless unit inside the single
+                outer card frame, with no line between them. The
+                photo div has no aspect of its own now: its height
+                is the card height (flex stretch, driven by the
+                stats column) and its width is 46% of the card,
+                capped at 360px so the crop window stays in range
+                on very wide screens. Crop math, measured from the
+                real studio photo (1792x2390, hair top ~33%, face
+                top ~38%, medal ~74-82%): at lg the window is about
+                273x224 (aspect ~1.22, 61% of the image height
+                visible) and object-position 50% 75% puts it at
+                29-90% of the image — a small margin above his hair
+                and the medal fully visible; at 2xl the photo is
+                capped at 360px wide and the stats column is taller
+                (2xl:py-8, ~256px), so the window is about 360x256
+                (aspect ~1.41, 53% visible) and object-position
+                50% 66% puts it at 31-84% — still a small margin
+                above his hair with the medal fully visible. The
+                img fills the window (width/height 100%,
+                object-fit cover). Grade, vignette and glint stay;
+                the corner ornaments mark the card's corners. The
+                bottom fade is now only a whisper at the very
+                bottom edge (mask starts at 97%, and the old
+                h-28 black gradient overlay is gone) because the
+                medal sits low in the window and the old 85% fade
+                washed its lower half. */}
+            <div className="hero-photo photo-card relative w-[46%] max-w-[360px] shrink-0 overflow-hidden">
               <img
                 src="/images/syafaat_photo.jpg"
                 alt={`${hero.fullName}, S.Kom`}
@@ -270,9 +285,8 @@ export const Hero: React.FC<HeroProps> = ({
                 height={2390}
                 fetchpriority="high"
                 referrerPolicy="no-referrer"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_75%] 2xl:object-[50%_66%]"
                 style={{
-                  objectPosition: "50% 55%",
                   /* Colour grade: slightly muted saturation and a
                      touch more contrast so skin tones and the
                      yellow sash sit in the gold-black palette
@@ -280,20 +294,21 @@ export const Hero: React.FC<HeroProps> = ({
                      overlay below is the thin warm tint. */
                   filter: "saturate(0.9) contrast(1.05)",
                   /* Bottom fade so he blends into the card instead
-                     of looking pasted: the photo dissolves into
-                     the dark card below the medal. No transparent
-                     PNG cut-out (no background-removal tool here,
-                     and binaries cannot be pushed by snapshot) —
-                     the JPG + this mask + the vignette is the
-                     alternative. The fade starts at 85%, not the
-                     suggested 70%: the graduation medal sits at
-                     ~85% of the cropped window, and a 70% fade
-                     would have washed it to ~50% opacity; only
-                     the waist below the medal dissolves. */
+                     of looking pasted: only a whisper at the very
+                     bottom edge now (starts at 97%). No
+                     transparent PNG cut-out (no background-removal
+                     tool here, and binaries cannot be pushed by
+                     snapshot) — the JPG + this mask + the vignette
+                     is the alternative. The old 85% fade is gone
+                     because the graduation medal sits low in the
+                     cropped window (about 78-94% of the window
+                     height) and an 85% fade washed its lower
+                     half; only the waist below the medal
+                     dissolves now. */
                   WebkitMaskImage:
-                    "linear-gradient(to bottom, #000 85%, transparent 100%)",
+                    "linear-gradient(to bottom, #000 97%, transparent 100%)",
                   maskImage:
-                    "linear-gradient(to bottom, #000 85%, transparent 100%)",
+                    "linear-gradient(to bottom, #000 97%, transparent 100%)",
                 }}
               />
               {/* Warm colour grade so the photo reads as part of the
@@ -305,7 +320,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(165deg, rgba(181,158,114,0.16) 0%, rgba(181,158,114,0.04) 32%, transparent 55%, rgba(0,0,0,0.30) 100%)",
+                    "linear-gradient(165deg, rgba(181,158,114,0.16) 0%, rgba(181,158,114,0.04) 32%, transparent 62%)",
                 }}
               />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.62)_100%)]" />
@@ -319,9 +334,6 @@ export const Hero: React.FC<HeroProps> = ({
                   hover (index.css .photo-glint); off when motion is
                   paused or reduced. */}
               <span aria-hidden="true" className="photo-glint" />
-              {/* Soft bottom fade so the photo edge melts into the
-                  dark background (no text sits on it anymore). */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
             </div>
 
             {/* ATTRIBUTES & RECORD, right inside the same card
@@ -336,7 +348,7 @@ export const Hero: React.FC<HeroProps> = ({
                 numerals, so the values align vertically. The stats
                 are vertically centred beside the photo, with no
                 large empty area above or below them. */}
-            <div className="flex min-h-0 flex-1 flex-col justify-center px-7 py-4">
+            <div className="flex min-h-0 flex-1 flex-col justify-center px-7 py-4 2xl:py-8">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">
                 Attributes &amp; Record
               </p>
