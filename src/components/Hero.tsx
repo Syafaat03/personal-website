@@ -85,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#070d1a] lg:pt-36 lg:pb-24"
+      className="relative overflow-hidden bg-[#070d1a]"
     >
       {/* Rendered game background artwork (Home only): the desktop
           art (dark cinematic texture, empty centre-right for the
@@ -198,12 +198,24 @@ export const Hero: React.FC<HeroProps> = ({
           Stats are factual counts and thesis metrics only: 8 featured
           projects, 3 experience roles, 10 credentials, 4 focus areas,
           GPA 3.81 (told by the user 3 Dec 2026), lesion IoU 0.4959
-          and Dice 0.6630. No invented numbers. */}
-      <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:px-12 xl:px-16 min-h-[calc(100dvh-72px)] py-6">
+          and Dice 0.6630. No invented numbers.
+          FITS ONE SCREEN (3 Dec 2026 fix): this column is exactly
+          100dvh tall with overflow hidden - the old version had
+          lg:pt-36 lg:pb-24 on the section PLUS a min-h of
+          calc(100dvh-72px) inside, so the page was always ~168px
+          taller than the viewport and the bottom action bar was cut
+          off below the fold. The navbar is fixed (not in flow), so
+          the only top offset needed is pt-[84px] to clear it.
+          Layout math at 1366x768: 768 - 84 (navbar) - 12 (bottom) =
+          672px of content: HUD ~38 + divider 24 + grid ~410 (photo
+          280w = 373h, left column ~400) + divider 24 + name plate
+          ~44 + action bar ~56 = ~596px, inside the budget; the
+          flex-1 grid absorbs the extra space on taller screens. */}
+      <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:px-12 xl:px-16 h-[100dvh] min-h-[600px] overflow-hidden pt-[84px] pb-3">
         {/* Top HUD bar, image 1: character selection header. No fake
             date/time (the image's "2024.10.26" is not real), only his
             real class and location. */}
-        <div className="hud-panel flex items-center justify-between gap-4 px-5 py-3">
+        <div className="hud-panel flex items-center justify-between gap-4 px-5 py-2.5">
           <p className="text-xs sm:text-sm font-bold tracking-[0.18em] text-[#f5d76e]">
             CHARACTER SELECTION // CLASS: GRADUATE PROFILE
           </p>
@@ -211,19 +223,19 @@ export const Hero: React.FC<HeroProps> = ({
             PALEMBANG · INDONESIA
           </p>
         </div>
-        <div className="hud-divider my-5" aria-hidden="true" />
-        <div className="grid w-full flex-1 grid-cols-12 gap-10 xl:gap-14 items-center py-4">
+        <div className="hud-divider my-3 shrink-0" aria-hidden="true" />
+        <div className="grid w-full flex-1 min-h-0 grid-cols-12 gap-8 xl:gap-10 items-center py-2">
           {/* Left: name plate, role, bio, buttons, socials */}
-          <div className="col-span-5 space-y-6">
+          <div className="col-span-5 space-y-4 min-h-0">
             <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-[#c3cddd]" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               <span>Open to opportunities</span>
             </div>
             <div className="hero-anim" style={{ "--hero-delay": "120ms" } as React.CSSProperties}>
-              <h1 className="font-display text-5xl xl:text-6xl font-semibold tracking-tight text-[#eef2f8] leading-[1.05]">
+              <h1 className="font-display text-4xl xl:text-5xl font-semibold tracking-tight text-[#eef2f8] leading-[1.05]">
                 {hero.fullName}
               </h1>
-              <h2 className="text-xl font-bold text-[#f5b04c] mt-2 font-sans">
+              <h2 className="text-lg font-bold text-[#f5b04c] mt-2 font-sans">
                 AI &amp; Computer Vision | Computer Systems Graduate
               </h2>
             </div>
@@ -241,7 +253,7 @@ export const Hero: React.FC<HeroProps> = ({
               <MapPin className="w-4 h-4 text-[#c3cddd]" />
               <span>Palembang, Sumatera Selatan</span>
             </div>
-            <div className="hero-anim flex flex-wrap items-center gap-4 pt-2" style={{ "--hero-delay": "420ms" } as React.CSSProperties}>
+            <div className="hero-anim flex flex-wrap items-center gap-4 pt-1" style={{ "--hero-delay": "420ms" } as React.CSSProperties}>
               <button
                 type="button"
                 onClick={onOpenResume}
@@ -261,7 +273,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>Contact Me</span>
               </button>
             </div>
-            <div className="hero-anim flex items-center gap-5 pt-3 text-sm text-[#c3cddd] font-sans" style={{ "--hero-delay": "520ms" } as React.CSSProperties}>
+            <div className="hero-anim flex items-center gap-5 pt-1 text-sm text-[#c3cddd] font-sans" style={{ "--hero-delay": "520ms" } as React.CSSProperties}>
               <a
                 href={hero.actions.github}
                 target="_blank"
@@ -285,8 +297,8 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* Right: the character + his stats panel */}
-          <div className="hero-anim col-span-7 flex items-stretch justify-end gap-6" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
-            <div className="hero-photo relative overflow-hidden rounded-3xl border-2 border-[#c9a227] bg-[#101b31] aspect-[3/4] w-full max-w-[360px] shadow-xl shadow-black/10">
+          <div className="hero-anim col-span-7 flex items-stretch justify-end gap-6 min-h-0" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
+            <div className="hero-photo relative overflow-hidden rounded-3xl border-2 border-[#c9a227] bg-[#101b31] aspect-[3/4] w-full max-w-[280px] xl:max-w-[300px] shadow-xl shadow-black/10">
               <img
                 src="/images/syafaat_photo.jpg"
                 alt={`${hero.fullName}, S.Kom`}
@@ -308,11 +320,11 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* CLASS PROFILE panel, image 1: GPA, projects, and his
                 real specialty. No invented game numbers. */}
-            <div className="hud-panel w-[248px] shrink-0 self-center rounded-none shadow-lg shadow-black/5 p-5">
+            <div className="hud-panel w-[240px] shrink-0 self-center rounded-none shadow-lg shadow-black/5 p-4">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#f5d76e]">
                 Class Profile
               </p>
-              <div className="mt-4 space-y-3">
+              <div className="mt-3 space-y-3">
                 <div className="flex items-baseline justify-between border-b border-white/5 pb-2">
                   <span className="text-xs font-medium text-[#c3cddd]">GPA</span>
                   <span className="font-display text-2xl font-semibold text-[#eef2f8]">3.81</span>
@@ -336,7 +348,7 @@ export const Hero: React.FC<HeroProps> = ({
                   <span className="font-display text-2xl font-semibold text-[#eef2f8]">10</span>
                 </div>
               </div>
-              <div className="mt-4 space-y-3">
+              <div className="mt-3 space-y-3">
                 <div>
                   <div className="flex items-baseline justify-between text-xs">
                     <span className="font-medium text-[#c3cddd]">Thesis Lesion IoU</span>
@@ -356,7 +368,7 @@ export const Hero: React.FC<HeroProps> = ({
                   </div>
                 </div>
               </div>
-              <p className="mt-4 text-[11px] leading-relaxed text-[#c3cddd]">
+              <p className="mt-3 text-[11px] leading-relaxed text-[#c3cddd]">
                 Thesis: cervical lesion segmentation, YOLOv11-seg + SAM 2
                 (fine-tuned).
               </p>
@@ -368,13 +380,13 @@ export const Hero: React.FC<HeroProps> = ({
             to the previous page; CONFIRM SELECTION opens Projects, his
             flagship work; SETTINGS toggles motion (a real action, not a
             dead CUSTOMIZE button, which would be a dead control). */}
-        <div className="hud-divider my-5" aria-hidden="true" />
-        <div className="hud-panel flex items-center justify-center px-5 py-3">
-          <p className="font-display text-lg sm:text-xl font-semibold tracking-wide text-[#f5d76e] text-center">
+        <div className="hud-divider my-3 shrink-0" aria-hidden="true" />
+        <div className="hud-panel flex items-center justify-center px-5 py-2">
+          <p className="font-display text-base sm:text-lg font-semibold tracking-wide text-[#f5d76e] text-center">
             Syafaat Muhammad Bahril Huda, S.Kom
           </p>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 pb-2">
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => window.history.back()}

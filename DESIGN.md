@@ -212,3 +212,6 @@ in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 - The photo stays draggable, because the user asked for a character
   that can be moved; the drag is off when motion is paused or
   reduced, because motion that cannot be stopped is unfinished (R-39).
+
+## Desktop Home fits one screen, no scroll (user request, 3 Dec 2026)
+- The desktop Home column is exactly 100dvh tall with overflow hidden and only pt-[84px] to clear the fixed navbar, because the old section padding (lg:pt-36 lg:pb-24) plus a min-h of calc(100dvh-72px) made the page ~168px taller than the viewport and cut the bottom action bar off below the fold; heading, photo (280px, 300px on xl), panel, gaps, and dividers were shrunk to fit the 1366x768 budget (~596px of content in 672px available).
