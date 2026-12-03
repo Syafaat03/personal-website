@@ -1,14 +1,41 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 import { ExternalLink } from "lucide-react";
 import { ContourMark } from "./ContourMark";
 
 export const ProjectsSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  // Refs to the per-card toggle buttons, so focus can return to the
+  // card that opened a panel when that panel is closed.
+  const toggleRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const prevExpandedRef = useRef<string | null>(null);
 
   const toggleDetail = (id: string) => {
     setExpandedId(expandedId === id ? null : id);
   };
+
+  // Focus mode: when a panel opens, move focus into it and bring it
+  // into view; when it closes, return focus to the toggle that opened it.
+  // The other cards are hidden (see the card classNames), so the panel
+  // is the only project content on screen while it is open.
+  useEffect(() => {
+    if (expandedId) {
+      const panel = document.getElementById(`panel-${expandedId}`);
+      if (panel) {
+        panel.focus();
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        panel.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    } else if (prevExpandedRef.current) {
+      toggleRefs.current[prevExpandedRef.current]?.focus();
+    }
+    prevExpandedRef.current = expandedId;
+  }, [expandedId]);
 
   const p0 = portfolioData.featuredProjects[0];
   const p1 = portfolioData.featuredProjects[1];
@@ -47,10 +74,13 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* Single continuous grid: cards fill left-to-right before wrapping,
-            and each expanded panel spans the full row width right after its card */}
+            and each expanded panel spans the full row width right after its card.
+            Focus mode: while a panel is open the other cards are hidden
+            (see each card's className), so the open project and its panel
+            are the only project content on screen; closing restores the grid. */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Card 0: DigiTanah (current ATR/BPN work, most recent first) */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p0" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -111,7 +141,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p0"} aria-controls="panel-p0" onClick={() => toggleDetail("p0")}
+                  ref={(el) => { toggleRefs.current["p0"] = el; }} aria-expanded={expandedId === "p0"} aria-controls="panel-p0" onClick={() => toggleDetail("p0")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#B45309] cursor-pointer text-left underline decoration-transparent hover:decoration-[#B45309] transition-colors"
                 >
                   View pipeline details
@@ -120,7 +150,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
           {/* Card 1: Thesis Project */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p1" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -173,7 +203,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p1"} aria-controls="panel-p1" onClick={() => toggleDetail("p1")}
+                  ref={(el) => { toggleRefs.current["p1"] = el; }} aria-expanded={expandedId === "p1"} aria-controls="panel-p1" onClick={() => toggleDetail("p1")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#B45309] cursor-pointer text-left underline decoration-transparent hover:decoration-[#B45309] transition-colors"
                 >
                   View pipeline details
@@ -182,7 +212,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 2: Time Series */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "28px", "--tilt": "-1.5deg", "--reveal-delay": "80ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p2" ? " hidden" : ""}`} style={{ "--offset": "28px", "--tilt": "-1.5deg", "--reveal-delay": "80ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -258,7 +288,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p2"} aria-controls="panel-p2" onClick={() => toggleDetail("p2")}
+                  ref={(el) => { toggleRefs.current["p2"] = el; }} aria-expanded={expandedId === "p2"} aria-controls="panel-p2" onClick={() => toggleDetail("p2")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-amber-700 cursor-pointer text-left underline decoration-transparent hover:decoration-amber-400 transition-colors"
                 >
                   View pipeline details
@@ -267,7 +297,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 3: Water Level Monitoring System (IoT) */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "14px", "--reveal-delay": "160ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p3" ? " hidden" : ""}`} style={{ "--offset": "14px", "--reveal-delay": "160ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -354,7 +384,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p3"} aria-controls="panel-p3" onClick={() => toggleDetail("p3")}
+                  ref={(el) => { toggleRefs.current["p3"] = el; }} aria-expanded={expandedId === "p3"} aria-controls="panel-p3" onClick={() => toggleDetail("p3")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-emerald-700 cursor-pointer text-left underline decoration-transparent hover:decoration-emerald-400 transition-colors"
                 >
                   View pipeline details
@@ -364,7 +394,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (DigiTanah), spans the full grid row width */}
           {expandedId === "p0" && (
-            <div id="panel-p0" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p0" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -478,7 +508,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Thesis), spans the full grid row width */}
           {expandedId === "p1" && (
-            <div id="panel-p1" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p1" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -589,7 +619,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Time Series), spans the full grid row width */}
           {expandedId === "p2" && (
-            <div id="panel-p2" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p2" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -728,7 +758,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Water Level Monitoring), spans the full grid row width */}
           {expandedId === "p3" && (
-            <div id="panel-p3" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p3" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -854,7 +884,7 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 4: TaskToDo (Web App / Logic & Firebase) */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "240ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p4" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "240ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -913,7 +943,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p4"} aria-controls="panel-p4" onClick={() => toggleDetail("p4")}
+                  ref={(el) => { toggleRefs.current["p4"] = el; }} aria-expanded={expandedId === "p4"} aria-controls="panel-p4" onClick={() => toggleDetail("p4")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-violet-700 cursor-pointer text-left underline decoration-transparent hover:decoration-violet-400 transition-colors"
                 >
                   View pipeline details
@@ -922,7 +952,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 5: Cervical Precancer Lesion Classification (LAB × CatBoost) */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "28px", "--reveal-delay": "320ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p5" ? " hidden" : ""}`} style={{ "--offset": "28px", "--reveal-delay": "320ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -990,7 +1020,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p5"} aria-controls="panel-p5" onClick={() => toggleDetail("p5")}
+                  ref={(el) => { toggleRefs.current["p5"] = el; }} aria-expanded={expandedId === "p5"} aria-controls="panel-p5" onClick={() => toggleDetail("p5")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-rose-700 cursor-pointer text-left underline decoration-transparent hover:decoration-rose-400 transition-colors"
                 >
                   View pipeline details
@@ -999,7 +1029,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 6: Diabetes Readmission Prediction (XGBoost × Random Forest) */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "14px", "--reveal-delay": "400ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p6" ? " hidden" : ""}`} style={{ "--offset": "14px", "--reveal-delay": "400ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -1057,7 +1087,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p6"} aria-controls="panel-p6" onClick={() => toggleDetail("p6")}
+                  ref={(el) => { toggleRefs.current["p6"] = el; }} aria-expanded={expandedId === "p6"} aria-controls="panel-p6" onClick={() => toggleDetail("p6")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-sky-700 cursor-pointer text-left underline decoration-transparent hover:decoration-sky-400 transition-colors"
                 >
                   View pipeline details
@@ -1067,7 +1097,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (TaskToDo), spans the full grid row width */}
           {expandedId === "p4" && (
-            <div id="panel-p4" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p4" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1143,7 +1173,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Cervical Precancer Lesion Classification), spans the full grid row width */}
           {expandedId === "p5" && (
-            <div id="panel-p5" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p5" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1313,7 +1343,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Diabetes Readmission), spans the full grid row width */}
           {expandedId === "p6" && (
-            <div id="panel-p6" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p6" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1416,7 +1446,7 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 7: Poultry Disease Classification (CNN × ResNet50) */}
-            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "480ms" } as React.CSSProperties}>
+            <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p7" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "480ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
@@ -1472,7 +1502,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  aria-expanded={expandedId === "p7"} aria-controls="panel-p7" onClick={() => toggleDetail("p7")}
+                  ref={(el) => { toggleRefs.current["p7"] = el; }} aria-expanded={expandedId === "p7"} aria-controls="panel-p7" onClick={() => toggleDetail("p7")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-lime-700 cursor-pointer text-left underline decoration-transparent hover:decoration-lime-700 transition-colors"
                 >
                   View pipeline details
@@ -1482,7 +1512,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Poultry Disease Classification), spans the full grid row width */}
           {expandedId === "p7" && (
-            <div id="panel-p7" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p7" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
