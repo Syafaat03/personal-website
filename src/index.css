@@ -111,11 +111,22 @@
 .parchment-bg {
   background-color: #0d0a07;
   background-image:
+    /* Warm dim ambient light behind the photo card (right-centre),
+       so the screen has depth instead of flat black. */
+    radial-gradient(ellipse 45% 55% at 72% 42%, rgba(197, 160, 89, 0.09) 0%, transparent 65%),
     radial-gradient(ellipse 90% 70% at 50% 30%, rgba(197, 160, 89, 0.07) 0%, transparent 60%),
     radial-gradient(ellipse 60% 45% at 82% 78%, rgba(197, 160, 89, 0.05) 0%, transparent 65%),
     radial-gradient(ellipse 55% 40% at 12% 85%, rgba(120, 90, 40, 0.06) 0%, transparent 65%),
-    repeating-radial-gradient(circle at 78% 22%, transparent 0, transparent 56px, rgba(197, 160, 89, 0.045) 56px, rgba(197, 160, 89, 0.045) 57px, transparent 58px),
-    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(197, 160, 89, 0.035) 72px, rgba(197, 160, 89, 0.035) 73px, transparent 74px),
+    /* Ancient topographic / fantasy-map contour rings at 4-6%
+       opacity (3 Dec 2026 refinement): several ring sets at
+       different centres and spacings, so the parchment reads as
+       an old map with real depth, not empty black. */
+    repeating-radial-gradient(circle at 78% 22%, transparent 0, transparent 56px, rgba(197, 160, 89, 0.05) 56px, rgba(197, 160, 89, 0.05) 57px, transparent 58px),
+    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(197, 160, 89, 0.04) 72px, rgba(197, 160, 89, 0.04) 73px, transparent 74px),
+    repeating-radial-gradient(circle at 45% 55%, transparent 0, transparent 88px, rgba(197, 160, 89, 0.045) 88px, rgba(197, 160, 89, 0.045) 89px, transparent 90px),
+    repeating-radial-gradient(circle at 90% 60%, transparent 0, transparent 44px, rgba(197, 160, 89, 0.055) 44px, rgba(197, 160, 89, 0.055) 45px, transparent 46px),
+    repeating-radial-gradient(circle at 8% 18%, transparent 0, transparent 64px, rgba(197, 160, 89, 0.04) 64px, rgba(197, 160, 89, 0.04) 65px, transparent 66px),
+    /* Warm ambient vignette: dim light at the edges, dark corners. */
     radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
 }
 .hud-frame {

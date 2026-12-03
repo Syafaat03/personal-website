@@ -179,30 +179,28 @@ export const Hero: React.FC<HeroProps> = ({
           projects, 3 experience roles, 10 credentials, 4 focus areas,
           GPA 3.81 (told by the user 3 Dec 2026), lesion IoU 0.4959
           and Dice 0.6630. No invented numbers.
-          FITS ONE SCREEN (3 Dec 2026 fix): this column is exactly
-          100dvh tall with overflow hidden - the old version had
-          lg:pt-36 lg:pb-24 on the section PLUS a min-h of
-          calc(100dvh-72px) inside, so the page was always ~168px
-          taller than the viewport. The navbar is fixed (not in flow),
-          so the only top offset needed is pt-[84px] to clear it.
-          The bottom name bar + action bar were deleted 3 Dec 2026
-          at the user's request ("ini hapus saja bkin penuh"), and
-          the grid was enlarged to fill the freed space instead:
-          bigger heading, photo and stats panel, wider gaps.
-          Layout math at 1366x768: 768 - 84 (navbar) - 20 (bottom)
-          = 664px of content: HUD ~38 + divider 24 + grid ~600
-          (photo 360w = 480h, left column ~470), inside the budget;
-          the flex-1 grid absorbs the extra space on taller screens.
-          The name still appears on the photo itself and in the
-          heading; motion is toggled by the small icon in the top bar
-          (Navbar); BACK/CONFIRM were shortcuts only (Projects via
-          the compass menu, previous page via browser back). */}
-      <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:px-12 xl:px-16 h-[100dvh] min-h-[600px] overflow-hidden pt-[84px] pb-5">
+          FITS ONE SCREEN (3 Dec 2026 fix, kept with the restored
+          action bar): this column is exactly 100dvh tall with
+          overflow hidden. The bottom name bar + action bar were
+          deleted 3 Dec 2026 at the user's request ("ini hapus saja
+          bkin penuh"), then the classic Action Bar was brought back
+          the same day (deleting it left the bottom hanging and
+          empty): a dim-gold divider with a diamond, then PREVIOUS /
+          ENTER ARCHIVES / NEXT buttons. To make room, the top offset
+          is pt-[76px], the photo is 300px wide (320px on xl) and the
+          gaps are tighter. Layout math at 1366x768: 768 - 76 (navbar)
+          - 36 (HUD) - 16 (divider) - ~440 (grid: photo 320w = 427h)
+          - ~76 (action bar) - 12 (bottom) = ~112px slack, inside
+          the budget; the flex-1 grid absorbs the extra space on
+          taller screens. The name still appears on the photo itself
+          and in the heading; motion is toggled by the small icon in
+          the top bar (Navbar). */}
+      <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:px-12 xl:px-16 h-[100dvh] min-h-[600px] overflow-hidden pt-[76px] pb-3">
         {/* Top HUD bar — Royal Classic: archives header. No fake
             date/time, only his real class and location. No "//"
             separators (removed 3 Dec 2026): the middot joins the
             two halves. */}
-        <div className="hud-panel flex items-center justify-between gap-4 px-5 py-2.5">
+        <div className="hud-panel flex items-center justify-between gap-4 px-5 py-2">
           <p className="text-xs sm:text-sm font-bold tracking-[0.18em] text-[#c5a059]">
             ARCHIVES OF THE REALM · SCHOLAR &amp; ENGINEER
           </p>
@@ -210,10 +208,10 @@ export const Hero: React.FC<HeroProps> = ({
             PALEMBANG · INDONESIA
           </p>
         </div>
-        <div className="hud-divider my-3 shrink-0" aria-hidden="true" />
-        <div className="grid w-full flex-1 min-h-0 grid-cols-12 gap-8 xl:gap-10 items-center py-4">
+        <div className="hud-divider my-2 shrink-0" aria-hidden="true" />
+        <div className="grid w-full flex-1 min-h-0 grid-cols-12 gap-6 xl:gap-10 items-center py-2">
           {/* Left: name plate, role, bio, buttons, socials */}
-          <div className="col-span-5 space-y-5 min-h-0">
+          <div className="col-span-5 space-y-4 min-h-0">
             <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-[#c3cddd]" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               <span>Open to opportunities</span>
@@ -285,10 +283,14 @@ export const Hero: React.FC<HeroProps> = ({
 
           {/* Right: the character + his stats panel */}
           <div className="hero-anim col-span-7 flex items-stretch justify-end gap-6 min-h-0" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
-            {/* Portrait card — Royal Classic: straight (no tilt),
-                double hairline border in antique gold, dark vignette
-                at the edges so it blends into the parchment. */}
-            <div className="hero-photo relative overflow-hidden rounded-3xl border-[3px] border-double border-[#c5a059] bg-[#1c1712] aspect-[3/4] w-full max-w-[340px] xl:max-w-[360px] shadow-xl shadow-black/10">
+            {/* Portrait card — Royal Classic, cinematic (3 Dec 2026
+                refinement): straight (no tilt), double hairline
+                border in antique gold, classic corner ornaments on
+                all four corners, a thin gold inner glow, and a
+                strong black bottom-to-top gradient so the name text
+                reads sharp over his black suit instead of colliding
+                with it. */}
+            <div className="hero-photo relative overflow-hidden rounded-3xl border-[3px] border-double border-[#c5a059] bg-[#1c1712] aspect-[3/4] w-full max-w-[300px] xl:max-w-[320px] shadow-xl shadow-black/10">
               <img
                 src="/images/syafaat_photo.jpg"
                 alt={`${hero.fullName}, S.Kom`}
@@ -299,11 +301,29 @@ export const Hero: React.FC<HeroProps> = ({
                 className="w-full h-full object-cover object-top"
               />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_52%,rgba(0,0,0,0.5)_100%)]" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-5 pb-4 pt-14">
-                <p className="font-display text-xl font-semibold text-white leading-tight">
+              {/* Thin gold inner glow + inner hairline frame. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{ boxShadow: "inset 0 0 42px rgba(197,160,89,0.28), inset 0 0 120px rgba(0,0,0,0.35)" }}
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-2 rounded-2xl border border-[#c5a059]/40" />
+              {/* Classic corner ornaments, one per corner. */}
+              <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-6 w-6 border-t-2 border-l-2 border-[#c5a059]" />
+              <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-6 w-6 border-t-2 border-r-2 border-[#c5a059]" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#c5a059]" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#c5a059]" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/65 to-transparent px-5 pb-5 pt-20">
+                <p
+                  className="font-display text-xl font-semibold text-white leading-tight"
+                  style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}
+                >
                   {hero.fullName}
                 </p>
-                <p className="text-xs font-semibold text-[#c5a059] mt-0.5">
+                <p
+                  className="text-xs font-semibold text-[#c5a059] mt-0.5"
+                  style={{ textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}
+                >
                   S.Kom · Universitas Sriwijaya
                 </p>
               </div>
@@ -365,6 +385,45 @@ export const Hero: React.FC<HeroProps> = ({
                 (fine-tuned).
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* Classic Action Bar (brought back 3 Dec 2026: deleting it
+            left the bottom of the screen hanging and empty). A thin
+            dim-gold divider with a diamond in the middle, then real
+            navigation buttons aligned with the main content width:
+            PREVIOUS wraps to the last page (Contact) from Home,
+            ENTER ARCHIVES opens Projects (his flagship work), NEXT
+            goes to the next page (About from Home). All three work;
+            no dead buttons. */}
+        <div className="shrink-0 pt-2">
+          <div className="flex items-center gap-3" aria-hidden="true">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#b8934a]/70 to-[#b8934a]/70" />
+            <span className="text-xs text-[#b8934a]">◆</span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#b8934a]/70 to-[#b8934a]/70" />
+          </div>
+          <div className="mt-3 flex items-center justify-center gap-3 sm:gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate("contact")}
+              className="btn-lift min-h-[44px] px-5 py-2.5 rounded-sm bg-transparent border border-[#c5a059]/70 hover:bg-white/5 text-[#eef2f8] font-display text-xs font-bold tracking-[0.18em] cursor-pointer"
+            >
+              ← PREVIOUS
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate("projects")}
+              className="btn-lift min-h-[44px] px-7 py-2.5 rounded-sm bg-[#b8934a] hover:bg-[#c5a059] text-[#111111] font-display text-xs font-bold tracking-[0.18em] shadow-lg shadow-black/20 cursor-pointer"
+            >
+              ENTER ARCHIVES
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate("about")}
+              className="btn-lift min-h-[44px] px-5 py-2.5 rounded-sm bg-transparent border border-[#c5a059]/70 hover:bg-white/5 text-[#eef2f8] font-display text-xs font-bold tracking-[0.18em] cursor-pointer"
+            >
+              NEXT →
+            </button>
           </div>
         </div>
       </div>

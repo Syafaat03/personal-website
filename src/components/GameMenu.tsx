@@ -111,10 +111,23 @@ export const GameMenu: React.FC<GameMenuProps> = ({
         aria-hidden="true"
         className="absolute left-[-300px] top-1/2 -mt-[300px] h-[600px] w-[600px]"
       >
-        {/* The compass itself: an ancient engraved compass rose in
-            antique gold — concentric hairline rings, tick marks, an
-            eight-point star (long cardinal points, shorter
-            intercardinal points) and a dark centre. It rotates very
+        {/* Golden radial glow from the compass centre, so it reads
+            as a glowing ancient artefact, not a flat outline. It
+            sits outside the rotating div (a radial glow is
+            rotation-invariant, and it must not spin with the wheel). */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 50%, rgba(245,214,110,0.30) 0%, rgba(197,160,89,0.12) 45%, transparent 70%)",
+          }}
+        />
+        {/* The compass itself: 3D engraved brass, not thin flat
+            lines — a radial brass face (lit from above, dark
+            recesses), bevel highlight/shadow rings, a drop shadow
+            under the whole wheel, engraved dot and dashed rings,
+            and a soft golden glow at the centre. It rotates very
             slowly in place behind the buttons; motion-paused and
             prefers-reduced-motion stop it (index.css .compass-slow).
             No gear-3d.jpg image is used anymore. */}
@@ -122,18 +135,51 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           <svg
             viewBox="0 0 600 600"
             className="absolute inset-0 h-full w-full"
+            style={{ filter: "drop-shadow(0 10px 24px rgba(0,0,0,0.65))" }}
           >
             <defs>
               <linearGradient id="compassGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#c5a059" />
-                <stop offset="50%" stopColor="#b8934a" />
-                <stop offset="100%" stopColor="#c5a059" />
+                <stop offset="0%" stopColor="#e8c87a" />
+                <stop offset="50%" stopColor="#c5a059" />
+                <stop offset="100%" stopColor="#8a6d2f" />
               </linearGradient>
+              {/* Brass face: lit brass at the top, dark recesses at
+                  the bottom — the bevel/emboss of the metal. */}
+              <radialGradient id="brassFace" cx="50%" cy="38%" r="68%">
+                <stop offset="0%" stopColor="#4a3a1c" />
+                <stop offset="55%" stopColor="#241a0c" />
+                <stop offset="100%" stopColor="#120d06" />
+              </radialGradient>
+              {/* Soft golden glow at the centre of the artefact. */}
+              <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#f5d76e" stopOpacity="0.5" />
+                <stop offset="40%" stopColor="#c5a059" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="#c5a059" stopOpacity="0" />
+              </radialGradient>
             </defs>
-            <circle cx={300} cy={300} r={284} fill="#14100a" fillOpacity={0.55} stroke="url(#compassGold)" strokeWidth={2} />
+            <circle cx={300} cy={300} r={284} fill="url(#brassFace)" stroke="url(#compassGold)" strokeWidth={3} />
+            {/* Bevel: a light edge top-left, a dark edge bottom-right. */}
+            <circle cx={300} cy={300} r={280} fill="none" stroke="#f5d76e" strokeOpacity={0.45} strokeWidth={1} />
+            <circle cx={300} cy={300} r={262} fill="none" stroke="#000000" strokeOpacity={0.55} strokeWidth={3} />
             <circle cx={300} cy={300} r={262} fill="none" stroke="#c5a059" strokeOpacity={0.6} strokeWidth={1} />
             <circle cx={300} cy={300} r={196} fill="none" stroke="#c5a059" strokeOpacity={0.25} strokeWidth={1} />
             <circle cx={300} cy={300} r={120} fill="none" stroke="#c5a059" strokeOpacity={0.18} strokeWidth={1} />
+            {/* Engraved texture: a ring of small brass dots. */}
+            {Array.from({ length: 36 }).map((_, k) => {
+              const a = (k * 10 * Math.PI) / 180;
+              return (
+                <circle
+                  key={`dot-${k}`}
+                  cx={300 + 228 * Math.sin(a)}
+                  cy={300 - 228 * Math.cos(a)}
+                  r={1.6}
+                  fill="#c5a059"
+                  fillOpacity={0.4}
+                />
+              );
+            })}
+            {/* Engraved dashed ring. */}
+            <circle cx={300} cy={300} r={150} fill="none" stroke="#c5a059" strokeOpacity={0.3} strokeWidth={1} strokeDasharray="1 7" />
             {/* Tick marks around the rim: long every 30deg, short every 6deg. */}
             {Array.from({ length: 60 }).map((_, k) => {
               const a = (k * 6 * Math.PI) / 180;
@@ -153,14 +199,20 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 />
               );
             })}
+            {/* Golden glow at the centre, under the star. */}
+            <circle cx={300} cy={300} r={200} fill="url(#goldGlow)" />
             {/* Eight-point star: long cardinal points, shorter
-                intercardinal points, engraved in antique gold. */}
+                intercardinal points, engraved brass with a bright
+                bevel edge so the metal catches the light. */}
             {[0, 90, 180, 270].map((deg) => (
               <polygon
                 key={`card-${deg}`}
                 points="300,52 312,300 300,300 288,300"
                 fill="url(#compassGold)"
                 fillOpacity={0.9}
+                stroke="#e8c87a"
+                strokeOpacity={0.5}
+                strokeWidth={0.75}
                 transform={`rotate(${deg} 300 300)`}
               />
             ))}
@@ -175,8 +227,9 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 transform={`rotate(${deg} 300 300)`}
               />
             ))}
-            <circle cx={300} cy={300} r={46} fill="#0d0a07" stroke="url(#compassGold)" strokeWidth={2} />
-            <circle cx={300} cy={300} r={8} fill="#c5a059" />
+            <circle cx={300} cy={300} r={46} fill="url(#brassFace)" stroke="url(#compassGold)" strokeWidth={2} />
+            <circle cx={300} cy={300} r={42} fill="none" stroke="#f5d76e" strokeOpacity={0.4} strokeWidth={1} />
+            <circle cx={300} cy={300} r={8} fill="#f5d76e" />
           </svg>
         </div>
 

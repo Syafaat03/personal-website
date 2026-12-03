@@ -105,12 +105,13 @@ export default function App() {
           are no longer referenced (files stay in the repo, unused).
           Warm dark #0D0A07 (this root div's bg) is the fallback. */}
       <div aria-hidden="true" className="parchment-bg pointer-events-none fixed inset-0 z-0" />
-      {/* Dark overlay for readability: lighter on Home (0.45) so the
-          parchment shows more, darker on content pages (0.80) so text
-          keeps WCAG AA contrast over the texture. */}
+      {/* Dark overlay for readability: lighter on Home (0.40) so the
+          parchment map and warm ambient light show more, darker on
+          content pages (0.80) so text keeps WCAG AA contrast over
+          the texture. */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-[#0d0a07]/45" : "bg-[#0d0a07]/80"}`}
+        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-[#0d0a07]/40" : "bg-[#0d0a07]/80"}`}
       />
       {/* R-32: skip link for keyboard users */}
       <a

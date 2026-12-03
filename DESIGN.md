@@ -110,6 +110,38 @@ rendered game-bg artwork)
   border in antique gold (#C5A059) and a dark vignette at its edges,
   because an archive portrait stands upright and blends into the
   parchment.
+- The bottom name bar + action bar ([BACK], [CONFIRM SELECTION],
+  [SETTINGS]) were deleted 3 Dec 2026 at the user's request ("ini
+  hapus saja bkin penuh"), then the classic Action Bar was brought
+  back the same day (deleting it left the bottom hanging and empty):
+  a dim-gold divider with a diamond (◆) and PREVIOUS / ENTER
+  ARCHIVES / NEXT buttons, because a bottom anchor is what makes
+  the screen feel finished instead of floating.
+
+## Royal Classic refinements (3 Dec 2026, user-approved, 4 fixes)
+- Compass 3D: the compass rose now has a radial brass face (lit
+  top, dark recesses), bevel highlight/shadow rings, a drop shadow,
+  engraved dot and dashed rings, and a soft golden radial glow from
+  its centre, because a thin flat line compass looked weightless
+  next to the old 3D gear; the glow makes it read as a lit ancient
+  artefact.
+- Action Bar restored: a dim-gold divider with a diamond (◆) in the
+  middle, then PREVIOUS (wraps to Contact from Home), ENTER
+  ARCHIVES in full bronze gold (opens Projects, his flagship work),
+  and NEXT (About from Home), because all three are real navigation
+  and the empty bottom made the composition feel unfinished.
+- Background depth: the parchment now has five ancient-map contour
+  ring sets at 4-6% opacity at different centres and spacings, a
+  warm ambient glow behind the photo card, and a warm vignette,
+  because the plain black background felt too empty once the
+  circuit lines were gone; the Home overlay was lightened to 0.40
+  so the map shows through.
+- Cinematic photo card: a strong black bottom-to-top gradient
+  (95% to transparent) with a text shadow under the name, classic
+  corner ornaments on all four corners, a thin gold inner glow and
+  an inner hairline frame, because the name text collided with his
+  black suit and the photo looked like a pasted rectangle instead
+  of a legendary character card.
 - Deliberately left out: "Lv. 42", gem/coin counts, the fake date
   "2024.10.26", and "LOADING MODEL... 100%", because every one of
   them is a fabricated number or claim (R-17/R-36/R-38).
