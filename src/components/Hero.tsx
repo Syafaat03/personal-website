@@ -177,7 +177,7 @@ export const Hero: React.FC<HeroProps> = ({
           Motion is toggled by the small icon in the top bar
           (Navbar). */}
       <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:px-12 xl:px-16 h-[100dvh] min-h-[600px] overflow-hidden pt-[76px] pb-3">
-        <div className="grid w-full flex-1 min-h-0 grid-cols-12 gap-10 xl:gap-14 items-center py-2">
+        <div className="grid w-full flex-1 min-h-0 grid-cols-12 gap-8 xl:gap-10 items-center py-2">
           {/* Centre: name + short tagline ONLY (3 Dec 2026
               restructure, 4 columns to 3). No buttons at all here:
               no EXPLORE WORKS, no Download CV, no Contact Me —
@@ -243,41 +243,46 @@ export const Hero: React.FC<HeroProps> = ({
               Home still fits exactly 100dvh. */}
           <div className="hero-anim col-span-7 min-h-0 self-center -translate-y-4 xl:-translate-y-6 xl:translate-x-2" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
             <div className="wet-obsidian-panel relative flex w-full items-stretch overflow-hidden rounded-none">
-            {/* Photo, left inside the shared card. NO forced aspect
-                (3 Dec 2026, user request: "jangan ada batas karena
-                mereka satu kesatuan, jangan paksa persegi,
-                sesuaikan dengan ukuran foto, tapi jika terlalu
-                banyak kosong diatas kepala di foto maka crop saja
-                fotonya"): the old aspect-[4/3] window is gone, and
-                so is the hairline aged-bronze divider (border-r)
-                that split the photo from the stats — the photo and
-                the stats are one seamless unit inside the single
-                outer card frame, with no line between them. The
-                photo div has no aspect of its own now: its height
-                is the card height (flex stretch, driven by the
-                stats column) and its width is 46% of the card,
-                capped at 360px so the crop window stays in range
-                on very wide screens. Crop math, measured from the
-                real studio photo (1792x2390, hair top ~33%, face
-                top ~38%, medal ~74-82%): at lg the window is about
-                273x224 (aspect ~1.22, 61% of the image height
-                visible) and object-position 50% 75% puts it at
-                29-90% of the image — a small margin above his hair
-                and the medal fully visible; at 2xl the photo is
-                capped at 360px wide and the stats column is taller
-                (2xl:py-8, ~256px), so the window is about 360x256
-                (aspect ~1.41, 53% visible) and object-position
-                50% 66% puts it at 31-84% — still a small margin
-                above his hair with the medal fully visible. The
-                img fills the window (width/height 100%,
-                object-fit cover). Grade, vignette and glint stay;
-                the corner ornaments mark the card's corners. The
-                bottom fade is now only a whisper at the very
-                bottom edge (mask starts at 97%, and the old
-                h-28 black gradient overlay is gone) because the
-                medal sits low in the window and the old 85% fade
-                washed its lower half. */}
-            <div className="hero-photo photo-card relative w-[46%] max-w-[360px] shrink-0 overflow-hidden">
+            {/* Photo, left inside the shared card. ENLARGED CARD
+                (3 Dec 2026, user: "kartunya aja yang digedein" —
+                enlarge ONLY the card, not a separate zoom/crop of
+                the photo): the whole wide card itself is bigger —
+                the photo scales with it (object-fit cover, same
+                crop) and the stats stay beside it inside the same
+                bigger card. The photo is NOT zoomed/cropped
+                further. Size changes: photo cap 360px -> 440px,
+                stats text-2xl -> text-3xl, stats padding py-4 ->
+                py-6 (2xl:py-8 -> 2xl:py-10), row gaps space-y-3 ->
+                space-y-5, and the grid gaps narrowed (gap-10 ->
+                gap-8, xl:gap-14 -> xl:gap-10) so the card gets
+                more width from the centre column. Card height is
+                still driven by the stats column, so the photo
+                fills the taller card.
+                THE SEAM (3 Dec 2026, user: "ini mah masih dua
+                kartu yang digabung"): the divider border was
+                already gone, but the seam stayed visible because
+                the photo's dark studio background ended in a hard
+                vertical edge where the panel's wet-obsidian
+                background began. Fixed two ways: (a) the stats
+                zone has NO background of its own now
+                (bg-transparent — it inherits the single card
+                background), and (b) the photo's RIGHT edge fades
+                horizontally into the card (mask composite of the
+                right-edge fade + the bottom fade, plus a gradient
+                overlay), so there is no hard vertical edge where
+                the photo ends. Photo and stats read as one
+                continuous surface. Corner ornaments stay only on
+                the card's outer corners.
+                Crop math, measured from the real studio photo
+                (1792x2390, hair top ~33%, face top ~38%, medal
+                ~74-82%): object-position 50% 75% (50% 66% at
+                2xl) keeps a small margin above his hair with the
+                medal fully visible. The img fills the window
+                (width/height 100%, object-fit cover). Grade,
+                vignette and glint stay. The bottom fade is only a
+                whisper at the very bottom edge (mask starts at
+                97%) because the medal sits low in the window. */}
+            <div className="hero-photo photo-card relative w-[46%] max-w-[440px] shrink-0 overflow-hidden">
               <img
                 src="/images/syafaat_photo.jpg"
                 alt={`${hero.fullName}, S.Kom`}
@@ -304,12 +309,28 @@ export const Hero: React.FC<HeroProps> = ({
                      cropped window (about 78-94% of the window
                      height) and an 85% fade washed its lower
                      half; only the waist below the medal
-                     dissolves now. */
+                     dissolves now.
+                     RIGHT-EDGE FADE (3 Dec 2026, the seam fix):
+                     the mask is the intersection of the right-edge
+                     fade (photo dissolves into the stats zone
+                     from 78% across) and the bottom fade, so the
+                     photo has no hard vertical edge where it
+                     meets the stats — one continuous surface. */
                   WebkitMaskImage:
-                    "linear-gradient(to bottom, #000 97%, transparent 100%)",
+                    "linear-gradient(to right, #000 78%, transparent 100%), linear-gradient(to bottom, #000 97%, transparent 100%)",
                   maskImage:
-                    "linear-gradient(to bottom, #000 97%, transparent 100%)",
+                    "linear-gradient(to right, #000 78%, transparent 100%), linear-gradient(to bottom, #000 97%, transparent 100%)",
+                  WebkitMaskComposite: "source-in",
+                  maskComposite: "intersect",
                 }}
+              />
+              {/* Right-edge blend overlay: reinforces the mask by
+                  washing the photo's right edge into the card's
+                  dark tone, so the studio background cannot end
+                  in a visible vertical line. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-r from-transparent to-[rgba(12,11,10,0.92)]"
               />
               {/* Warm colour grade so the photo reads as part of the
                   same dark-gold canvas instead of pasted on: a warm
@@ -348,26 +369,26 @@ export const Hero: React.FC<HeroProps> = ({
                 numerals, so the values align vertically. The stats
                 are vertically centred beside the photo, with no
                 large empty area above or below them. */}
-            <div className="flex min-h-0 flex-1 flex-col justify-center px-7 py-4 2xl:py-8">
+            <div className="flex min-h-0 flex-1 flex-col justify-center bg-transparent px-7 py-6 2xl:py-10">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">
                 Attributes &amp; Record
               </p>
-              <div className="mt-3 space-y-3">
+              <div className="mt-4 space-y-5">
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">GPA</span>
-                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">3.81</span>
+                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">3.81</span>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">Projects</span>
-                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">8</span>
+                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">8</span>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">Experience Roles</span>
-                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">3</span>
+                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">3</span>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">Credentials</span>
-                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">10</span>
+                  <span className="font-stat tabular-nums text-3xl font-semibold text-[#F2EBDD]">10</span>
                 </div>
               </div>
             </div>
