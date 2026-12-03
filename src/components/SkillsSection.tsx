@@ -29,16 +29,16 @@ export const SkillsSection: React.FC = () => {
         {/* Section Header, stacked: heading first, intro underneath (R-05). */}
         <div className="mb-10 md:mb-14">
           <div className="reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#c5a059] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2">
               <ContourMark className="w-5 h-5" />
               Expertise
             </span>
 
-            <h2 className="text-5xl sm:text-6xl font-semibold text-[#eef2f8] tracking-tight mt-2">
+            <h2 className="text-5xl sm:text-6xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
               Skills &amp; Competencies
             </h2>
           </div>
-          <p className="text-base sm:text-lg text-[#c3cddd] leading-relaxed font-sans max-w-2xl mt-4 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+          <p className="text-base sm:text-lg text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-4 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             A practical toolkit spanning artificial intelligence, data,
             computer systems, software, and collaborative problem-solving.
           </p>
@@ -59,11 +59,11 @@ export const SkillsSection: React.FC = () => {
               >
                 {/* Category Header */}
                 <div className="flex items-center gap-3 mb-6 pb-3 border-b border-white/10">
-                  <div className="p-2 rounded-lg border border-white/10 bg-[#b8934a]/15 text-[#c5a059]">
+                  <div className="p-2 rounded-lg border border-white/10 bg-[#B59E72]/15 text-[#B59E72]">
                     <Icon className="w-4 h-4" />
                   </div>
 
-                  <h3 className="text-sm font-bold text-[#eef2f8] tracking-wide font-sans">
+                  <h3 className="text-sm font-bold text-[#F2EBDD] tracking-wide font-sans">
                     {category.title}
                   </h3>
                 </div>
@@ -78,8 +78,8 @@ export const SkillsSection: React.FC = () => {
                         key={skill}
                         className={`skill-badge px-3 py-1.5 rounded-lg text-xs font-medium font-sans border transition-colors ${
                           isCore
-                            ? "bg-[#b8934a]/15 text-[#c5a059] border-white/10 shadow-none"
-                            : "bg-[#1c1712] text-[#c3cddd] border-transparent hover:border-white/10"
+                            ? "bg-[#B59E72]/15 text-[#B59E72] border-white/10 shadow-none"
+                            : "bg-[#1c1712] text-[#CFC6B4] border-transparent hover:border-white/10"
                         }`}
                       >
                         {skill}

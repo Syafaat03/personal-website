@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonts — ROYAL CLASSIC (3 Dec 2026 pivot, supersedes Futura/Jost
+  /* Fonts · ROYAL CLASSIC (3 Dec 2026 pivot, supersedes Futura/Jost
      headings): Cinzel for classical carved-stone headings and section
      labels, Cormorant Garamond for stat numbers, Montserrat (the
      Gotham-like body) for readable body text. */
@@ -17,18 +17,18 @@
     --font-stat: 'Cormorant Garamond', 'Cinzel', serif;
     /* Royal Classic palette (3 Dec 2026 pivot): warm dark parchment
        page, dark slate panels, antique gold accent */
-    --peach: #16120c;
-    --peach-deep: #b8934a;
-    --sky-pastel: #191410;
-    --leaf-pastel: #1c1712;
-    --lavender-pastel: #1c1712;
-    --ink: #eef2f8;
+    --peach: #14100b;
+    --peach-deep: #B59E72;
+    --sky-pastel: #1a1510;
+    --leaf-pastel: #14100b;
+    --lavender-pastel: #14100b;
+    --ink: #F2EBDD;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0d0a07;
-    color: #eef2f8;
+    background-color: #0b0a09;
+    color: #F2EBDD;
   }
 
   /* R-39: every interactive element shows it can be used; disabled ones do not */
@@ -48,7 +48,7 @@
 
   /* R-32: visible focus indicator everywhere (never removed, only restyled) */
   :focus-visible {
-    outline: 2px solid #c5a059;
+    outline: 2px solid #B59E72;
     outline-offset: 2px;
   }
 
@@ -84,22 +84,22 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #191410;
+  background: #14100b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a3a5c;
+  background: #5C4928;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8934a;
+  background: #B59E72;
 }
 
 /* =====================================================
    HUD framing (game character-select, 3 Dec 2026)
    Thin gold frames, corner brackets, and a subtle
-   circuit/grid texture on the dark navy-black page.
+   circuit/grid texture on the warm obsidian-black page.
    All gold-on-dark text pairs below pass WCAG AA;
    gold is used for large headings/labels, never for
    small body text on dark. ===================================================== */
@@ -109,29 +109,35 @@
    the page reads as an old archive, not a circuit board. The
    game-bg JPGs are no longer used as background. */
 .parchment-bg {
-  background-color: #0d0a07;
+  background-color: #0b0a09;
   background-image:
+    /* Very dim warm centre glow (#1A1510) behind the 3D object on
+       the left, so the sphere sits in a pool of warm dark air. */
+    radial-gradient(ellipse 38% 55% at 10% 50%, #1a1510 0%, rgba(26, 21, 16, 0.55) 45%, transparent 70%),
+    /* Sharp pale cold-gold light from the object's top-right,
+       almost no ambient light: a tight pale glow, the rest dark. */
+    radial-gradient(ellipse 26% 30% at 22% 16%, rgba(255, 240, 212, 0.07) 0%, transparent 60%),
     /* Warm dim ambient light behind the photo card (right-centre),
        so the screen has depth instead of flat black. */
-    radial-gradient(ellipse 45% 55% at 72% 42%, rgba(197, 160, 89, 0.09) 0%, transparent 65%),
-    radial-gradient(ellipse 90% 70% at 50% 30%, rgba(197, 160, 89, 0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 45% at 82% 78%, rgba(197, 160, 89, 0.05) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 40% at 12% 85%, rgba(120, 90, 40, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 55% at 72% 42%, rgba(181, 158, 114, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 90% 70% at 50% 30%, rgba(181, 158, 114, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 82% 78%, rgba(181, 158, 114, 0.04) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 12% 85%, rgba(120, 90, 40, 0.05) 0%, transparent 65%),
     /* Ancient topographic / fantasy-map contour rings at 4-6%
        opacity (3 Dec 2026 refinement): several ring sets at
-       different centres and spacings, so the parchment reads as
+       different centres and spacings, so the obsidian reads as
        an old map with real depth, not empty black. */
-    repeating-radial-gradient(circle at 78% 22%, transparent 0, transparent 56px, rgba(197, 160, 89, 0.05) 56px, rgba(197, 160, 89, 0.05) 57px, transparent 58px),
-    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(197, 160, 89, 0.04) 72px, rgba(197, 160, 89, 0.04) 73px, transparent 74px),
-    repeating-radial-gradient(circle at 45% 55%, transparent 0, transparent 88px, rgba(197, 160, 89, 0.045) 88px, rgba(197, 160, 89, 0.045) 89px, transparent 90px),
-    repeating-radial-gradient(circle at 90% 60%, transparent 0, transparent 44px, rgba(197, 160, 89, 0.055) 44px, rgba(197, 160, 89, 0.055) 45px, transparent 46px),
-    repeating-radial-gradient(circle at 8% 18%, transparent 0, transparent 64px, rgba(197, 160, 89, 0.04) 64px, rgba(197, 160, 89, 0.04) 65px, transparent 66px),
+    repeating-radial-gradient(circle at 78% 22%, transparent 0, transparent 56px, rgba(181, 158, 114, 0.05) 56px, rgba(181, 158, 114, 0.05) 57px, transparent 58px),
+    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(181, 158, 114, 0.04) 72px, rgba(181, 158, 114, 0.04) 73px, transparent 74px),
+    repeating-radial-gradient(circle at 45% 55%, transparent 0, transparent 88px, rgba(181, 158, 114, 0.045) 88px, rgba(181, 158, 114, 0.045) 89px, transparent 90px),
+    repeating-radial-gradient(circle at 90% 60%, transparent 0, transparent 44px, rgba(181, 158, 114, 0.055) 44px, rgba(181, 158, 114, 0.055) 45px, transparent 46px),
+    repeating-radial-gradient(circle at 8% 18%, transparent 0, transparent 64px, rgba(181, 158, 114, 0.04) 64px, rgba(181, 158, 114, 0.04) 65px, transparent 66px),
     /* Warm ambient vignette: dim light at the edges, dark corners. */
     radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
 }
 .hud-frame {
   position: relative;
-  border: 1px solid rgba(184, 147, 74, 0.35);
+  border: 1px solid rgba(92, 73, 40, 0.6);
 }
 .hud-frame::before,
 .hud-frame::after {
@@ -144,28 +150,28 @@
 .hud-frame::before {
   top: -1px;
   left: -1px;
-  border-top: 2px solid #c5a059;
-  border-left: 2px solid #c5a059;
+  border-top: 2px solid #B59E72;
+  border-left: 2px solid #B59E72;
 }
 .hud-frame::after {
   bottom: -1px;
   right: -1px;
-  border-bottom: 2px solid #c5a059;
-  border-right: 2px solid #c5a059;
+  border-bottom: 2px solid #B59E72;
+  border-right: 2px solid #B59E72;
 }
 .hud-panel {
   background: linear-gradient(180deg, rgba(28, 23, 18, 0.92), rgba(20, 16, 10, 0.92));
-  border: 1px solid rgba(197, 160, 89, 0.45);
+  border: 1px solid rgba(92, 73, 40, 0.55);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
 }
 .hud-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(184, 147, 74, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(92, 73, 40, 0.7), transparent);
 }
-/* Active gear-menu button: gold glow so the selected page reads
-   as the lit button on the gear, like image 1. */
-.compass-btn-active {
-  box-shadow: 0 0 0 2px #b8934a, 0 0 22px rgba(245, 214, 110, 0.55);
+/* Active sphere-menu button: champagne glow so the selected page
+   reads as the lit button on the armillary sphere. */
+.sphere-btn-active {
+  box-shadow: 0 0 0 2px #B59E72, 0 0 22px rgba(255, 240, 212, 0.3);
 }
 
 /* =====================================================
@@ -203,12 +209,12 @@ html {
 
 /* Slow peach-gradient drift on the hero banner / contact footer */
 .hero-gradient {
-  background-image: linear-gradient(135deg, #191410 0%, #241a10 50%, #191410 100%);
+  background-image: linear-gradient(135deg, #0b0a09 0%, #1a1510 50%, #0b0a09 100%);
   background-size: 180% 180%;
   animation: gradient-drift 14s ease-in-out infinite alternate;
 }
 
-/* Hero photo: straight, no tilt (Royal Classic, 3 Dec 2026) — the
+/* Hero photo: straight, no tilt (Royal Classic, 3 Dec 2026) · the
    portrait stands upright like an archive portrait. */
 .hero-photo {
   transform: none;
@@ -283,17 +289,122 @@ html {
   transition: none;
 }
 
-/* GameMenu compass: the ancient compass rose / astrolabe rotates
-   very slowly in place (Royal Classic, 3 Dec 2026). The motion
-   control and prefers-reduced-motion stop it. */
-@keyframes compass-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+/* Armillary sphere rings (AAA medieval, 3 Dec 2026 · pure
+   SVG/CSS, no Three.js): each ring group turns on its own axis at
+   its own speed and direction. A ring's gyro keyframes combine an
+   in-plane rotation with a scaleY flip, so the ring reads as
+   turning in 3D rather than spinning flat like a wheel.
+   transform-box: view-box + transform-origin at the sphere centre
+   (300px 300px) keep every ring centred while it turns. The motion
+   control and prefers-reduced-motion stop all of them. */
+.sphere-ring-a, .sphere-ring-b, .sphere-ring-c, .sphere-ring-d, .sphere-ring-e {
+  transform-box: view-box;
+  transform-origin: 300px 300px;
 }
-.compass-slow {
-  animation: compass-spin 180s linear infinite;
+@keyframes gyro-a {
+  0% { transform: rotate(0deg) scaleY(1); }
+  50% { transform: rotate(180deg) scaleY(0.35); }
+  100% { transform: rotate(360deg) scaleY(1); }
 }
-.motion-paused .compass-slow {
+@keyframes gyro-b {
+  0% { transform: rotate(360deg) scaleY(1); }
+  50% { transform: rotate(180deg) scaleY(0.4); }
+  100% { transform: rotate(0deg) scaleY(1); }
+}
+@keyframes gyro-c {
+  0% { transform: rotate(0deg) scaleY(1); }
+  50% { transform: rotate(180deg) scaleY(0.3); }
+  100% { transform: rotate(360deg) scaleY(1); }
+}
+@keyframes gyro-d {
+  0% { transform: rotate(360deg) scaleY(1); }
+  50% { transform: rotate(180deg) scaleY(0.45); }
+  100% { transform: rotate(0deg) scaleY(1); }
+}
+@keyframes gyro-e {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.sphere-ring-a { animation: gyro-a 46s ease-in-out infinite; }
+.sphere-ring-b { animation: gyro-b 38s ease-in-out infinite; }
+.sphere-ring-c { animation: gyro-c 64s ease-in-out infinite; }
+.sphere-ring-d { animation: gyro-d 30s ease-in-out infinite; }
+.sphere-ring-e { animation: gyro-e 120s linear infinite; }
+.motion-paused .sphere-ring-a,
+.motion-paused .sphere-ring-b,
+.motion-paused .sphere-ring-c,
+.motion-paused .sphere-ring-d,
+.motion-paused .sphere-ring-e {
+  animation: none;
+}
+
+/* Wet & sharp UI panels (AAA, 3 Dec 2026 · the user's CSS,
+   adapted): wet obsidian with a sharp shine on the top edge only,
+   absolute 90-degree corners, deep black shadow. Border colours
+   are set by Tailwind classes on the element itself (an unlayered
+   rule here would beat the layered utilities), so this class only
+   carries the background, radius, shadow and blur. */
+.wet-obsidian-panel {
+  background: linear-gradient(165deg, rgba(24, 22, 20, 0.88), rgba(8, 8, 8, 0.96));
+  border-radius: 0;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+/* Light-reflection glint sweeping across the photo card on hover:
+   a thin pale-gold sheen crossing left to right. Hover only,
+   disabled when motion is paused or reduced. */
+.photo-card {
+  position: relative;
+}
+.photo-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 240, 212, 0.16) 50%, transparent 58%);
+  transform: translateX(-130%);
+  transition: transform 0.9s ease;
+}
+.photo-card:hover .photo-glint {
+  transform: translateX(130%);
+}
+.motion-paused .photo-glint {
+  display: none;
+}
+
+/* Atmosphere (Atmosphere.tsx): gold dust motes drifting around the
+   sphere, fine rain/dew falling, slow dark fog banks. */
+@keyframes dust-drift {
+  0% { transform: translate(0, 0); opacity: var(--mote-o, 0.2); }
+  50% { opacity: calc(var(--mote-o, 0.2) * 0.45); }
+  100% { transform: translate(10px, -18px); opacity: var(--mote-o, 0.2); }
+}
+.dust-mote {
+  animation: dust-drift var(--mote-d, 24s) ease-in-out infinite alternate;
+  animation-delay: var(--mote-delay, 0s);
+}
+@keyframes rain-fall {
+  from { transform: translateY(-6vh); }
+  to { transform: translateY(106vh); }
+}
+.rain-drop {
+  animation: rain-fall var(--rain-d, 12s) linear infinite;
+  animation-delay: var(--rain-delay, 0s);
+}
+@keyframes fog-drift {
+  from { transform: translateX(-6vw); }
+  to { transform: translateX(6vw); }
+}
+.fog-blob {
+  animation: fog-drift 70s ease-in-out infinite alternate;
+}
+.fog-blob--late {
+  animation-duration: 90s;
+  animation-direction: alternate-reverse;
+}
+.motion-paused .dust-mote,
+.motion-paused .rain-drop,
+.motion-paused .fog-blob {
   animation: none;
 }
 
@@ -383,7 +494,7 @@ html {
 
 /* Skill badges: pale yellow-green highlight on hover (template Services row) */
 .skill-badge:hover {
-  background: rgba(184, 147, 74, 0.25);
+  background: rgba(181, 158, 114, 0.25);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -404,9 +515,19 @@ html {
   .float-soft {
     animation: none !important;
   }
-  .compass-slow,
+  .sphere-ring-a,
+  .sphere-ring-b,
+  .sphere-ring-c,
+  .sphere-ring-d,
+  .sphere-ring-e,
+  .dust-mote,
+  .rain-drop,
+  .fog-blob,
   .game-tap-spin {
     animation: none !important;
+  }
+  .photo-glint {
+    display: none !important;
   }
   .page-view,
   .page-view.page-leaving {

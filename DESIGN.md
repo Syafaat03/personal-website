@@ -7,17 +7,19 @@ Design Read: a personal portfolio for a fresh graduate seeking AI / data roles,
 in a Royal Classic archive style, dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
 
 ## Palette (R-29: 2 core darks + 1 accent, neutrals free)
-- Warm dark parchment `#0D0A07` is the page background and `#1C1712` /
-  `#16120C` are the panel backgrounds, because the Royal Classic archive
-  is warm dark slate/parchment, not cold navy; sections stay translucent
-  over the parchment texture for separation.
-- Antique gold `#C5A059` (muted bronze `#B8934A` for primary buttons) is
-  the single accent, because one muted accent keeps the page calm and
-  every gold element (compass, active ring, archive frames) reads as
-  "the important thing"; gold buttons use dark text, because light text
-  on gold fails WCAG AA.
-- Text `#EEF2F8` primary and `#C3CDDD` secondary on the dark panels, because
-  both pairs pass WCAG AA at 4.5:1 (checked with the antislop-human checker).
+- Warm obsidian black `#0B0A09` is the page background (NOT navy — the
+  last blue tint is gone), with a very dim warm centre glow `#1A1510`
+  behind the 3D object, because a AAA medieval night is thick warm
+  black with one dim warm light, not a flat dark blue.
+- Pale / champagne gold `#B59E72` is the single accent for active text
+  and icons, and aged bronze `#5C4928` is the thin border-line colour,
+  because real old metal is dark with narrow pale highlights, not
+  saturated bright yellow; gold buttons use dark `#1A1510` text, because
+  light text on gold fails WCAG AA.
+- Text `#F2EBDD` primary (warm off-white) and `#CFC6B4` secondary (warm
+  grey) on the dark panels, because both pairs pass WCAG AA at 4.5:1
+  (checked with the antislop-human checker) and neither carries the old
+  blue-grey tint.
 
 ## Typography (R-06)
 - Cinzel (classical carved-stone) for h1/h2 and section labels, because
@@ -242,3 +244,50 @@ rendered game-bg artwork)
 
 ## Desktop Home fits one screen, no scroll (user request, 3 Dec 2026)
 - The desktop Home column is exactly 100dvh tall with overflow hidden and only pt-[84px] to clear the fixed navbar, because the old section padding (lg:pt-36 lg:pb-24) plus a min-h of calc(100dvh-72px) made the page ~168px taller than the viewport; after the bottom name bar + action bar were deleted (3 Dec 2026, user request) the heading, photo (340px, 360px on xl), and panel (260px) were enlarged to fill the freed space and the full 1366x768 budget.
+
+## AAA medieval: armillary sphere (3 Dec 2026, supersedes the compass)
+- The left object is an Armillary Sphere, not a compass: tiered wet-forged
+  brass rings turning independently on different axes around a glowing
+  warm core, because a sphere has the mechanical complexity of the first
+  gear with a royal-classic soul, and it fits an AI & Computer Systems
+  profile (astronomy instruments are the old world's computers).
+- Pure SVG/CSS, no Three.js and no new dependency: each ring group has its
+  own gyro keyframe animation (in-plane rotation + scaleY flip, so a ring
+  reads as turning on its own axis), because a 3D library would bloat the
+  build and risk the snapshot-push flow for a decorative object.
+- Wet forged metal (the user's Three.js values translated to CSS:
+  roughness 0.16, clearcoat 1.0, clearcoatRoughness 0.1, envMapIntensity
+  1.8): dark #2B2318 base, sharp pale-gold rim highlight (#FFF0D4) on the
+  top-right edges only — 80% of the object sunk in wet dark black, 20% of
+  the engraved edges reflecting a super-sharp white-gold line like a
+  sword's edge — because even lighting and flat bright gold are what make
+  a render read as cartoon.
+- One sharp pale cold-gold light (#FFF0D4) from the sphere's top-right
+  and almost no ambient light, because a single hard key light is what
+  makes AAA metal look real; the glow is a tight radial gradient, the
+  rest of the scene stays much darker.
+- No divider line between the sphere and the page: the rings are open
+  (no filled disc), the page lost its hud-frame box, and the sphere sinks
+  into the dark space, because a vertical seam makes the screen read as
+  an ordinary dashboard split in two. The nav buttons orbit fixed on
+  the sphere's outer edge, because floating on the object's rim is more
+  organic and luxurious than sitting in a panel.
+
+## AAA medieval: wet panels, atmosphere (3 Dec 2026)
+- `.wet-obsidian-panel` (user's CSS, adapted) on the ATTRIBUTES & RECORD
+  panel and the photo card: linear-gradient(165deg, rgba(24,22,20,0.88),
+  rgba(8,8,8,0.96)), sharp wet shine on the top edge only, absolute
+  90-degree corners, 0 25px 50px black shadow, blur(12px), because wet
+  black stone with one sharp top shine reads as expensive; border colours
+  stay in Tailwind classes, because an unlayered rule would beat the
+  layered utilities. The photo card keeps its corner ornaments and
+  double gold border on top of the wet panel.
+- Atmosphere (Atmosphere.tsx): 26 gold dust motes (1-2px, 15-25% opacity)
+  drifting around the sphere, 18 fine rain/dew particles falling slowly,
+  two slow dark fog banks, because micro-particles in a shaft of light
+  are what trick the eye into seeing a real room; all of it freezes when
+  motion is paused or reduced.
+- The photo card has a hover-only light-reflection glint sweeping across
+  it (.photo-glint), because a single sheen crossing the portrait on
+  hover is the AAA "legendary card" touch; it is off when motion is
+  paused or reduced.

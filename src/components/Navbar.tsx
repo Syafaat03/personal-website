@@ -36,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   // Desktop header carries NO section links: the full-height left
-  // compass is the site's navigation. The mobile dropdown below keeps
+  // armillary sphere is the site.s navigation. The mobile dropdown below keeps
   // the same pages, because the bottom arc bar is small and the dropdown is
   // the readable fallback.
   const navLinks: { label: string; page: PageId }[] = [
@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               transparent over the dark hero. Full-width (3 Dec 2026):
               the bar stretches edge to edge — the old lg:left-72
               offset left the header's left end empty, and the wide
-              lg:px-16 xl:px-24 padding left both ends empty. The compass
+              lg:px-16 xl:px-24 padding left both ends empty. The armillary sphere
               wheel is vertically centred, so it never reaches up into
               the header strip. */
             "bg-[#16120c]/85 backdrop-blur-md lg:bg-transparent py-5"
@@ -83,15 +83,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="nav-logo"
             aria-current={currentPage === "home" ? "page" : undefined}
           >
-            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#c5a059] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#B59E72] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               S
             </div>
-            <span className="font-sans font-bold text-sm text-[#eef2f8] tracking-tight group-hover:text-[#c5a059] transition-colors">
+            <span className="font-sans font-bold text-sm text-[#F2EBDD] tracking-tight group-hover:text-[#B59E72] transition-colors">
               Syafaat Muhammad
             </span>
           </a>
 
-          {/* No desktop section links here: the left compass is the
+          {/* No desktop section links here: the left armillary sphere is the
               navigation on desktop. Only logo, social links, and the
               motion icon. The GPA badge and Download CV button were
               removed 3 Dec 2026 (Royal Classic): that info already
@@ -103,7 +103,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={portfolioData.hero.actions.github}
               target="_blank"
               rel="noreferrer"
-              aria-label="GitHub" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#c3cddd] hover:text-[#eef2f8] transition-all text-xs flex items-center justify-center"
+              aria-label="GitHub" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#F2EBDD] transition-all text-xs flex items-center justify-center"
               title="GitHub"
               id="nav-github-link"
             >
@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={portfolioData.hero.actions.linkedin}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#c3cddd] hover:text-[#c5a059] transition-all text-xs flex items-center justify-center"
+              aria-label="LinkedIn" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#B59E72] transition-all text-xs flex items-center justify-center"
               title="LinkedIn"
               id="nav-linkedin-link"
             >
@@ -130,7 +130,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-pressed={motionPaused}
               aria-label={motionPaused ? "Resume motion" : "Pause motion"}
               title={motionPaused ? "Resume motion" : "Pause motion"}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#c3cddd] hover:text-[#eef2f8] transition-all text-xs flex items-center justify-center cursor-pointer"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#F2EBDD] transition-all text-xs flex items-center justify-center cursor-pointer"
               id="nav-motion-btn"
             >
               {motionPaused ? (
@@ -149,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-pressed={motionPaused}
               aria-label={motionPaused ? "Resume motion" : "Pause motion"}
               title={motionPaused ? "Resume motion" : "Pause motion"}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-[#1c1712] text-[#eef2f8] flex items-center justify-center cursor-pointer"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-[#1c1712] text-[#F2EBDD] flex items-center justify-center cursor-pointer"
             >
               {motionPaused ? (
                 <Play className="w-4 h-4" aria-hidden="true" />
@@ -159,7 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-[#1c1712] text-[#eef2f8] flex items-center justify-center"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-[#1c1712] text-[#F2EBDD] flex items-center justify-center"
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
@@ -175,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="md:hidden mt-3 p-4 rounded-xl bg-[#1c1712] shadow-2xl flex flex-col gap-3 font-sans text-sm text-[#c3cddd]">
+          <div id="mobile-menu" className="md:hidden mt-3 p-4 rounded-xl bg-[#1c1712] shadow-2xl flex flex-col gap-3 font-sans text-sm text-[#CFC6B4]">
             {navLinks.map((link) => (
               <a
                 key={link.page}
@@ -185,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   goTo(link.page);
                 }}
                 aria-current={currentPage === link.page ? "page" : undefined}
-                className="py-1.5 px-2 rounded hover:bg-white/10 hover:text-[#eef2f8] transition-colors"
+                className="py-1.5 px-2 rounded hover:bg-white/10 hover:text-[#F2EBDD] transition-colors"
               >
                 {link.label}
               </a>
@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={portfolioData.hero.actions.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-2 text-center rounded-lg bg-[#1c1712] text-[#c3cddd] text-xs font-sans"
+                className="flex-1 py-2 text-center rounded-lg bg-[#1c1712] text-[#CFC6B4] text-xs font-sans"
               >
                 GitHub
               </a>
@@ -203,7 +203,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={portfolioData.hero.actions.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-2 text-center rounded-lg bg-[#1c1712] text-[#c5a059] text-xs font-sans"
+                className="flex-1 py-2 text-center rounded-lg bg-[#1c1712] text-[#B59E72] text-xs font-sans"
               >
                 LinkedIn
               </a>

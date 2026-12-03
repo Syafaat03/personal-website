@@ -9,6 +9,7 @@ import { ExperienceSection } from "./components/ExperienceSection";
 import { EducationSection } from "./components/EducationSection";
 import { ContactSection } from "./components/ContactSection";
 import { ResumeModal } from "./components/ResumeModal";
+import { Atmosphere } from "./components/Atmosphere";
 import { useScrollReveal } from "./hooks/useScrollReveal";
 import { parseHash, pageHash, type PageId } from "./pages";
 
@@ -79,7 +80,7 @@ export default function App() {
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (motionPaused || reduced) {
-        // Motion off: instant swap, no compass wait, no transition.
+        // Motion off: instant swap, no sphere wait, no transition.
         window.location.hash = pageHash(target);
         return;
       }
@@ -96,23 +97,31 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0d0a07] text-[#eef2f8] relative selection:bg-[#F08A2E] selection:text-[#111111] font-sans overflow-x-hidden">
-      {/* Site-wide MAIN background — ROYAL CLASSIC (3 Dec 2026 pivot,
-          supersedes the sci-fi game-bg JPGs): dark parchment paper /
-          black slate with faint antique-map contour rings, fixed,
-          inset-0, cover, edge to edge on EVERY page — including under
-          the header and under the mobile arc menu. The game-bg JPGs
-          are no longer referenced (files stay in the repo, unused).
-          Warm dark #0D0A07 (this root div's bg) is the fallback. */}
+    <div className="min-h-screen bg-[#0b0a09] text-[#F2EBDD] relative selection:bg-[#B59E72] selection:text-[#111111] font-sans overflow-x-hidden">
+      {/* Site-wide MAIN background · AAA MEDIEVAL (3 Dec 2026,
+          supersedes the Royal Classic parchment): warm obsidian
+          black #0B0A09, NOT navy · with a very dim warm centre glow
+          (#1A1510) behind the 3D object on the left and a sharp pale
+          cold-gold light from the object's top-right (see
+          GameMenu.tsx), so the night / throne-room air feels thick
+          and expensive. The background is fixed, inset-0, cover,
+          edge to edge on EVERY page · including under the header and
+          under the mobile arc menu. Warm dark #0B0A09 (this root
+          div's bg) is the fallback. Faint antique-map contour rings
+          (4-6% opacity) survive inside .parchment-bg in index.css. */}
       <div aria-hidden="true" className="parchment-bg pointer-events-none fixed inset-0 z-0" />
       {/* Dark overlay for readability: lighter on Home (0.40) so the
-          parchment map and warm ambient light show more, darker on
+          map and warm ambient light show more, darker on
           content pages (0.80) so text keeps WCAG AA contrast over
           the texture. */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-[#0d0a07]/40" : "bg-[#0d0a07]/80"}`}
+        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-[#0b0a09]/40" : "bg-[#0b0a09]/80"}`}
       />
+      {/* Atmosphere: gold dust motes around the sphere, fine
+          rain/dew, slow dark fog (Atmosphere.tsx). Frozen when
+          motion is paused or reduced. */}
+      <Atmosphere />
       {/* R-32: skip link for keyboard users */}
       <a
         href="#main"
@@ -122,8 +131,8 @@ export default function App() {
       </a>
 
       {/* Content Wrapper: on desktop it sits to the right of the
-          half-compass (its visible half reaches ~300px from the
-          left edge), so nothing hides under the compass. */}
+          armillary sphere (its visible half reaches ~300px from the
+          left edge), so nothing hides under the sphere. */}
       <div className="relative z-10 lg:pl-72">
         <Navbar
           currentPage={page}
@@ -141,9 +150,14 @@ export default function App() {
           {/* key remounts the page, so the enter animation replays on
               every page change; the leaving class fades the old page out
               during the leave transition before the swap. */}
+          {/* No hud-frame here anymore (AAA, 3 Dec 2026): the page
+              has NO box/frame around it and NO vertical divider
+              line between the sphere and the page · the sphere
+              sinks into the dark space and the content floats in
+              it, seamless depth instead of a dashboard split. */}
           <div
             key={page}
-            className={`page-view hud-frame min-h-[calc(100dvh-72px)] ${
+            className={`page-view min-h-[calc(100dvh-72px)] ${
               phase === "leaving" ? "page-leaving" : ""
             }`}
           >
