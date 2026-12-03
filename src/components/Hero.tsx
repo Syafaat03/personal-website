@@ -208,19 +208,26 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          {/* Right: the character + his stats, merged into one
-              column (3 Dec 2026 restructure). The stats panel sits
-              beside the photo; IoU/Dice and the thesis note moved
-              to the Projects page, so Home shows only the 4 selling
+          {/* Right: the character + his stats, side by side (the
+              merge-into-one-frame idea was superseded 3 Dec 2026:
+              the user asked instead to ENLARGE the photo so it
+              fills its frame, no empty space above it. The photo
+              now stretches the full height of the right column,
+              top-aligned with the Attributes panel; the panel is
+              widened to balance it. Home shows only the 4 selling
               stats: GPA, Projects, Experience Roles, Credentials. */}
-          <div className="hero-anim col-span-7 flex items-stretch justify-end gap-8 min-h-0" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
-            {/* Portrait — de-framed (3 Dec 2026 restructure): no rigid
-                box frame, no inner hairline frame; the photo blends
-                into the dark background with a vignette and a soft
-                bottom fade. Only the small corner ornaments stay, as
-                light accents, not a box. The repeated name plate is
-                gone: the name appears once, in the centre heading. */}
-            <div className="hero-photo photo-card wet-obsidian-panel relative overflow-hidden rounded-none aspect-[3/4] w-full max-w-[320px] xl:max-w-[340px]">
+          <div className="hero-anim col-span-7 flex items-stretch justify-end gap-8 min-h-0 self-stretch" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
+            {/* Portrait, ENLARGED (3 Dec 2026, user request: "kita
+                perbesar aja kali ukuran fotonya"): no aspect-[3/4]
+                cap anymore, the wrapper is flex-1 / min-h-0 inside
+                the stretched column, so the photo fills the full
+                column height, top-aligned with the panel. The new
+                studio photo has a large empty dark area above his
+                head, so object-position 50% 68% focuses the crop on
+                him and cuts that dead space out instead of showing
+                it as an empty frame above him. Corner ornaments,
+                vignette, grade, glint and bottom fade stay. */}
+            <div className="hero-photo photo-card wet-obsidian-panel relative min-h-0 w-full max-w-[400px] flex-1 overflow-hidden rounded-none xl:max-w-[430px]">
               <img
                 src="/images/syafaat_photo.jpg"
                 alt={`${hero.fullName}, S.Kom`}
@@ -228,7 +235,8 @@ export const Hero: React.FC<HeroProps> = ({
                 height={1280}
                 fetchpriority="high"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-top"
+                className="h-full w-full object-cover"
+                style={{ objectPosition: "50% 68%" }}
               />
               {/* Warm colour grade so the photo reads as part of the
                   same dark-gold canvas instead of pasted on: a warm
@@ -277,7 +285,7 @@ export const Hero: React.FC<HeroProps> = ({
                 justify-center) so it never floats alone, and its
                 right edge sits one container padding (xl:px-16)
                 from the screen edge. */}
-            <div className="wet-obsidian-panel w-[240px] xl:w-[260px] shrink-0 self-stretch rounded-none p-6 flex flex-col justify-center">
+            <div className="wet-obsidian-panel w-[260px] xl:w-[280px] shrink-0 self-stretch rounded-none p-6 flex flex-col justify-center">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">
                 Attributes &amp; Record
               </p>
