@@ -339,6 +339,35 @@ html {
   animation: none;
 }
 
+/* 3D brass compass centrepiece (3 Dec 2026 · replaces the armillary
+   sphere in the orbit menu, like the gear before it): the compass
+   photo turns slowly in place, while the menu buttons stay fixed.
+   SPEED (3 Dec 2026, user: "harus terasa tapi tidak mengganggu
+   dan dapat dinikmati" — felt but not distracting, enjoyable):
+   120s per turn — a calm, clearly perceptible drift, slow and
+   relaxing, not a fast spin; 180s would be too slow to feel. The
+   soft sphere background turns even slower, 300s per turn. Both
+   freeze when motion is paused or reduced (see the .motion-paused
+   rule below and the prefers-reduced-motion block). */
+@keyframes compass-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.compass-spin {
+  animation: compass-spin 120s linear infinite;
+}
+@keyframes sphere-bg-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.sphere-bg-spin {
+  animation: sphere-bg-spin 300s linear infinite;
+}
+.motion-paused .compass-spin,
+.motion-paused .sphere-bg-spin {
+  animation: none;
+}
+
 /* Wet & sharp UI panels (AAA, 3 Dec 2026 · the user's CSS,
    adapted): wet obsidian with a sharp shine on the top edge only,
    absolute 90-degree corners, deep black shadow. Border colours
@@ -521,6 +550,8 @@ html {
   .sphere-ring-c,
   .sphere-ring-d,
   .sphere-ring-e,
+  .compass-spin,
+  .sphere-bg-spin,
   .dust-mote,
   .rain-drop,
   .fog-blob,

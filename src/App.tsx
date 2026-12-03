@@ -10,6 +10,7 @@ import { EducationSection } from "./components/EducationSection";
 import { ContactSection } from "./components/ContactSection";
 import { ResumeModal } from "./components/ResumeModal";
 import { Atmosphere } from "./components/Atmosphere";
+import { ArmillarySphere } from "./components/ArmillarySphere";
 import { useScrollReveal } from "./hooks/useScrollReveal";
 import { parseHash, pageHash, type PageId } from "./pages";
 
@@ -118,6 +119,42 @@ export default function App() {
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-[#0b0a09]/40" : "bg-[#0b0a09]/80"}`}
       />
+      {/* SOFT ARMILLARY SPHERE BACKGROUND (3 Dec 2026 · the user
+          asked the thing that used to spin in the menu to become
+          the background of the whole webpage, but soft): the same
+          SVG sphere, now behind all content on EVERY page. It is
+          very faint (8% opacity, and its rings are already dim
+          inside the SVG), very large (150vmin, centred), turning
+          very slowly on its own (300s per turn, sphere-bg-spin in
+          index.css), with its inner gyro rings frozen (the whole
+          disc turning is movement enough at this faintness) and a
+          radial mask fading its edges into the obsidian, so it
+          never fights the text. It sits above the readability
+          overlay above (same z-0, later in the DOM) so the overlay
+          does not dim it further, and below the Atmosphere (z-1)
+          and the content (z-10). The warm obsidian theme
+          (#0B0A09) and the faint antique-map contours in
+          .parchment-bg stay underneath it. Frozen when motion is
+          paused or reduced. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
+      >
+        {/* The spin animation lives on this child (not on the
+            centred wrapper): an animation's transform would
+            override the centring translate. */}
+        <div
+          className="sphere-bg-spin relative h-[150vmin] w-[150vmin] shrink-0 opacity-[0.08]"
+          style={{
+            maskImage:
+              "radial-gradient(circle at 50% 50%, #000 52%, transparent 72%)",
+            WebkitMaskImage:
+              "radial-gradient(circle at 50% 50%, #000 52%, transparent 72%)",
+          }}
+        >
+          <ArmillarySphere idPrefix="bg" animateRings={false} />
+        </div>
+      </div>
       {/* Atmosphere: gold dust motes around the sphere, fine
           rain/dew, slow dark fog (Atmosphere.tsx). Frozen when
           motion is paused or reduced. */}
