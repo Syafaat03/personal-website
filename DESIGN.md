@@ -1,26 +1,31 @@
 # DESIGN.md: Syafaat Portfolio
 
 Design direction: a personal portfolio for a fresh-graduate AI / computer-vision
-job seeker, in a dark cinematic game style (user-approved preview, 3 Dec 2026).
+job seeker, in a ROYAL CLASSIC style — Narnia / medieval archive (user-approved
+pivot, 3 Dec 2026, supersedes the dark sci-fi game direction).
 Design Read: a personal portfolio for a fresh graduate seeking AI / data roles,
-in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
+in a Royal Classic archive style, dial **ENERGY 2 / RHYTHM 3 / MOTION 1**.
 
 ## Palette (R-29: 2 core darks + 1 accent, neutrals free)
-- Deep navy-black `#070D1A` is the page background and `#101B31` / `#0D1526`
-  are the panel backgrounds, because the approved game preview is dark
-  and cinematic; sections alternate between the two darks for separation.
-- Gold `#C9A227` (light `#F5D76E`) is the single accent, because one accent
-  keeps the page calm and every gold element (gear, active ring, HUD chip)
-  reads as "the important thing"; gold buttons use dark text, because
-  light text on gold fails WCAG AA.
+- Warm dark parchment `#0D0A07` is the page background and `#1C1712` /
+  `#16120C` are the panel backgrounds, because the Royal Classic archive
+  is warm dark slate/parchment, not cold navy; sections stay translucent
+  over the parchment texture for separation.
+- Antique gold `#C5A059` (muted bronze `#B8934A` for primary buttons) is
+  the single accent, because one muted accent keeps the page calm and
+  every gold element (compass, active ring, archive frames) reads as
+  "the important thing"; gold buttons use dark text, because light text
+  on gold fails WCAG AA.
 - Text `#EEF2F8` primary and `#C3CDDD` secondary on the dark panels, because
   both pairs pass WCAG AA at 4.5:1 (checked with the antislop-human checker).
 
 ## Typography (R-06)
-- Fraunces (serif) for h1/h2 only, because a high-contrast editorial serif
-  gives the page its Canva-template character and separates headings from body.
-- Plus Jakarta Sans for body, nav and labels, because a clean geometric sans
-  stays readable at small sizes next to large serif headings.
+- Cinzel (classical carved-stone) for h1/h2 and section labels, because
+  the Royal Classic archive needs carved-stone headings, not a game font.
+- Cormorant Garamond for stat numbers, because a classical serif suits
+  the archive's record panel.
+- Montserrat (the Gotham-like body) for body, nav and labels, because a
+  clean geometric sans stays readable at small sizes next to Cinzel.
 - Uppercase wide-tracked labels are used only for section eyebrows, because
   eyebrows are the one place a small label must compete with a huge heading.
 
@@ -70,81 +75,71 @@ in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 - Every interactive element shows `cursor: pointer` from the base layer,
   because a clickable control that shows an arrow cursor lies about itself.
 
-## Rendered game background artwork (Home only, 3 Dec 2026)
-- The Home page uses rendered artwork as its background, because flat
-  CSS is what made the dark theme feel plain: desktop
-  `/images/game-bg-desktop.jpg` (huge 3D gold/black gear on the left,
-  empty centre-right for the photo), mobile
-  `/images/game-bg-mobile.jpg` (gold circuits, empty centre, arc near
-  the bottom). Dark navy-black `#070D1A` sits behind both, so the page
-  still looks right until the files are uploaded.
-- The artwork files are binary and cannot be pushed by snapshot push
-  (text only, like the photos before): the user uploads
-  `game-bg-desktop.jpg` and `game-bg-mobile.jpg` himself to
-  `public/images/` on GitHub, then redeploys. The artwork contains
-  NO gear (regenerated without one, 3 Dec 2026): a JPG cannot move,
-  and a static gear in the image would clash with the CSS gear. The
-  JPG is only static scenery and lighting; the ONLY moving gear is
-  the CSS/SVG half-gear wheel, which rotates in place behind the
-  fixed menu buttons. On mobile the photo
-  fills the lower 88dvh so the top strip of the artwork stays visible.
+## Parchment background (Royal Classic, 3 Dec 2026 — supersedes the
+rendered game-bg artwork)
+- The main background on every page is a CSS parchment texture (dark
+  parchment / black slate with faint antique-map contour rings at
+  ~5% opacity and a dark vignette), because the sci-fi circuit lines
+  and the game-bg JPGs belonged to the old direction; the JPGs are no
+  longer referenced (files stay in the repo, unused). It is fixed,
+  inset-0, cover, edge to edge, including under the header and the
+  mobile arc menu. Content sections are translucent (/80) and a dark
+  overlay sits over the texture (0.45 on Home, 0.80 on content pages)
+  so text keeps WCAG AA contrast; warm dark #0D0A07 stays behind
+  everything as the fallback.
 
-## HUD framing (game character-select, 3 Dec 2026)
-- Thin gold HUD frames with corner brackets, a top HUD bar on Home
-  ("CHARACTER SELECTION // CLASS: GRADUATE PROFILE", real class only,
-  no fake date), gold divider lines, and a subtle circuit/grid texture
-  on the dark page, because the reference images' HUD framing is what
-  makes them read as a game screen rather than a dark website.
-- Desktop Home has a CLASS PROFILE panel (GPA 3.81, PROJECTS 8,
-  SPECIALTY "MACHINE LEARNING // DATA SYSTEMS", thesis IoU/Dice) and a
-  gold name plate, because image 1 puts the character's class card
-  beside him; the bottom action bar is [BACK] (previous page),
-  [CONFIRM SELECTION] (opens Projects, his flagship work), and
-  [SETTINGS] (toggles motion, a real action — a dead CUSTOMIZE button
-  would be a dead control, R-26).
+## Archive framing (Royal Classic, 3 Dec 2026)
+- Thin antique-gold frames with corner brackets, a top archive bar on
+  Home ("ARCHIVES OF THE REALM · SCHOLAR & ENGINEER", real class only,
+  no fake date, no "//" separators), gold divider lines, and the
+  parchment texture on the dark page, because the archive framing is
+  what makes the pages read as an old record, not a game screen.
+- Desktop Home has an ATTRIBUTES & RECORD panel (GPA 3.81, PROJECTS 8,
+  Discipline "ARTIFICIAL INTELLIGENCE & DATA SYSTEMS", thesis IoU/Dice)
+  and a gold name plate, because the archive's record card belongs
+  beside the portrait. The bottom name bar + action bar ([BACK],
+  [CONFIRM SELECTION], [SETTINGS]) were deleted 3 Dec 2026 at the
+  user's request ("ini hapus saja bkin penuh") and the grid was
+  enlarged to fill the freed space instead; motion is toggled by the
+  small icon in the top bar, and Projects is reached via the compass menu.
 - Mobile Home has a GPA 3.81 plaque on the left and an AI Engineer
   plaque on the right, a name plate above the bottom arc, and a crown
-  Home button in the centre of the arc, because image 2 does exactly
-  that; the photo stays full-screen and draggable.
-- The gear is a rendered 3D metallic gold/black image
-  (`/images/gear-3d.jpg`, user-uploaded to `public/images/`, like the
-  backgrounds) that rotates in place, because a flat CSS gear looked
-  less impressive than a 3D one. The image is cropped circular so
-  its dark navy-black background blends into the page and its square
-  edges never show; if it is not uploaded yet, the SVG gear
-  underneath stays visible, so the menu still works. The small
-  spinning gear on the mobile bar uses the same image, with the Cog
-  icon as its fallback.
+  Home button in the centre of the arc; the photo stays full-screen
+  and draggable.
+- The portrait card is straight (no tilt), with a double hairline
+  border in antique gold (#C5A059) and a dark vignette at its edges,
+  because an archive portrait stands upright and blends into the
+  parchment.
 - Deliberately left out: "Lv. 42", gem/coin counts, the fake date
   "2024.10.26", and "LOADING MODEL... 100%", because every one of
   them is a fabricated number or claim (R-17/R-36/R-38).
 
-## Dark cinematic game theme (user-approved preview, 3 Dec 2026)
-- The light pastel editorial theme is replaced by a dark cinematic game
-  theme, because the user approved the dark preview and said the light
-  version did not feel like a game: page `#070D1A`, panels `#101B31` /
-  `#0D1526`, gold `#C9A227` / `#F5D76E` as the single accent, text
-  `#EEF2F8` primary and `#C3CDDD` secondary. All pairs were re-checked
-  with the antislop-human contrast checker and pass WCAG AA; gold
-  buttons use dark `#111111` text, because light text on gold fails.
+## Royal Classic theme (user-approved pivot, 3 Dec 2026)
+- The dark sci-fi game theme is replaced by Royal Classic, because the
+  user asked for a Narnia / medieval archive instead: page `#0D0A07`,
+  panels `#1C1712` / `#16120C`, antique gold `#C5A059` / muted bronze
+  `#B8934A` as the single accent, text `#EEF2F8` primary and `#C3CDDD`
+  secondary. All pairs were re-checked with the antislop-human contrast
+  checker and pass WCAG AA; bronze buttons use dark `#111111` text,
+  secondary buttons are transparent with a thin gold outline.
 - The CV document inside ResumeModal stays a white paper sheet with
   black text, because a CV must read like a document, not a dark panel.
-- HUD: a "GPA 3.81" gold chip sits in the desktop header, because the
-  game preview's HUD is the quickest identity signal on every page;
-  the Character Stats panel keeps factual stats only (no invented numbers).
+- The top bar keeps only the monogram/name, GitHub + LinkedIn icons,
+  and the motion icon: the GPA badge and Download CV button were
+  removed, because that info already lives in the main area.
 
-## GameMenu: fixed buttons, rotating gear (user decision, 3 Dec 2026)
-- The desktop gear now spins IN PLACE as a background when a menu is
-  pressed (+180deg per navigation), while the menu buttons stay FIXED
+## GameMenu: fixed buttons, slowly rotating compass (Royal Classic, 3 Dec 2026)
+- The desktop menu is an ancient engraved compass rose / astrolabe in
+  antique gold (CSS/SVG, no gear-3d.jpg image anymore), rotating very
+  slowly in place (180s per turn) while the menu buttons stay FIXED
   in their arc positions, because the user decided moving buttons are
-  hard to chase and confusing to click; a spinning gear behind fixed
-  buttons keeps the game feel with predictable navigation. The old
-  bring-to-centre rotation and counter-rotation were removed.
-- The active button keeps its gold ring + black fill and its label
+  hard to chase and confusing to click; a slow compass behind fixed
+  buttons keeps the archive feel with predictable navigation.
+- The active button keeps its antique-gold ring + black fill and its label
   anchored to the button itself, because a label detached from its
-  button was the bug fixed in the previous commit.
+  button was the bug fixed in an earlier commit.
 - Mobile bottom arc is unchanged (buttons were already fixed there);
-  its small gear spins on every tap.
+  its small compass spins on every tap.
 
 ## Mobile game-home (user request, 3 Dec 2026)
 - Below the lg breakpoint the desktop arc is replaced by a fixed bottom
@@ -159,12 +154,12 @@ in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
   middle, because that is the reference layout and it keeps the thumb's
   home target biggest and easiest to reach.
 - Tapping an icon spins it once and then scrolls, because the user asked
-  for the gear to turn before the page moves; the small gear at the
-  bar's top-right spins on every tap and scrolls to the top, so it has
+  for the compass to turn before the page moves; the small compass at the
+  bar's top-left spins on every tap and goes back to Home, so it has
   a real destination instead of being decoration.
 - A mobile-only spacer below the contact section keeps the fixed bar
-  from covering content, and the "Pause motion" button sits above the
-  bar on mobile, because a fixed bar must not hide anything.
+  from covering content, and the motion toggle lives in the top bar,
+  because a fixed bar must not hide anything.
 - No game content was added (no levels, gems, gacha, missions, or shop),
   because the reference's game systems are not this site's content.
 
@@ -172,10 +167,11 @@ in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 - Each menu click opens a NEW PAGE (Home, About, Projects, Skills,
   Experience, Education, Contact), because the user said scrolling down
   the same page felt boring and not like a game; only the selected page
-  is rendered, with a fade/slide/scale transition after the gear spin.
+  is rendered, with a fade/slide/scale transition after the leave
+  transition.
 - Hash routing (#/about, ...) with legacy #about mapping, because deep
   links, refresh, and the browser back button must land on the right page.
-- The desktop menu is the half-gear wheel on the left (see GameMenu),
+- The desktop menu is the half-compass on the left (see GameMenu),
   because the user wanted the menu to be a real panel he uses, not a
   small floating arc; the top header's section links were removed for
   the same reason, and the content and header shift right by the
@@ -185,20 +181,19 @@ in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 - Page changes focus the new page and scroll to top, because a new screen
   must announce itself to keyboard and screen-reader users.
 - Pause motion / prefers-reduced-motion makes page swaps instant with no
-  gear spin, because motion that cannot be stopped is unfinished (R-39).
+  compass rotation, because motion that cannot be stopped is unfinished (R-39).
 
 ## Desktop Home: character-select screen (user request, 3 Dec 2026)
 - Desktop Home is a character-selection screen (Marvel roster
   reference): Syafaat's photo large on the right with a stats panel
   beside it and his name + degree as the character name plate,
   because the user wanted the desktop to use his character and stats
-  like the mobile one; the gear wheel stays as the navigation and
-  there is no portrait grid, because the gear is the menu he asked for.
+  like the mobile one; the compass stays as the navigation and
+  there is no portrait grid, because the compass is the menu he asked for.
 - Stats are real counts and thesis metrics only (8 featured projects,
-  3 experience roles, 10 credentials, 4 focus areas, lesion IoU
+  3 experience roles, 10 credentials, 4 focus areas, GPA 3.81, lesion IoU
   0.4959, Dice 0.6630), because a stat that cannot be verified from
-  his portfolio data is a fabricated claim (R-17/R-36); no GPA is
-  shown, because its value is not in the records.
+  his portfolio data is a fabricated claim (R-17/R-36).
 
 ## Mobile Home: photo + name only (user request, 3 Dec 2026)
 - The mobile first screen shows only the full-screen photo, his name
@@ -208,10 +203,10 @@ in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
   like a character-select name plate; bio, buttons, badge pill,
   "Open to opportunities", and social links were removed from that
   screen only (the content still lives on About/Contact, and
-  Download CV stays in the top header).
+  Download CV stays on the Home page as the hero button).
 - The photo stays draggable, because the user asked for a character
   that can be moved; the drag is off when motion is paused or
   reduced, because motion that cannot be stopped is unfinished (R-39).
 
 ## Desktop Home fits one screen, no scroll (user request, 3 Dec 2026)
-- The desktop Home column is exactly 100dvh tall with overflow hidden and only pt-[84px] to clear the fixed navbar, because the old section padding (lg:pt-36 lg:pb-24) plus a min-h of calc(100dvh-72px) made the page ~168px taller than the viewport and cut the bottom action bar off below the fold; heading, photo (280px, 300px on xl), panel, gaps, and dividers were shrunk to fit the 1366x768 budget (~596px of content in 672px available).
+- The desktop Home column is exactly 100dvh tall with overflow hidden and only pt-[84px] to clear the fixed navbar, because the old section padding (lg:pt-36 lg:pb-24) plus a min-h of calc(100dvh-72px) made the page ~168px taller than the viewport; after the bottom name bar + action bar were deleted (3 Dec 2026, user request) the heading, photo (340px, 360px on xl), and panel (260px) were enlarged to fill the freed space and the full 1366x768 budget.

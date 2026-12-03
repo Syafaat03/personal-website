@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from "react";
 import {
-  Download,
   Github,
   Linkedin,
   Menu,
+  Pause,
+  Play,
   X,
   Mail,
 } from "lucide-react";
@@ -11,15 +12,17 @@ import { portfolioData } from "../data/portfolioData";
 import { PAGE_LABELS, type PageId } from "../pages";
 
 interface NavbarProps {
-  onOpenResume: () => void;
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
+  motionPaused: boolean;
+  onToggleMotion: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  onOpenResume,
   currentPage,
   onNavigate,
+  motionPaused,
+  onToggleMotion,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,9 +35,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Desktop header carries NO section links: the full-height left game
-  // panel is the site's navigation. The mobile dropdown below keeps the
-  // same pages, because the bottom arc bar is small and the dropdown is
+  // Desktop header carries NO section links: the full-height left
+  // compass is the site's navigation. The mobile dropdown below keeps
+  // the same pages, because the bottom arc bar is small and the dropdown is
   // the readable fallback.
   const navLinks: { label: string; page: PageId }[] = [
     { label: PAGE_LABELS.about, page: "about" },
@@ -53,16 +56,21 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       id="main-nav"
-      className={`fixed top-0 left-0 lg:left-72 right-0 z-40 transition-all duration-200 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
         isScrolled
-          ? "bg-[#0d1526]/95 backdrop-blur-md border-b border-white/10 py-3"
+          ? "bg-[#16120c]/95 backdrop-blur-md border-b border-white/10 py-3"
           : /* Mobile Home is a full-screen photo, so the header needs a
               light bar over it to stay readable; on desktop it stays
-              transparent over the light hero. */
-            "bg-[#0d1526]/85 backdrop-blur-md lg:bg-transparent py-5"
+              transparent over the dark hero. Full-width (3 Dec 2026):
+              the bar stretches edge to edge — the old lg:left-72
+              offset left the header's left end empty, and the wide
+              lg:px-16 xl:px-24 padding left both ends empty. The compass
+              wheel is vertically centred, so it never reaches up into
+              the header strip. */
+            "bg-[#16120c]/85 backdrop-blur-md lg:bg-transparent py-5"
       }`}
     >
-      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
+      <div className="w-full px-5 sm:px-10">
         <div className="flex items-center justify-between">
           {/* Logo: goes to the Home page. */}
           <a
@@ -75,28 +83,27 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="nav-logo"
             aria-current={currentPage === "home" ? "page" : undefined}
           >
-            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#f5d76e] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-[#c5a059] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               S
             </div>
-            <span className="font-sans font-bold text-sm text-[#eef2f8] tracking-tight group-hover:text-[#f5b04c] transition-colors">
+            <span className="font-sans font-bold text-sm text-[#eef2f8] tracking-tight group-hover:text-[#c5a059] transition-colors">
               Syafaat Muhammad
             </span>
           </a>
 
-          {/* No desktop section links here: the left game panel is the
-              navigation on desktop. Only logo, social links, and CV. */}
+          {/* No desktop section links here: the left compass is the
+              navigation on desktop. Only logo, social links, and the
+              motion icon. The GPA badge and Download CV button were
+              removed 3 Dec 2026 (Royal Classic): that info already
+              lives in the main area. */}
 
-          {/* Desktop Actions: HUD chip first (name, role, GPA), then
-              social links and Download CV. */}
+          {/* Desktop Actions: social links and the motion icon only. */}
           <div className="hidden sm:flex items-center gap-3">
-            <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#c9a227]/50 bg-[#c9a227]/15 px-3 py-1.5 text-[11px] font-semibold text-[#f5d76e]">
-              GPA 3.81
-            </span>
             <a
               href={portfolioData.hero.actions.github}
               target="_blank"
               rel="noreferrer"
-              aria-label="GitHub" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#0d1526]/80 text-[#c3cddd] hover:text-[#eef2f8] transition-all text-xs flex items-center justify-center"
+              aria-label="GitHub" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#c3cddd] hover:text-[#eef2f8] transition-all text-xs flex items-center justify-center"
               title="GitHub"
               id="nav-github-link"
             >
@@ -107,35 +114,52 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={portfolioData.hero.actions.linkedin}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#0d1526]/80 text-[#c3cddd] hover:text-[#f5b04c] transition-all text-xs flex items-center justify-center"
+              aria-label="LinkedIn" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#c3cddd] hover:text-[#c5a059] transition-all text-xs flex items-center justify-center"
               title="LinkedIn"
               id="nav-linkedin-link"
             >
               <Linkedin className="w-4 h-4" />
             </a>
 
+            {/* Motion / ambience toggle: small corner icon in the top
+                bar (Royal Classic, 3 Dec 2026), replacing the fixed
+                Pause/Resume pill that used to sit bottom-right. */}
             <button
-              onClick={onOpenResume}
-              className="btn-lift min-h-[44px] px-4 py-2 rounded-full bg-[#c9a227] hover:bg-[#f5d76e] text-[#111111] font-sans font-semibold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-black/10 cursor-pointer"
-              id="nav-resume-btn"
+              type="button"
+              onClick={onToggleMotion}
+              aria-pressed={motionPaused}
+              aria-label={motionPaused ? "Resume motion" : "Pause motion"}
+              title={motionPaused ? "Resume motion" : "Pause motion"}
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#c3cddd] hover:text-[#eef2f8] transition-all text-xs flex items-center justify-center cursor-pointer"
+              id="nav-motion-btn"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download CV</span>
+              {motionPaused ? (
+                <Play className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Pause className="w-4 h-4" aria-hidden="true" />
+              )}
             </button>
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="flex items-center gap-2 md:hidden">
             <button
-              onClick={onOpenResume}
-              className="min-h-[44px] px-4 py-2.5 rounded-full bg-black text-white font-sans font-semibold text-xs flex items-center gap-1"
+              type="button"
+              onClick={onToggleMotion}
+              aria-pressed={motionPaused}
+              aria-label={motionPaused ? "Resume motion" : "Pause motion"}
+              title={motionPaused ? "Resume motion" : "Pause motion"}
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-[#1c1712] text-[#eef2f8] flex items-center justify-center cursor-pointer"
             >
-              <Download className="w-3 h-3" />
-              <span>CV</span>
+              {motionPaused ? (
+                <Play className="w-4 h-4" aria-hidden="true" />
+              ) : (
+                <Pause className="w-4 h-4" aria-hidden="true" />
+              )}
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-[#101b31] text-[#eef2f8] flex items-center justify-center"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-[#1c1712] text-[#eef2f8] flex items-center justify-center"
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
@@ -151,7 +175,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="md:hidden mt-3 p-4 rounded-xl bg-[#101b31] shadow-2xl flex flex-col gap-3 font-sans text-sm text-[#c3cddd]">
+          <div id="mobile-menu" className="md:hidden mt-3 p-4 rounded-xl bg-[#1c1712] shadow-2xl flex flex-col gap-3 font-sans text-sm text-[#c3cddd]">
             {navLinks.map((link) => (
               <a
                 key={link.page}
@@ -171,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={portfolioData.hero.actions.github}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-2 text-center rounded-lg bg-[#101b31] text-[#c3cddd] text-xs font-sans"
+                className="flex-1 py-2 text-center rounded-lg bg-[#1c1712] text-[#c3cddd] text-xs font-sans"
               >
                 GitHub
               </a>
@@ -179,7 +203,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={portfolioData.hero.actions.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-2 text-center rounded-lg bg-[#101b31] text-[#f5b04c] text-xs font-sans"
+                className="flex-1 py-2 text-center rounded-lg bg-[#1c1712] text-[#c5a059] text-xs font-sans"
               >
                 LinkedIn
               </a>

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import { Navbar } from "./components/Navbar";
 import { GameMenu } from "./components/GameMenu";
 import { Hero } from "./components/Hero";
@@ -15,7 +14,7 @@ import { parseHash, pageHash, type PageId } from "./pages";
 
 /**
  * True page navigation (game-style screens, not one long scroll):
- * only the selected page is rendered. Menu clicks spin the gear first
+ * only the selected page is rendered. Menu clicks play the leave transition first
  * (GameMenu), then this component plays the leave transition, swaps the
  * page via the hash (#/about, ...), and the new page enters. Hash
  * routing keeps deep links, refresh, and the browser back button working.
@@ -80,11 +79,11 @@ export default function App() {
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (motionPaused || reduced) {
-        // Motion off: instant swap, no gear wait, no transition.
+        // Motion off: instant swap, no compass wait, no transition.
         window.location.hash = pageHash(target);
         return;
       }
-      // Gear spins first (GameMenu, ~320ms), then the hash swaps the page.
+      // The leave transition plays first (~320ms), then the hash swaps the page.
       setPhase("leaving");
       if (navTimer.current !== null) {
         window.clearTimeout(navTimer.current);
@@ -97,9 +96,22 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#070d1a] text-[#eef2f8] relative selection:bg-[#F08A2E] selection:text-[#111111] font-sans overflow-x-hidden">
-      {/* HUD circuit/grid texture over the dark page (decorative only). */}
-      <div aria-hidden="true" className="circuit-bg pointer-events-none fixed inset-0 z-0 opacity-60" />
+    <div className="min-h-screen bg-[#0d0a07] text-[#eef2f8] relative selection:bg-[#F08A2E] selection:text-[#111111] font-sans overflow-x-hidden">
+      {/* Site-wide MAIN background — ROYAL CLASSIC (3 Dec 2026 pivot,
+          supersedes the sci-fi game-bg JPGs): dark parchment paper /
+          black slate with faint antique-map contour rings, fixed,
+          inset-0, cover, edge to edge on EVERY page — including under
+          the header and under the mobile arc menu. The game-bg JPGs
+          are no longer referenced (files stay in the repo, unused).
+          Warm dark #0D0A07 (this root div's bg) is the fallback. */}
+      <div aria-hidden="true" className="parchment-bg pointer-events-none fixed inset-0 z-0" />
+      {/* Dark overlay for readability: lighter on Home (0.45) so the
+          parchment shows more, darker on content pages (0.80) so text
+          keeps WCAG AA contrast over the texture. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-[#0d0a07]/45" : "bg-[#0d0a07]/80"}`}
+      />
       {/* R-32: skip link for keyboard users */}
       <a
         href="#main"
@@ -109,13 +121,14 @@ export default function App() {
       </a>
 
       {/* Content Wrapper: on desktop it sits to the right of the
-          half-gear wheel (its visible half reaches ~300px from the
-          left edge), so nothing hides under the gear. */}
+          half-compass (its visible half reaches ~300px from the
+          left edge), so nothing hides under the compass. */}
       <div className="relative z-10 lg:pl-72">
         <Navbar
-          onOpenResume={() => setResumeOpen(true)}
           currentPage={page}
           onNavigate={navigate}
+          motionPaused={motionPaused}
+          onToggleMotion={() => setMotionPaused((v) => !v)}
         />
         <GameMenu
           motionPaused={motionPaused}
@@ -126,7 +139,7 @@ export default function App() {
         <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">
           {/* key remounts the page, so the enter animation replays on
               every page change; the leaving class fades the old page out
-              during the gear spin before the swap. */}
+              during the leave transition before the swap. */}
           <div
             key={page}
             className={`page-view hud-frame min-h-[calc(100dvh-72px)] ${
@@ -134,7 +147,7 @@ export default function App() {
             }`}
           >
             {page === "home" && (
-              <Hero onOpenResume={() => setResumeOpen(true)} onNavigate={navigate} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused((v) => !v)} />
+              <Hero onOpenResume={() => setResumeOpen(true)} onNavigate={navigate} motionPaused={motionPaused} />
             )}
             {page === "about" && <AboutSection />}
             {page === "projects" && <ProjectsSection />}
@@ -151,27 +164,9 @@ export default function App() {
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
 
-      {/* Motion pause control (R-39). Mobile: top-right just under the
-          header (was bottom-32 right-5, where it overlapped the name
-          plate and sat directly above the gear button). Desktop: kept
-          at bottom-right as before. */}
-      <button
-        type="button"
-        onClick={() => setMotionPaused((v) => !v)}
-        aria-pressed={motionPaused}
-        aria-label={motionPaused ? "Resume motion" : "Pause motion"}
-        title={motionPaused ? "Resume motion" : "Pause motion"}
-        className="fixed top-20 lg:top-auto lg:bottom-5 right-4 lg:right-5 z-50 min-h-[44px] min-w-[44px] rounded-full bg-[#101b31] border border-white/10 shadow-lg flex items-center justify-center gap-2 px-3 text-xs font-medium text-[#c3cddd] hover:text-[#eef2f8]"
-      >
-        {motionPaused ? (
-          <Play className="w-4 h-4" aria-hidden="true" />
-        ) : (
-          <Pause className="w-4 h-4" aria-hidden="true" />
-        )}
-        <span className="hidden sm:inline">
-          {motionPaused ? "Resume motion" : "Pause motion"}
-        </span>
-      </button>
+      {/* No fixed motion pill anymore (Royal Classic, 3 Dec 2026):
+          the motion toggle lives in the top bar (Navbar), as a small
+          corner icon next to the social links. */}
     </div>
   );
 }

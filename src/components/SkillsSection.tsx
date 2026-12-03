@@ -23,13 +23,13 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#101b31]"
+      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#1c1712]/80"
     >
       <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Section Header, stacked: heading first, intro underneath (R-05). */}
         <div className="mb-10 md:mb-14">
           <div className="reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#f5d76e] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+            <span className="text-xs font-semibold text-[#c5a059] tracking-wider uppercase font-mono inline-flex items-center gap-2">
               <ContourMark className="w-5 h-5" />
               Expertise
             </span>
@@ -52,14 +52,14 @@ export const SkillsSection: React.FC = () => {
             return (
               <div
                 key={category.title}
-                className={`reveal reveal--fade card-lift p-6 rounded-2xl bg-[#101b31] border border-white/10 hover:border-white/20 transition-all flex flex-col ${
+                className={`reveal reveal--fade card-lift p-6 rounded-2xl bg-[#1c1712] border border-white/10 hover:border-white/20 transition-all flex flex-col ${
                   idx === 3 ? "lg:col-span-1" : ""
                 }`}
                 style={{ "--offset": idx % 3 === 1 ? "20px" : idx % 3 === 2 ? "10px" : "0px", "--reveal-delay": `${idx * 80}ms` } as React.CSSProperties}
               >
                 {/* Category Header */}
                 <div className="flex items-center gap-3 mb-6 pb-3 border-b border-white/10">
-                  <div className="p-2 rounded-lg border border-white/10 bg-[#c9a227]/15 text-[#f5b04c]">
+                  <div className="p-2 rounded-lg border border-white/10 bg-[#b8934a]/15 text-[#c5a059]">
                     <Icon className="w-4 h-4" />
                   </div>
 
@@ -78,8 +78,8 @@ export const SkillsSection: React.FC = () => {
                         key={skill}
                         className={`skill-badge px-3 py-1.5 rounded-lg text-xs font-medium font-sans border transition-colors ${
                           isCore
-                            ? "bg-[#c9a227]/15 text-[#f5d76e] border-white/10 shadow-none"
-                            : "bg-[#101b31] text-[#c3cddd] border-transparent hover:border-white/10"
+                            ? "bg-[#b8934a]/15 text-[#c5a059] border-white/10 shadow-none"
+                            : "bg-[#1c1712] text-[#c3cddd] border-transparent hover:border-white/10"
                         }`}
                       >
                         {skill}

@@ -16,13 +16,13 @@ export const EducationSection: React.FC = () => {
   return (
     <section
       id="education"
-      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#0d1526]"
+      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#16120c]/80"
     >
       <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Section Header, centred, like Projects but with a narrower intro (R-05). */}
         <div className="text-center mb-10 md:mb-14">
           <div className="reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#f5d76e] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+            <span className="text-xs font-semibold text-[#c5a059] tracking-wider uppercase font-mono inline-flex items-center gap-2">
               <ContourMark className="w-5 h-5" />
               Credentials
             </span>
@@ -45,15 +45,15 @@ export const EducationSection: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="reveal reveal--slide card-lift p-6 rounded-[28px] bg-[#101b31] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
+                className="reveal reveal--slide card-lift p-6 rounded-[28px] bg-[#1c1712] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
                 style={{ "--offset": idx % 4 === 1 ? "16px" : idx % 4 === 2 ? "32px" : idx % 4 === 3 ? "16px" : "0px", "--reveal-delay": `${(idx % 4) * 80}ms` } as React.CSSProperties}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-full border border-white/10 bg-[#c9a227]/15 flex items-center justify-center text-[#f5b04c]">
+                    <div className="w-10 h-10 rounded-full border border-white/10 bg-[#b8934a]/15 flex items-center justify-center text-[#c5a059]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="px-2.5 py-1 rounded-md bg-[#101b31] text-xs font-medium text-[#c3cddd] font-sans">
+                    <span className="px-2.5 py-1 rounded-md bg-[#1c1712] text-xs font-medium text-[#c3cddd] font-sans">
                       {item.badge}
                     </span>
                   </div>
@@ -64,7 +64,7 @@ export const EducationSection: React.FC = () => {
                   </h3>
 
                   {/* Fixed 1-line slot for issuer/org */}
-                  <div className="text-xs font-medium text-[#f5b04c] mb-3 font-sans ">
+                  <div className="text-xs font-medium text-[#c5a059] mb-3 font-sans ">
                     {item.issuer}
                   </div>
 

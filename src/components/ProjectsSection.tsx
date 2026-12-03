@@ -49,14 +49,14 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#101b31]"
+      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#1c1712]/80"
     >
       <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Section Header, centred: the flagship section gets the centred
             composition, unlike the asymmetric headers elsewhere (R-05). */}
         <div className="text-center mb-10 md:mb-14">
           <div className="reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#f5d76e] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+            <span className="text-xs font-semibold text-[#c5a059] tracking-wider uppercase font-mono inline-flex items-center gap-2">
               <ContourMark className="w-5 h-5" />
               Featured Projects
             </span>
@@ -80,8 +80,8 @@ export const ProjectsSection: React.FC = () => {
             are the only project content on screen; closing restores the grid. */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {/* Card 0: DigiTanah (current ATR/BPN work, most recent first) */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p0" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p0" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -96,7 +96,7 @@ export const ProjectsSection: React.FC = () => {
                     strokeDasharray="5 3"
                   />
                   {/* inner parcel division */}
-                  <line x1="100" y1="26" x2="104" y2="115" stroke="#f5b04c" strokeWidth="1" opacity="0.6" />
+                  <line x1="100" y1="26" x2="104" y2="115" stroke="#c5a059" strokeWidth="1" opacity="0.6" />
                   {/* corner points */}
                   <circle cx="45" cy="30" r="3.5" fill="#F08A2E" />
                   <circle cx="150" cy="22" r="3.5" fill="#F08A2E" />
@@ -121,28 +121,28 @@ export const ProjectsSection: React.FC = () => {
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-[#f5b04c] font-bold">2</span>
+                    <span className="text-[#c5a059] font-bold">2</span>
                     <span className="text-[#9aa8bf] ml-1">Modes</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-[#f5b04c] font-bold">1:2500</span>
+                    <span className="text-[#c5a059] font-bold">1:2500</span>
                     <span className="text-[#9aa8bf] ml-1">Scale</span>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     JavaScript
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     PDF.js
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     Tesseract.js
                   </span>
                 </div>
                 <button
                   ref={(el) => { toggleRefs.current["p0"] = el; }} aria-expanded={expandedId === "p0"} aria-controls="panel-p0" onClick={() => toggleDetail("p0")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#f5b04c] cursor-pointer text-left underline decoration-transparent hover:decoration-[#f5b04c] transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#c5a059] cursor-pointer text-left underline decoration-transparent hover:decoration-[#c5a059] transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -150,8 +150,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
           {/* Card 1: Thesis Project */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p1" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p1" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -183,28 +183,28 @@ export const ProjectsSection: React.FC = () => {
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-[#f5b04c] font-bold">.4959</span>
+                    <span className="text-[#c5a059] font-bold">.4959</span>
                     <span className="text-[#9aa8bf] ml-1">IoU</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-[#f5b04c] font-bold">.6630</span>
+                    <span className="text-[#c5a059] font-bold">.6630</span>
                     <span className="text-[#9aa8bf] ml-1">Dice</span>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     YOLOv11-seg
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     SAM 2/3
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     PyTorch
                   </span>
                 </div>
                 <button
                   ref={(el) => { toggleRefs.current["p1"] = el; }} aria-expanded={expandedId === "p1"} aria-controls="panel-p1" onClick={() => toggleDetail("p1")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#f5b04c] cursor-pointer text-left underline decoration-transparent hover:decoration-[#f5b04c] transition-colors"
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#c5a059] cursor-pointer text-left underline decoration-transparent hover:decoration-[#c5a059] transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -212,8 +212,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 2: Time Series */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p2" ? " hidden" : ""}`} style={{ "--offset": "28px", "--tilt": "-1.5deg", "--reveal-delay": "80ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p2" ? " hidden" : ""}`} style={{ "--offset": "28px", "--tilt": "-1.5deg", "--reveal-delay": "80ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -280,10 +280,10 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     ARIMA
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     Holt-Winters
                   </span>
                 </div>
@@ -297,8 +297,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 3: Water Level Monitoring System (IoT) */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p3" ? " hidden" : ""}`} style={{ "--offset": "14px", "--reveal-delay": "160ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p3" ? " hidden" : ""}`} style={{ "--offset": "14px", "--reveal-delay": "160ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -373,13 +373,13 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     ESP32
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     HC-SR04
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     ThingsBoard
                   </span>
                 </div>
@@ -394,7 +394,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (DigiTanah), spans the full grid row width */}
           {expandedId === "p0" && (
-            <div id="panel-p0" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p0" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -409,7 +409,7 @@ export const ProjectsSection: React.FC = () => {
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-[#f5b04c] leading-none">
+                    <div className="font-mono text-3xl font-bold text-[#c5a059] leading-none">
                       2
                     </div>
                     <div className="text-xs font-mono text-[#9aa8bf] mt-2 uppercase tracking-wider">
@@ -417,7 +417,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-[#f5b04c] leading-none">
+                    <div className="font-mono text-3xl font-bold text-[#c5a059] leading-none">
                       1:2500
                     </div>
                     <div className="text-xs font-mono text-[#9aa8bf] mt-2 uppercase tracking-wider">
@@ -428,22 +428,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   Upload Data
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   OCR / Match
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   Digitise to DXF
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   Download DXF / ZIP
                 </div>
@@ -460,7 +460,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-[#f5b04c]">
+                    <div className="font-mono text-sm font-bold text-[#c5a059]">
                       DXF + ZIP
                     </div>
                   </div>
@@ -476,7 +476,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-[#f5b04c]">
+                    <div className="font-mono text-sm font-bold text-[#c5a059]">
                       DXF + CSV
                     </div>
                   </div>
@@ -488,7 +488,7 @@ export const ProjectsSection: React.FC = () => {
                   href={p0.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-[#F08A2E]/10 hover:bg-[#F08A2E]/20 text-[#f5b04c] border border-[#F08A2E]/20 rounded-lg text-sm font-medium transition-colors mb-6 mt-8"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-[#F08A2E]/10 hover:bg-[#F08A2E]/20 text-[#c5a059] border border-[#F08A2E]/20 rounded-lg text-sm font-medium transition-colors mb-6 mt-8"
                 >
                   <ExternalLink className="w-4 h-4" />
                   Visit Web App
@@ -508,7 +508,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Thesis), spans the full grid row width */}
           {expandedId === "p1" && (
-            <div id="panel-p1" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p1" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -523,7 +523,7 @@ export const ProjectsSection: React.FC = () => {
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-[#f5b04c] leading-none">
+                    <div className="font-mono text-3xl font-bold text-[#c5a059] leading-none">
                       0.4959
                     </div>
                     <div className="text-xs font-mono text-[#9aa8bf] mt-2 uppercase tracking-wider">
@@ -531,7 +531,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-[#f5b04c] leading-none">
+                    <div className="font-mono text-3xl font-bold text-[#c5a059] leading-none">
                       0.6630
                     </div>
                     <div className="text-xs font-mono text-[#9aa8bf] mt-2 uppercase tracking-wider">
@@ -542,22 +542,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   YOLO Detection
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   Prompt Generation
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   SAM 2/3 Segmentation
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   IoU/Dice Evaluation
                 </div>
@@ -602,7 +602,7 @@ export const ProjectsSection: React.FC = () => {
                       style={{ width: "49.59%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs font-bold text-[#f5b04c] text-right">
+                  <div className="font-mono text-xs font-bold text-[#c5a059] text-right">
                     0.4959
                   </div>
                 </div>
@@ -619,7 +619,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Time Series), spans the full grid row width */}
           {expandedId === "p2" && (
-            <div id="panel-p2" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p2" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -653,22 +653,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   Data Preparation
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   ADF Stationarity Test
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   ARIMA & Holt-Winters Fitting
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   MAE / RMSE Evaluation
                 </div>
@@ -685,7 +685,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-[#f5b04c]">
+                    <div className="font-mono text-sm font-bold text-[#c5a059]">
                       MAE 5.59
                     </div>
                     <div className="font-mono text-[11px] text-[#9aa8bf] mt-0.5">
@@ -723,7 +723,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-[#f5b04c]">
+                    <div className="font-mono text-sm font-bold text-[#c5a059]">
                       MAE 8.91
                     </div>
                     <div className="font-mono text-[11px] text-[#9aa8bf] mt-0.5">
@@ -758,7 +758,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Water Level Monitoring), spans the full grid row width */}
           {expandedId === "p3" && (
-            <div id="panel-p3" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p3" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -800,22 +800,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
                   Ultrasonic Sensing
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
                   ESP32 Processing
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
                   Relay/Buzzer Actuation
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />{" "}
                   ThingsBoard Dashboard
                 </div>
@@ -884,8 +884,8 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 4: TaskToDo (Web App / Logic & Firebase) */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p4" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "240ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p4" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "240ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -932,13 +932,13 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     Firebase
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     Task Logic
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     Deployment
                   </span>
                 </div>
@@ -952,8 +952,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 5: Cervical Precancer Lesion Classification (LAB × CatBoost) */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p5" ? " hidden" : ""}`} style={{ "--offset": "28px", "--reveal-delay": "320ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p5" ? " hidden" : ""}`} style={{ "--offset": "28px", "--reveal-delay": "320ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1009,13 +1009,13 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     CatBoost
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     LAB Color Space
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     Feature Engineering
                   </span>
                 </div>
@@ -1029,8 +1029,8 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             {/* Card 6: Diabetes Readmission Prediction (XGBoost × Random Forest) */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p6" ? " hidden" : ""}`} style={{ "--offset": "14px", "--reveal-delay": "400ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p6" ? " hidden" : ""}`} style={{ "--offset": "14px", "--reveal-delay": "400ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1076,13 +1076,13 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     XGBoost
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     Random Forest
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     SMOTE
                   </span>
                 </div>
@@ -1097,7 +1097,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (TaskToDo), spans the full grid row width */}
           {expandedId === "p4" && (
-            <div id="panel-p4" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p4" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -1123,22 +1123,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Login & Auth
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Task Dashboard
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Task Checklist
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Schedule Import
                 </div>
@@ -1173,7 +1173,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Cervical Precancer Lesion Classification), spans the full grid row width */}
           {expandedId === "p5" && (
-            <div id="panel-p5" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p5" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -1215,22 +1215,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   RGB → LAB Conversion
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   Luminance Normalization
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   40-Feature Extraction
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   CatBoost Classification
                 </div>
@@ -1343,7 +1343,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Diabetes Readmission), spans the full grid row width */}
           {expandedId === "p6" && (
-            <div id="panel-p6" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p6" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -1377,22 +1377,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   EDA & Imputation
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   SMOTE Balancing
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   GridSearchCV Tuning
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   Metric Evaluation
                 </div>
@@ -1446,8 +1446,8 @@ export const ProjectsSection: React.FC = () => {
           )}
 
             {/* Card 7: Poultry Disease Classification (CNN × ResNet50) */}
-            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#101b31] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p7" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "480ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#c9a227]/15 border-b border-white/10 relative flex items-center justify-center">
+            <div className={`reveal card-lift group col-span-1 border border-white/10 rounded-[24px] bg-[#1c1712] overflow-hidden flex flex-col transition-colors duration-200 hover:border-white/20${expandedId && expandedId !== "p7" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "480ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#b8934a]/15 border-b border-white/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1491,13 +1491,13 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     CNN
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     ResNet50
                   </span>
-                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#c9a227]/15 text-[#c3cddd]">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-white/10 rounded bg-[#b8934a]/15 text-[#c3cddd]">
                     TensorFlow
                   </span>
                 </div>
@@ -1512,7 +1512,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Poultry Disease Classification), spans the full grid row width */}
           {expandedId === "p7" && (
-            <div id="panel-p7" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#101b31] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p7" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-white/10 rounded-xl bg-[#1c1712] p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#eef2f8] mb-2">
@@ -1546,22 +1546,22 @@ export const ProjectsSection: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   Resize & Normalize
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   80/10/10 Split
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   CNN / ResNet50 Training
                 </div>
                 <span aria-hidden="true" className="text-slate-400">›</span>
-                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#101b31]">
+                <div className="flex items-center gap-2 text-[#c3cddd] px-3 py-1.5 border border-white/10 rounded-full bg-[#1c1712]">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   Confusion Matrix Analysis
                 </div>
