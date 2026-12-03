@@ -47,6 +47,9 @@ export default function App() {
           <EducationSection />
           <ContactSection />
         </main>
+
+        {/* Spacer so the fixed mobile arc bar never covers content. */}
+        <div aria-hidden="true" className="h-28 lg:hidden" />
       </div>
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
@@ -58,7 +61,7 @@ export default function App() {
         aria-pressed={motionPaused}
         aria-label={motionPaused ? "Resume motion" : "Pause motion"}
         title={motionPaused ? "Resume motion" : "Pause motion"}
-        className="fixed bottom-5 right-5 z-50 min-h-[44px] min-w-[44px] rounded-full bg-white border border-black/10 shadow-lg flex items-center justify-center gap-2 px-3 text-xs font-medium text-slate-700 hover:text-[#111111]"
+        className="fixed bottom-28 lg:bottom-5 right-5 z-50 min-h-[44px] min-w-[44px] rounded-full bg-white border border-black/10 shadow-lg flex items-center justify-center gap-2 px-3 text-xs font-medium text-slate-700 hover:text-[#111111]"
       >
         {motionPaused ? (
           <Play className="w-4 h-4" aria-hidden="true" />

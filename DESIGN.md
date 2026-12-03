@@ -85,3 +85,22 @@ in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
   would overlap the full-width content.
 - Motion pause and prefers-reduced-motion make the scroll instant with no
   gear spin, because motion that cannot be stopped is unfinished (R-39).
+
+## Mobile game-home (user request, 3 Dec 2026)
+- Below the lg breakpoint the desktop arc is replaced by a fixed bottom
+  arc bar, because the user wanted the mobile view to feel like the game
+  home screen he sent, with his own photo as the centre character.
+- The hero photo leads on mobile (text below it) with a gold ring,
+  because the reference puts its character in the centre of the screen.
+- The bottom bar bends into a smile-shaped curve with Home raised in the
+  middle, because that is the reference layout and it keeps the thumb's
+  home target biggest and easiest to reach.
+- Tapping an icon spins it once and then scrolls, because the user asked
+  for the gear to turn before the page moves; the small gear at the
+  bar's top-right spins on every tap and scrolls to the top, so it has
+  a real destination instead of being decoration.
+- A mobile-only spacer below the contact section keeps the fixed bar
+  from covering content, and the "Pause motion" button sits above the
+  bar on mobile, because a fixed bar must not hide anything.
+- No game content was added (no levels, gems, gacha, missions, or shop),
+  because the reference's game systems are not this site's content.

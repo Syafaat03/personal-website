@@ -4,6 +4,7 @@ import {
   Cog,
   FolderKanban,
   GraduationCap,
+  Home,
   Layers,
   Mail,
   User,
@@ -47,6 +48,19 @@ const MENU_ITEMS: MenuItem[] = [
   { id: "contact", label: "Contact", icon: Mail, arcX: 0 },
 ];
 
+/** Mobile bottom arc: the same sections with Home in the middle, raised
+ *  highest, so the row bends into a smile-shaped curve like the
+ *  reference mobile game home screen. arcY is the vertical lift. */
+const MOBILE_ITEMS: (MenuItem & { arcY: number })[] = [
+  { id: "about", label: "About", icon: User, arcX: 0, arcY: 12 },
+  { id: "projects", label: "Projects", icon: FolderKanban, arcX: 0, arcY: 6 },
+  { id: "skills", label: "Skills", icon: Layers, arcX: 0, arcY: 0 },
+  { id: "hero", label: "Home", icon: Home, arcX: 0, arcY: -14 },
+  { id: "experience", label: "Experience", icon: Briefcase, arcX: 0, arcY: 0 },
+  { id: "education", label: "Education", icon: GraduationCap, arcX: 0, arcY: 6 },
+  { id: "contact", label: "Contact", icon: Mail, arcX: 0, arcY: 12 },
+];
+
 interface GameMenuProps {
   motionPaused: boolean;
 }
@@ -54,13 +68,18 @@ interface GameMenuProps {
 export const GameMenu: React.FC<GameMenuProps> = ({ motionPaused }) => {
   const [activeId, setActiveId] = useState<string>("");
   const [gearDeg, setGearDeg] = useState(0);
+  /** Last tapped item + a counter that re-triggers its one-shot spin. */
+  const [tappedId, setTappedId] = useState("");
+  const [tapKey, setTapKey] = useState(0);
   const scrollTimer = useRef<number | null>(null);
 
   // Scroll-spy: the section crossing the middle of the viewport is active.
+  // The hero is observed too, so Home lights up at the top of the page.
   useEffect(() => {
-    const sections = MENU_ITEMS.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => el !== null);
+    const ids = [...MENU_ITEMS.map((item) => item.id), "hero"];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0 || !("IntersectionObserver" in window)) {
       return;
     }
@@ -86,14 +105,16 @@ export const GameMenu: React.FC<GameMenuProps> = ({ motionPaused }) => {
     };
   }, []);
 
-  const goTo = (item: MenuItem) => {
+  const goTo = (id: string) => {
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const instant = motionPaused || reduced;
-    setActiveId(item.id);
+    setActiveId(id);
+    setTappedId(id);
+    setTapKey((k) => k + 1);
 
-    const target = document.getElementById(item.id);
+    const target = document.getElementById(id);
     if (!target) {
       return;
     }
@@ -115,6 +136,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({ motionPaused }) => {
   };
 
   return (
+    <>
     <nav
       aria-label="Section menu"
       className="hidden lg:flex fixed left-4 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-1 pointer-events-none"
@@ -161,7 +183,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({ motionPaused }) => {
           >
             <button
               type="button"
-              onClick={() => goTo(item)}
+              onClick={() => goTo(item.id)}
               aria-label={`Go to ${item.label}`}
               aria-current={isActive ? "true" : undefined}
               title={item.label}
@@ -192,5 +214,90 @@ export const GameMenu: React.FC<GameMenuProps> = ({ motionPaused }) => {
         );
       })}
     </nav>
+
+    {/* Mobile game-home bar (below lg): a curved bottom arc like the
+        reference mobile game home screen. Home sits in the middle,
+        raised highest; the other sections bend down to the sides.
+        Tapping an icon spins it once and glides to that section.
+        The small gear at the top-right of the bar spins on every tap
+        and scrolls back to the top when tapped itself. */}
+    <nav
+      aria-label="Section menu"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-black/10 pb-[env(safe-area-inset-bottom)]"
+    >
+      {/* Smile-shaped curve the buttons sit on. */}
+      <svg
+        aria-hidden="true"
+        className="absolute inset-x-0 -top-3 w-full h-6 text-[#c9a227]/60"
+        viewBox="0 0 360 24"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <path
+          d="M 4 20 Q 180 -14 356 20"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+      </svg>
+      <button
+        type="button"
+        onClick={() => goTo("hero")}
+        aria-label="Back to top"
+        title="Back to top"
+        className="absolute -top-5 right-3 w-9 h-9 rounded-full bg-black border-2 border-[#c9a227] flex items-center justify-center shadow-md cursor-pointer"
+      >
+        <Cog
+          className="w-4 h-4 text-[#f5d76e] game-gear"
+          style={{ transform: `rotate(${gearDeg}deg)` }}
+          aria-hidden="true"
+        />
+      </button>
+      <div className="flex items-end px-1 pt-2 pb-2">
+        {MOBILE_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeId === item.id;
+          const isHome = item.id === "hero";
+          const isTapped = tappedId === item.id;
+          return (
+            <div
+              key={item.id}
+              className="flex-1 flex flex-col items-center gap-0.5"
+              style={{ transform: `translateY(${item.arcY}px)` }}
+            >
+              <button
+                type="button"
+                onClick={() => goTo(item.id)}
+                aria-label={`Go to ${item.label}`}
+                aria-current={isActive ? "true" : undefined}
+                title={item.label}
+                className={`min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center border-2 transition-all duration-300 cursor-pointer ${
+                  isHome ? "w-14 h-14" : "w-11 h-11"
+                } ${
+                  isActive
+                    ? "bg-black border-[#c9a227] shadow-lg shadow-black/20"
+                    : "bg-white border-black/15 text-slate-600 shadow-md"
+                }`}
+              >
+                <Icon
+                  key={isTapped ? `${item.id}-${tapKey}` : item.id}
+                  className={`${isHome ? "w-6 h-6" : "w-5 h-5"} ${
+                    isActive ? "text-[#f5d76e]" : ""
+                  } ${isTapped ? "game-tap-spin" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              <span
+                className={`text-[9px] font-semibold leading-none ${
+                  isActive ? "text-[#7c2d12]" : "text-slate-600"
+                }`}
+              >
+                {item.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </nav>
+    </>
   );
 };

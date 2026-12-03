@@ -182,6 +182,18 @@ html {
   transition: none;
 }
 
+/* Mobile arc bar: the tapped icon spins once (360deg) on tap. */
+@keyframes game-tap-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.game-tap-spin {
+  animation: game-tap-spin 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.motion-paused .game-tap-spin {
+  animation: none;
+}
+
 /* R-39: a pause control (App.tsx "Pause motion" button) stops the two
    endless animations; prefers-reduced-motion below disables them entirely. */
 .motion-paused .hero-gradient,
@@ -275,6 +287,9 @@ html {
   }
   .hero-gradient,
   .float-soft {
+    animation: none !important;
+  }
+  .game-tap-spin {
     animation: none !important;
   }
 }

@@ -32,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         <div className="hero-gradient rounded-[24px] bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A] px-6 py-10 sm:px-10 md:px-14 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
           {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 max-lg:order-2">
 
             {/* Availability */}
             <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-slate-700" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
@@ -124,12 +124,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
           </div>
 
-          {/* Right Column */}
-          <div className="hero-anim lg:col-span-5 flex flex-col items-center lg:items-end" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
-            <div className="w-full max-w-[340px] space-y-4">
+          {/* Right Column: on mobile the photo leads, centred like a
+              game character, with a gold ring; the text follows below. */}
+          <div className="hero-anim lg:col-span-5 flex flex-col items-center lg:items-end max-lg:order-1" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
+            <div className="w-full max-w-[300px] sm:max-w-[340px] space-y-4">
 
               {/* Photo */}
-              <div className="hero-photo relative overflow-hidden rounded-3xl bg-white aspect-[3/4] w-full shadow-xl shadow-black/10">
+              <div className="hero-photo relative overflow-hidden rounded-3xl bg-white aspect-[3/4] w-full shadow-xl shadow-black/10 max-lg:border-2 max-lg:border-[#c9a227]/70">
                 <img
                   src="/images/syafaat_photo.jpg"
                   alt={`${hero.fullName}, S.Kom`}
