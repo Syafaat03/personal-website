@@ -187,8 +187,24 @@ export const Hero: React.FC<HeroProps> = ({
               the location line are gone too: the stats panel is
               the single stats source and the centre stays quiet. */}
           <div className="col-span-5 space-y-5 min-h-0">
+            {/* Anchor label above the name (staggered layout, 3 Dec
+                2026): a small "PORTFOLIO · 2026" mark sits outside
+                the centre line so the eye has an anchor; no CTA
+                button in the centre — the user removed all centre
+                action buttons, the label is the anchor, not a
+                button. */}
+            <div className="hero-anim flex items-center gap-3" style={{ "--hero-delay": "60ms" } as React.CSSProperties}>
+              <span aria-hidden="true" className="h-px w-8 bg-[#B59E72]" />
+              <p className="text-[11px] font-bold tracking-[0.35em] uppercase text-[#B59E72]">
+                Portfolio · 2026
+              </p>
+            </div>
+            {/* Name is far more dominant now (staggered layout):
+                clamp(2.75rem, 4.2vw, 4.5rem) grows it to 72px on
+                wide screens while staying narrow enough at lg that
+                "MUHAMMAD" still fits the column. */}
             <div className="hero-anim" style={{ "--hero-delay": "120ms" } as React.CSSProperties}>
-              <h1 className="font-display text-5xl xl:text-6xl font-semibold tracking-tight text-[#F2EBDD] leading-[1.18]">
+              <h1 className="font-display font-semibold tracking-tight text-[#F2EBDD] leading-[1.18]" style={{ fontSize: "clamp(2.75rem, 4.2vw, 4.5rem)" }}>
                 {hero.fullName}
               </h1>
               {/* Role subtitle, clearly larger and warmer than the
@@ -216,25 +232,37 @@ export const Hero: React.FC<HeroProps> = ({
               landscape frame, photo on the left, the 4 selling
               stats on the right inside the same wet-obsidian
               card. No separate photo frame, no separate panel
-              frame. The card is vertically centred in the column
-              (the grid has items-center; this column no longer
-              stretches), so Home still fits exactly 100dvh. */}
-          <div className="hero-anim col-span-7 min-h-0 self-center" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
+              frame. Staggered layout (3 Dec 2026): the card is
+              shifted up (-16px, -24px at xl) and slightly right,
+              so the composition runs on a gentle diagonal — name
+              block left-centre, card up-right — instead of a flat
+              horizontal line; the 4/3 photo window also makes the
+              card more compact than the old 15/14 one. The card is
+              vertically centred in the column (the grid has
+              items-center; this column no longer stretches), so
+              Home still fits exactly 100dvh. */}
+          <div className="hero-anim col-span-7 min-h-0 self-center -translate-y-4 xl:-translate-y-6 xl:translate-x-2" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
             <div className="wet-obsidian-panel relative flex w-full items-stretch overflow-hidden rounded-none">
-            {/* Photo, left inside the shared card. The window is
-                landscape (aspect 15/14): with a 3:4 photo that
-                window cuts 30% of the image height, and
-                object-position 50% 85% puts 25.5 points of that
-                cut at the top, so the empty dark space above his
-                head (hair top at ~30% of the photo, measured from
-                the real file on GitHub, 1792x2390) is cropped out,
-                leaving only a small margin above his hair. The old
-                50% 68% could not do this: the old tall portrait
-                window showed the full image height, so there was
-                nothing to crop. Grade, vignette, glint and bottom
-                fade stay; the corner ornaments moved to the card's
-                corners. */}
-            <div className="hero-photo photo-card relative aspect-[15/14] w-[46%] shrink-0 overflow-hidden border-r border-[#5C4928]/50">
+            {/* Photo, left inside the shared card. Bust-up crop
+                (3 Dec 2026): the window is aspect 4/3 now (was
+                15/14), so with the 3:4 studio photo (1792x2390,
+                hair top ~28%, face top 32.6%, sash 49-83%, medal
+                ~72%, measured from the real file) it shows 56% of
+                the image height, and object-position 50% 55% puts
+                the window at 24-80% of the image: only a small
+                margin above his hair, the face ~24% of the frame
+                (was ~19%), chest, sash and medal fully visible,
+                waist below the medal cropped. The prescribed
+                object-position "center 20%" was NOT used as
+                literal CSS: at 20% the window would sit at 6-76%
+                of the image, leaving 31% of the frame as empty
+                space above his head — the exact leftover the user
+                asked to cut; 55% is the value that actually puts
+                the window at 24-80%. The img fills the window
+                (width/height 100%, object-fit cover). Grade,
+                vignette, glint and bottom fade stay; the corner
+                ornaments moved to the card's corners. */}
+            <div className="hero-photo photo-card relative aspect-[4/3] w-[46%] shrink-0 overflow-hidden border-r border-[#5C4928]/50">
               <img
                 src="/images/syafaat_photo.jpg"
                 alt={`${hero.fullName}, S.Kom`}
@@ -243,7 +271,30 @@ export const Hero: React.FC<HeroProps> = ({
                 fetchpriority="high"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 h-full w-full object-cover"
-                style={{ objectPosition: "50% 85%" }}
+                style={{
+                  objectPosition: "50% 55%",
+                  /* Colour grade: slightly muted saturation and a
+                     touch more contrast so skin tones and the
+                     yellow sash sit in the gold-black palette
+                     without looking orange; the warm champagne
+                     overlay below is the thin warm tint. */
+                  filter: "saturate(0.9) contrast(1.05)",
+                  /* Bottom fade so he blends into the card instead
+                     of looking pasted: the photo dissolves into
+                     the dark card below the medal. No transparent
+                     PNG cut-out (no background-removal tool here,
+                     and binaries cannot be pushed by snapshot) —
+                     the JPG + this mask + the vignette is the
+                     alternative. The fade starts at 85%, not the
+                     suggested 70%: the graduation medal sits at
+                     ~85% of the cropped window, and a 70% fade
+                     would have washed it to ~50% opacity; only
+                     the waist below the medal dissolves. */
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, #000 85%, transparent 100%)",
+                  maskImage:
+                    "linear-gradient(to bottom, #000 85%, transparent 100%)",
+                }}
               />
               {/* Warm colour grade so the photo reads as part of the
                   same dark-gold canvas instead of pasted on: a warm
@@ -285,11 +336,11 @@ export const Hero: React.FC<HeroProps> = ({
                 numerals, so the values align vertically. The stats
                 are vertically centred beside the photo, with no
                 large empty area above or below them. */}
-            <div className="flex min-h-0 flex-1 flex-col justify-center px-7 py-5">
+            <div className="flex min-h-0 flex-1 flex-col justify-center px-7 py-4">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">
                 Attributes &amp; Record
               </p>
-              <div className="mt-4 space-y-4">
+              <div className="mt-3 space-y-3">
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">GPA</span>
                   <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">3.81</span>
