@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Briefcase,
   Cog,
+  Crown,
   FolderKanban,
   GraduationCap,
   Home,
@@ -90,6 +91,10 @@ export const GameMenu: React.FC<GameMenuProps> = ({
    *  180deg, so the spin is always visible and always in the same
    *  direction. */
   const [spin, setSpin] = useState(0);
+  /** The rendered 3D gear image (public/images/gear-3d.jpg) is a
+   *  binary the user uploads himself; until it exists, the <img>
+   *  errors and we fall back to the SVG gear underneath it. */
+  const [gearImgFailed, setGearImgFailed] = useState(false);
   /** Last tapped item + a counter that re-triggers its one-shot spin. */
   const [tappedId, setTappedId] = useState("");
   const [tapKey, setTapKey] = useState(0);
@@ -151,15 +156,33 @@ export const GameMenu: React.FC<GameMenuProps> = ({
         aria-hidden="true"
         className="absolute left-[-300px] top-1/2 -mt-[300px] h-[600px] w-[600px]"
       >
-        {/* The gear itself, rotating in place behind the buttons. */}
+        {/* The gear itself, rotating in place behind the buttons.
+            Rendered 3D gear image on top of the SVG gear: the image
+            has a very dark navy-black background, so it is cropped
+            circular (rounded-full, object-cover) to blend into the
+            dark page and hide its square edges. If the file is not
+            uploaded yet the <img> errors and the SVG gear underneath
+            stays visible, so the menu still works. */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 overflow-hidden rounded-full"
           style={{ transform: `rotate(${spin}deg)`, transition: gearTransition }}
         >
           <svg
             viewBox="0 0 600 600"
             className="absolute inset-0 h-full w-full"
           >
+            <defs>
+              <linearGradient id="gearGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#f5d76e" />
+                <stop offset="35%" stopColor="#c9a227" />
+                <stop offset="65%" stopColor="#7a5f14" />
+                <stop offset="100%" stopColor="#f5d76e" />
+              </linearGradient>
+              <radialGradient id="gearCore" cx="0.5" cy="0.4" r="0.7">
+                <stop offset="0%" stopColor="#1c2f55" />
+                <stop offset="100%" stopColor="#0d1526" />
+              </radialGradient>
+            </defs>
             {Array.from({ length: TEETH }).map((_, k) => (
               <rect
                 key={k}
@@ -168,17 +191,27 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 width={26}
                 height={42}
                 rx={4}
-                fill="#14213d"
-                stroke="#c9a227"
+                fill="url(#gearGold)"
+                stroke="#5c4a10"
                 strokeWidth={1.5}
                 transform={`rotate(${(k * 360) / TEETH} 300 300)`}
               />
             ))}
-            <circle cx={300} cy={300} r={284} fill="#0d1526" stroke="#c9a227" strokeWidth={2} />
+            <circle cx={300} cy={300} r={284} fill="url(#gearCore)" stroke="url(#gearGold)" strokeWidth={3} />
             <circle cx={300} cy={300} r={262} fill="none" stroke="#c9a227" strokeWidth={2} />
             <circle cx={300} cy={300} r={196} fill="none" stroke="#c9a227" strokeOpacity={0.25} strokeWidth={2} />
-            <circle cx={300} cy={300} r={46} fill="#111111" stroke="#c9a227" strokeWidth={3} />
+            <circle cx={300} cy={300} r={46} fill="#111111" stroke="url(#gearGold)" strokeWidth={3} />
           </svg>
+          {!gearImgFailed && (
+            <img
+              src="/images/gear-3d.jpg"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              onError={() => setGearImgFailed(true)}
+              className="absolute inset-0 h-full w-full rounded-full object-cover"
+            />
+          )}
         </div>
 
         {/* Menu buttons, FIXED in place along the gear's rim. Each
@@ -205,7 +238,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 title={PAGE_LABELS[item.id]}
                 className={`pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
                   isActive
-                    ? "border-[#c9a227] bg-black shadow-lg shadow-black/30"
+                    ? "gear-btn-active border-[#c9a227] bg-black shadow-lg shadow-black/30"
                     : "border-white/20 bg-[#101b31] text-[#c3cddd] shadow-md hover:border-[#c9a227]"
                 }`}
               >
@@ -262,17 +295,31 @@ export const GameMenu: React.FC<GameMenuProps> = ({
         onClick={() => goTo("home")}
         aria-label="Back to Home page"
         title="Back to Home"
-        className="absolute -top-5 left-3 w-10 h-10 rounded-full bg-black border-2 border-[#c9a227] flex items-center justify-center shadow-md cursor-pointer"
+        className="absolute -top-5 left-3 w-10 h-10 rounded-full bg-black border-2 border-[#c9a227] flex items-center justify-center shadow-md cursor-pointer overflow-hidden"
       >
-        <Cog
-          className="w-5 h-5 text-[#f5d76e] game-gear"
-          style={{ transform: `rotate(${spin}deg)` }}
-          aria-hidden="true"
-        />
+        {gearImgFailed ? (
+          <Cog
+            className="w-5 h-5 text-[#f5d76e] game-gear"
+            style={{ transform: `rotate(${spin}deg)` }}
+            aria-hidden="true"
+          />
+        ) : (
+          <img
+            src="/images/gear-3d.jpg"
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            onError={() => setGearImgFailed(true)}
+            className="w-full h-full rounded-full object-cover"
+            style={{ transform: `rotate(${spin}deg)`, transition: gearTransition }}
+          />
+        )}
       </button>
       <div className="flex items-end px-1 pt-4 pb-3">
         {MOBILE_ITEMS.map((item) => {
-          const Icon = item.icon;
+          // Mobile Home is the crown button in the centre of the arc,
+          // like image 2 (a gold crown, not a house).
+          const Icon = item.id === "home" ? Crown : item.icon;
           const isActive = currentPage === item.id;
           const isHome = item.id === "home";
           const isTapped = tappedId === item.id;

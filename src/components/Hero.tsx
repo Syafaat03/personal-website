@@ -13,12 +13,14 @@ interface HeroProps {
   onOpenResume: () => void;
   onNavigate: (page: PageId) => void;
   motionPaused: boolean;
+  onToggleMotion: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   onOpenResume,
   onNavigate,
   motionPaused,
+  onToggleMotion,
 }) => {
   const { hero } = portfolioData;
 
@@ -83,16 +85,41 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-[#101b31] lg:pt-36 lg:pb-24"
+      className="relative overflow-hidden bg-[#070d1a] lg:pt-36 lg:pb-24"
     >
+      {/* Rendered game background artwork (Home only): the desktop
+          art (dark cinematic texture, empty centre-right for the
+          photo) above lg, the mobile art (gold circuits, empty
+          centre, arc at the bottom) below lg. Neither artwork
+          contains a gear: the only gear is the rotating CSS/SVG
+          wheel. Dark navy-black #070D1A sits behind them,
+          so the page still looks right if the files are not uploaded
+          yet. The files are binary and cannot be pushed by snapshot
+          push: the user uploads game-bg-desktop.jpg and
+          game-bg-mobile.jpg himself to public/images/ on GitHub. */}
+      <img
+        src="/images/game-bg-desktop.jpg"
+        alt=""
+        aria-hidden="true"
+        className="hidden lg:block absolute inset-0 w-full h-full object-cover"
+      />
+      <img
+        src="/images/game-bg-mobile.jpg"
+        alt=""
+        aria-hidden="true"
+        className="lg:hidden absolute inset-0 w-full h-full object-cover"
+      />
+      <div aria-hidden="true" className="hidden lg:block absolute inset-0 bg-black/45" />
       {/* ============ MOBILE HOME (below lg): full-screen character ============
           The photo fills the whole viewport edge-to-edge, no frame, no
           peach card, no white margins. Name at the top, role/buttons over
           the photo, bottom arc menu floats over the bottom of the photo.
           A dark scrim top and bottom keeps the white text readable, and
           the content sits clear of the arc bar (pb-32). */}
-      <div className="lg:hidden relative min-h-[100dvh] flex flex-col">
-        {/* Character photo, draggable. */}
+      <div className="lg:hidden relative z-10 min-h-[100dvh] flex flex-col">
+        {/* Character photo, draggable. It fills the lower 88dvh so the
+            top strip of the rendered mobile background art (gold
+            circuits) stays visible above him, like image 2. */}
         <img
           src="/images/syafaat_photo.jpg"
           alt={`${hero.fullName}, S.Kom`}
@@ -105,7 +132,7 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerMove={onDragMove}
           onPointerUp={onDragEnd}
           onPointerCancel={onDragEnd}
-          className="absolute inset-0 w-full h-full object-cover object-top select-none"
+          className="absolute inset-x-0 bottom-0 h-[88dvh] w-full object-cover object-top select-none"
           style={{
             transform: `translate(${drag.x}px, ${drag.y}px) rotate(${dragTilt}deg) scale(1.08)`,
             transition: dragging
@@ -127,17 +154,18 @@ export const Hero: React.FC<HeroProps> = ({
             Contact) and Download CV stays in the top header. The name
             sits below his feet like a character-select name plate. */}
         <div className="relative z-10 flex-1">
-          {/* Small factual chips beside him, in ONE neat left-aligned
-              column with consistent spacing (was three spans scattered
-              at 32% / 42% / 52% on alternating sides, at uneven
-              heights). GPA 3.81 (told by the user 3 Dec 2026). */}
-          <div className="absolute left-4 top-[24%] flex flex-col items-start gap-2">
-            <span className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-              GPA 3.81
-            </span>
-            <span className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-              AI Engineer
-            </span>
+          {/* HUD plaques, image 2: GPA on the left, AI Engineer on
+              the right, each in a gold-framed plaque (not a plain pill).
+              S.Kom stays as a small chip under the GPA plaque. */}
+          <div className="hud-panel absolute left-4 top-[28%] px-3 py-2">
+            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#f5d76e]">GPA</p>
+            <p className="font-display text-2xl font-semibold text-white leading-none mt-0.5">3.81</p>
+          </div>
+          <div className="hud-panel absolute right-4 top-[40%] px-3 py-2 text-right">
+            <p className="text-[11px] font-bold tracking-wide text-[#f5d76e]">AI Engineer</p>
+            <p className="text-[10px] text-[#c3cddd] mt-0.5">Computer Vision</p>
+          </div>
+          <div className="absolute left-4 top-[38%]">
             <span className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
               S.Kom · UNSRI
             </span>
@@ -154,6 +182,9 @@ export const Hero: React.FC<HeroProps> = ({
               <p className="text-xs font-semibold text-[#f5d76e] mt-0.5">
                 S.Kom · Universitas Sriwijaya
               </p>
+              <p className="text-[10px] font-bold tracking-[0.25em] text-[#c3cddd] mt-1.5">
+                READY · PROFILE · MISSION
+              </p>
             </div>
           </div>
         </div>
@@ -168,8 +199,20 @@ export const Hero: React.FC<HeroProps> = ({
           projects, 3 experience roles, 10 credentials, 4 focus areas,
           GPA 3.81 (told by the user 3 Dec 2026), lesion IoU 0.4959
           and Dice 0.6630. No invented numbers. */}
-      <div className="hidden lg:flex w-full px-5 sm:px-10 lg:px-12 xl:px-16 min-h-[calc(100dvh-72px)] items-center">
-        <div className="grid w-full grid-cols-12 gap-10 xl:gap-14 items-center py-10">
+      <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:px-12 xl:px-16 min-h-[calc(100dvh-72px)] py-6">
+        {/* Top HUD bar, image 1: character selection header. No fake
+            date/time (the image's "2024.10.26" is not real), only his
+            real class and location. */}
+        <div className="hud-panel flex items-center justify-between gap-4 px-5 py-3">
+          <p className="text-xs sm:text-sm font-bold tracking-[0.18em] text-[#f5d76e]">
+            CHARACTER SELECTION // CLASS: GRADUATE PROFILE
+          </p>
+          <p className="hidden md:block text-[11px] font-semibold tracking-widest text-[#c3cddd]">
+            PALEMBANG · INDONESIA
+          </p>
+        </div>
+        <div className="hud-divider my-5" aria-hidden="true" />
+        <div className="grid w-full flex-1 grid-cols-12 gap-10 xl:gap-14 items-center py-4">
           {/* Left: name plate, role, bio, buttons, socials */}
           <div className="col-span-5 space-y-6">
             <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-[#c3cddd]" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
@@ -263,10 +306,11 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </div>
 
-            {/* Stats panel: real counts and thesis metrics only. */}
-            <div className="w-[248px] shrink-0 self-center rounded-3xl bg-[#0d1526] border border-[#c9a227]/30 shadow-lg shadow-black/5 p-5">
+            {/* CLASS PROFILE panel, image 1: GPA, projects, and his
+                real specialty. No invented game numbers. */}
+            <div className="hud-panel w-[248px] shrink-0 self-center rounded-none shadow-lg shadow-black/5 p-5">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#f5d76e]">
-                Character Stats
+                Class Profile
               </p>
               <div className="mt-4 space-y-3">
                 <div className="flex items-baseline justify-between border-b border-white/5 pb-2">
@@ -274,20 +318,22 @@ export const Hero: React.FC<HeroProps> = ({
                   <span className="font-display text-2xl font-semibold text-[#eef2f8]">3.81</span>
                 </div>
                 <div className="flex items-baseline justify-between border-b border-white/5 pb-2">
-                  <span className="text-xs font-medium text-[#c3cddd]">Featured Projects</span>
+                  <span className="text-xs font-medium text-[#c3cddd]">Projects</span>
                   <span className="font-display text-2xl font-semibold text-[#eef2f8]">8</span>
+                </div>
+                <div className="border-b border-white/5 pb-2">
+                  <span className="text-xs font-medium text-[#c3cddd]">Specialty</span>
+                  <p className="text-xs font-bold text-[#eef2f8] mt-1 leading-snug">
+                    MACHINE LEARNING // DATA SYSTEMS
+                  </p>
                 </div>
                 <div className="flex items-baseline justify-between border-b border-white/5 pb-2">
                   <span className="text-xs font-medium text-[#c3cddd]">Experience Roles</span>
                   <span className="font-display text-2xl font-semibold text-[#eef2f8]">3</span>
                 </div>
-                <div className="flex items-baseline justify-between border-b border-white/5 pb-2">
+                <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#c3cddd]">Credentials</span>
                   <span className="font-display text-2xl font-semibold text-[#eef2f8]">10</span>
-                </div>
-                <div className="flex items-baseline justify-between border-b border-white/5 pb-2">
-                  <span className="text-xs font-medium text-[#c3cddd]">Focus Areas</span>
-                  <span className="font-display text-2xl font-semibold text-[#eef2f8]">4</span>
                 </div>
               </div>
               <div className="mt-4 space-y-3">
@@ -316,6 +362,41 @@ export const Hero: React.FC<HeroProps> = ({
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Gold name plate + bottom action bar, image 1. BACK returns
+            to the previous page; CONFIRM SELECTION opens Projects, his
+            flagship work; SETTINGS toggles motion (a real action, not a
+            dead CUSTOMIZE button, which would be a dead control). */}
+        <div className="hud-divider my-5" aria-hidden="true" />
+        <div className="hud-panel flex items-center justify-center px-5 py-3">
+          <p className="font-display text-lg sm:text-xl font-semibold tracking-wide text-[#f5d76e] text-center">
+            Syafaat Muhammad Bahril Huda, S.Kom
+          </p>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3 pb-2">
+          <button
+            type="button"
+            onClick={() => window.history.back()}
+            className="btn-lift min-h-[44px] px-6 py-2.5 rounded-none border border-[#c9a227]/60 bg-[#0d1526] text-xs font-bold tracking-widest text-[#eef2f8] cursor-pointer"
+          >
+            [BACK]
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate("projects")}
+            className="btn-lift min-h-[44px] px-6 py-2.5 rounded-none bg-[#c9a227] hover:bg-[#f5d76e] text-xs font-bold tracking-widest text-[#111111] cursor-pointer"
+          >
+            [CONFIRM SELECTION]
+          </button>
+          <button
+            type="button"
+            onClick={onToggleMotion}
+            aria-pressed={motionPaused}
+            className="btn-lift min-h-[44px] px-6 py-2.5 rounded-none border border-[#c9a227]/60 bg-[#0d1526] text-xs font-bold tracking-widest text-[#eef2f8] cursor-pointer"
+          >
+            [SETTINGS: MOTION {motionPaused ? "OFF" : "ON"}]
+          </button>
         </div>
       </div>
     </section>

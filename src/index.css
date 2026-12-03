@@ -86,6 +86,59 @@
 }
 
 /* =====================================================
+   HUD framing (game character-select, 3 Dec 2026)
+   Thin gold frames, corner brackets, and a subtle
+   circuit/grid texture on the dark navy-black page.
+   All gold-on-dark text pairs below pass WCAG AA;
+   gold is used for large headings/labels, never for
+   small body text on dark. ===================================================== */
+.circuit-bg {
+  background-image:
+    linear-gradient(rgba(201, 162, 39, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 162, 39, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, rgba(201, 162, 39, 0.12) 1px, transparent 0);
+  background-size: 56px 56px, 56px 56px, 28px 28px;
+}
+.hud-frame {
+  position: relative;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+}
+.hud-frame::before,
+.hud-frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+.hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #f5d76e;
+  border-left: 2px solid #f5d76e;
+}
+.hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #f5d76e;
+  border-right: 2px solid #f5d76e;
+}
+.hud-panel {
+  background: linear-gradient(180deg, rgba(16, 27, 49, 0.92), rgba(13, 21, 38, 0.92));
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.hud-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.7), transparent);
+}
+/* Active gear-menu button: gold glow so the selected page reads
+   as the lit button on the gear, like image 1. */
+.gear-btn-active {
+  box-shadow: 0 0 0 2px #c9a227, 0 0 22px rgba(245, 214, 110, 0.55);
+}
+
+/* =====================================================
    Motion, Canva-inspired, subtle only
    Scroll-reveal + hero entrance + hover lift/tilt.
    All transforms are driven by CSS custom properties

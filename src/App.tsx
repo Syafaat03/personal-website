@@ -98,6 +98,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#070d1a] text-[#eef2f8] relative selection:bg-[#F08A2E] selection:text-[#111111] font-sans overflow-x-hidden">
+      {/* HUD circuit/grid texture over the dark page (decorative only). */}
+      <div aria-hidden="true" className="circuit-bg pointer-events-none fixed inset-0 z-0 opacity-60" />
       {/* R-32: skip link for keyboard users */}
       <a
         href="#main"
@@ -127,12 +129,12 @@ export default function App() {
               during the gear spin before the swap. */}
           <div
             key={page}
-            className={`page-view min-h-[calc(100dvh-72px)] ${
+            className={`page-view hud-frame min-h-[calc(100dvh-72px)] ${
               phase === "leaving" ? "page-leaving" : ""
             }`}
           >
             {page === "home" && (
-              <Hero onOpenResume={() => setResumeOpen(true)} onNavigate={navigate} motionPaused={motionPaused} />
+              <Hero onOpenResume={() => setResumeOpen(true)} onNavigate={navigate} motionPaused={motionPaused} onToggleMotion={() => setMotionPaused((v) => !v)} />
             )}
             {page === "about" && <AboutSection />}
             {page === "projects" && <ProjectsSection />}

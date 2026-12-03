@@ -70,6 +70,55 @@ in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 - Every interactive element shows `cursor: pointer` from the base layer,
   because a clickable control that shows an arrow cursor lies about itself.
 
+## Rendered game background artwork (Home only, 3 Dec 2026)
+- The Home page uses rendered artwork as its background, because flat
+  CSS is what made the dark theme feel plain: desktop
+  `/images/game-bg-desktop.jpg` (huge 3D gold/black gear on the left,
+  empty centre-right for the photo), mobile
+  `/images/game-bg-mobile.jpg` (gold circuits, empty centre, arc near
+  the bottom). Dark navy-black `#070D1A` sits behind both, so the page
+  still looks right until the files are uploaded.
+- The artwork files are binary and cannot be pushed by snapshot push
+  (text only, like the photos before): the user uploads
+  `game-bg-desktop.jpg` and `game-bg-mobile.jpg` himself to
+  `public/images/` on GitHub, then redeploys. The artwork contains
+  NO gear (regenerated without one, 3 Dec 2026): a JPG cannot move,
+  and a static gear in the image would clash with the CSS gear. The
+  JPG is only static scenery and lighting; the ONLY moving gear is
+  the CSS/SVG half-gear wheel, which rotates in place behind the
+  fixed menu buttons. On mobile the photo
+  fills the lower 88dvh so the top strip of the artwork stays visible.
+
+## HUD framing (game character-select, 3 Dec 2026)
+- Thin gold HUD frames with corner brackets, a top HUD bar on Home
+  ("CHARACTER SELECTION // CLASS: GRADUATE PROFILE", real class only,
+  no fake date), gold divider lines, and a subtle circuit/grid texture
+  on the dark page, because the reference images' HUD framing is what
+  makes them read as a game screen rather than a dark website.
+- Desktop Home has a CLASS PROFILE panel (GPA 3.81, PROJECTS 8,
+  SPECIALTY "MACHINE LEARNING // DATA SYSTEMS", thesis IoU/Dice) and a
+  gold name plate, because image 1 puts the character's class card
+  beside him; the bottom action bar is [BACK] (previous page),
+  [CONFIRM SELECTION] (opens Projects, his flagship work), and
+  [SETTINGS] (toggles motion, a real action — a dead CUSTOMIZE button
+  would be a dead control, R-26).
+- Mobile Home has a GPA 3.81 plaque on the left and an AI Engineer
+  plaque on the right, a name plate above the bottom arc, and a crown
+  Home button in the centre of the arc, because image 2 does exactly
+  that; the photo stays full-screen and draggable.
+- The gear is a rendered 3D metallic gold/black image
+  (`/images/gear-3d.jpg`, user-uploaded to `public/images/`, like the
+  backgrounds) that rotates in place, because a flat CSS gear looked
+  less impressive than a 3D one. The image is cropped circular so
+  its dark navy-black background blends into the page and its square
+  edges never show; if it is not uploaded yet, the SVG gear
+  underneath stays visible, so the menu still works. The small
+  spinning gear on the mobile bar uses the same image, with the Cog
+  icon as its fallback.
+- Deliberately left out: "Lv. 42", gem/coin counts, the fake date
+  "2024.10.26", and "LOADING MODEL... 100%", because every one of
+  them is a fabricated number or claim (R-17/R-36/R-38).
+
 ## Dark cinematic game theme (user-approved preview, 3 Dec 2026)
 - The light pastel editorial theme is replaced by a dark cinematic game
   theme, because the user approved the dark preview and said the light
