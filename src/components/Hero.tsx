@@ -208,35 +208,42 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          {/* Right: the character + his stats, side by side (the
-              merge-into-one-frame idea was superseded 3 Dec 2026:
-              the user asked instead to ENLARGE the photo so it
-              fills its frame, no empty space above it. The photo
-              now stretches the full height of the right column,
-              top-aligned with the Attributes panel; the panel is
-              widened to balance it. Home shows only the 4 selling
-              stats: GPA, Projects, Experience Roles, Credentials. */}
-          <div className="hero-anim col-span-7 flex items-stretch justify-end gap-8 min-h-0 self-stretch" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
-            {/* Portrait, ENLARGED (3 Dec 2026, user request: "kita
-                perbesar aja kali ukuran fotonya"): no aspect-[3/4]
-                cap anymore, the wrapper is flex-1 / min-h-0 inside
-                the stretched column, so the photo fills the full
-                column height, top-aligned with the panel. The new
-                studio photo has a large empty dark area above his
-                head, so object-position 50% 68% focuses the crop on
-                him and cuts that dead space out instead of showing
-                it as an empty frame above him. Corner ornaments,
-                vignette, grade, glint and bottom fade stay. */}
-            <div className="hero-photo photo-card wet-obsidian-panel relative min-h-0 w-full max-w-[400px] flex-1 overflow-hidden rounded-none xl:max-w-[430px]">
+          {/* Right: ONE WIDE CARD (3 Dec 2026, user request:
+              "card atribut itu terapkan ke card foto atau jadiin
+              satu saja cardnya tapi lebar, terus potong aja atas
+              kepala saya yang sisa itu jadi ga kek persegi panjang
+              gitu"): the photo and the Attributes panel share ONE
+              landscape frame, photo on the left, the 4 selling
+              stats on the right inside the same wet-obsidian
+              card. No separate photo frame, no separate panel
+              frame. The card is vertically centred in the column
+              (the grid has items-center; this column no longer
+              stretches), so Home still fits exactly 100dvh. */}
+          <div className="hero-anim col-span-7 min-h-0 self-center" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
+            <div className="wet-obsidian-panel relative flex w-full items-stretch overflow-hidden rounded-none">
+            {/* Photo, left inside the shared card. The window is
+                landscape (aspect 15/14): with a 3:4 photo that
+                window cuts 30% of the image height, and
+                object-position 50% 85% puts 25.5 points of that
+                cut at the top, so the empty dark space above his
+                head (hair top at ~30% of the photo, measured from
+                the real file on GitHub, 1792x2390) is cropped out,
+                leaving only a small margin above his hair. The old
+                50% 68% could not do this: the old tall portrait
+                window showed the full image height, so there was
+                nothing to crop. Grade, vignette, glint and bottom
+                fade stay; the corner ornaments moved to the card's
+                corners. */}
+            <div className="hero-photo photo-card relative aspect-[15/14] w-[46%] shrink-0 overflow-hidden border-r border-[#5C4928]/50">
               <img
                 src="/images/syafaat_photo.jpg"
                 alt={`${hero.fullName}, S.Kom`}
-                width={960}
-                height={1280}
+                width={1792}
+                height={2390}
                 fetchpriority="high"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-                style={{ objectPosition: "50% 68%" }}
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{ objectPosition: "50% 85%" }}
               />
               {/* Warm colour grade so the photo reads as part of the
                   same dark-gold canvas instead of pasted on: a warm
@@ -261,31 +268,24 @@ export const Hero: React.FC<HeroProps> = ({
                   hover (index.css .photo-glint); off when motion is
                   paused or reduced. */}
               <span aria-hidden="true" className="photo-glint" />
-              {/* Classic corner ornaments, one per corner: kept as
-                  light accents only, no box around the photo. */}
-              <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-6 w-6 border-t-2 border-l-2 border-[#B59E72]" />
-              <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-6 w-6 border-t-2 border-r-2 border-[#B59E72]" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#B59E72]" />
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#B59E72]" />
               {/* Soft bottom fade so the photo edge melts into the
                   dark background (no text sits on it anymore). */}
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
             </div>
 
-            {/* ATTRIBUTES & RECORD, simplified (3 Dec 2026): only the
-                4 selling stats — GPA, Projects, Experience Roles,
-                Credentials. The technical IoU 0.4959 / Dice 0.6630
-                metrics and the thesis note moved to the Projects
-                page (ThesisPipelineVisualizer / ProjectsSection,
-                where the thesis is explained). No divider lines
-                between rows: the numbers show clean. Stat numbers
-                are Cormorant Garamond (.font-stat) with tabular
-                numerals, so the values align vertically. The panel
-                stretches to the photo's height (self-stretch +
-                justify-center) so it never floats alone, and its
-                right edge sits one container padding (xl:px-16)
-                from the screen edge. */}
-            <div className="wet-obsidian-panel w-[260px] xl:w-[280px] shrink-0 self-stretch rounded-none p-6 flex flex-col justify-center">
+            {/* ATTRIBUTES & RECORD, right inside the same card
+                (3 Dec 2026): only the 4 selling stats — GPA,
+                Projects, Experience Roles, Credentials. The
+                technical IoU 0.4959 / Dice 0.6630 metrics and the
+                thesis note live on the Projects page
+                (ThesisPipelineVisualizer / ProjectsSection, where
+                the thesis is explained). No divider lines between
+                rows: the numbers show clean. Stat numbers are
+                Cormorant Garamond (.font-stat) with tabular
+                numerals, so the values align vertically. The stats
+                are vertically centred beside the photo, with no
+                large empty area above or below them. */}
+            <div className="flex min-h-0 flex-1 flex-col justify-center px-7 py-5">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">
                 Attributes &amp; Record
               </p>
@@ -307,6 +307,15 @@ export const Hero: React.FC<HeroProps> = ({
                   <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">10</span>
                 </div>
               </div>
+            </div>
+
+            {/* Corner ornaments on the CARD's corners (moved off
+                the photo: there is one frame now, so the ornaments
+                mark it, not a second frame around the photo). */}
+            <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-6 w-6 border-t-2 border-l-2 border-[#B59E72]" />
+            <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-6 w-6 border-t-2 border-r-2 border-[#B59E72]" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#B59E72]" />
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#B59E72]" />
             </div>
           </div>
         </div>
