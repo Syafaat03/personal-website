@@ -127,8 +127,11 @@ export const Hero: React.FC<HeroProps> = ({
             Contact) and Download CV stays in the top header. The name
             sits below his feet like a character-select name plate. */}
         <div className="relative z-10 flex-1">
-          {/* Small factual chips beside him (no numbers, no GPA:
-              his GPA is not in the records, so no invented stats). */}
+          {/* Small factual chips beside him: AI Engineer, S.Kom, GPA 3.81
+              (told by the user 3 Dec 2026). */}
+          <span className="absolute left-4 top-[32%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+            GPA 3.81
+          </span>
           <span className="absolute left-4 top-[42%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
             AI Engineer
           </span>
@@ -157,7 +160,8 @@ export const Hero: React.FC<HeroProps> = ({
           wheel on the left is the navigation (no portrait grid).
           Stats are factual counts and thesis metrics only: 8 featured
           projects, 3 experience roles, 10 credentials, 4 focus areas,
-          lesion IoU 0.4959 and Dice 0.6630. No GPA, no invented numbers. */}
+          GPA 3.81 (told by the user 3 Dec 2026), lesion IoU 0.4959
+          and Dice 0.6630. No invented numbers. */}
       <div className="hidden lg:flex w-full px-5 sm:px-10 lg:px-12 xl:px-16 min-h-[calc(100dvh-72px)] items-center">
         <div className="grid w-full grid-cols-12 gap-10 xl:gap-14 items-center py-10">
           {/* Left: name plate, role, bio, buttons, socials */}
@@ -259,6 +263,10 @@ export const Hero: React.FC<HeroProps> = ({
                 Character Stats
               </p>
               <div className="mt-4 space-y-3">
+                <div className="flex items-baseline justify-between border-b border-black/5 pb-2">
+                  <span className="text-xs font-medium text-slate-600">GPA</span>
+                  <span className="font-display text-2xl font-semibold text-[#111111]">3.81</span>
+                </div>
                 <div className="flex items-baseline justify-between border-b border-black/5 pb-2">
                   <span className="text-xs font-medium text-slate-600">Featured Projects</span>
                   <span className="font-display text-2xl font-semibold text-[#111111]">8</span>

@@ -692,7 +692,7 @@ about: {
       periodOrYear: "Graduated",
 
       detail:
-        "Focused on Artificial Intelligence, Computer Vision, Digital Systems, and Computer Networks.",
+        "Focused on Artificial Intelligence, Computer Vision, Digital Systems, and Computer Networks. Graduated with a GPA of 3.81.",
 
       badge: "Degree",
     },
