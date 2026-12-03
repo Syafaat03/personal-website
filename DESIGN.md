@@ -27,6 +27,7 @@ in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
   eyebrows are the one place a small label must compete with a huge heading.
 
 ## Layout (R-05, RHYTHM 3)
+- Projects are ordered most recent first, with DigiTanah (current ATR/BPN work) first, because a recruiter should see current work before older coursework.
 - Sections vary on purpose: About keeps the asymmetric grid, Projects and
   Education are centred, Skills is stacked, Experience pairs its heading with
   a bordered side note, Contact is a centred peach footer.

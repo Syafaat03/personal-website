@@ -110,6 +110,57 @@ about: {
 
   featuredProjects: [
     {
+      id: "project-08",
+      number: "08",
+
+      title: "DigiTanah: Browser-Based Land Parcel Digitisation Tool",
+
+      subtitle: "Surat Ukur × GNSS Points to DXF, ATR/BPN Field Work",
+
+      badge: "Land Surveying & Web App",
+
+      summary:
+        "A browser-based tool that turns Surat Ukur scans and GNSS point files into DXF parcel drawings for land surveying work, with all processing done in the browser.",
+
+      problem:
+        "Digitising land parcels from paper Surat Ukur documents and GNSS field data by hand in CAD is slow, and surveyors need a fast way to turn scans and point files into usable DXF drawings.",
+
+      approach:
+        "Surat Ukur mode matches Excel or CSV parcel data with a scanned Surat Ukur PDF through OCR or row order, then digitises parcels to DXF with layers for boundaries, NIB, Surat Ukur numbers, rights, and roads at 1:2500 scale. Titik EGStar mode converts CSV or DXF GNSS points into DXF points and labels in TM-3 zone 48.1. Everything runs in the browser, and results download as DXF, CSV, or a ZIP with DXF, PDF, and an underlay script.",
+
+      technologies: [
+        "JavaScript",
+        "PDF.js",
+        "SheetJS",
+        "Tesseract.js",
+        "DXF",
+        "TM-3 Zone 48.1",
+        "GitHub Pages",
+      ],
+
+      result:
+        "Built for daily use in ATR/BPN field work, the tool is live on GitHub Pages and turns a scanned Surat Ukur and its parcel data into a layered DXF drawing without installing software or sending files to a server.",
+
+      keyMetrics: [
+        {
+          label: "Modes",
+          value: "2",
+        },
+        {
+          label: "Scale",
+          value: "1:2500",
+        },
+        {
+          label: "Processing",
+          value: "In-browser",
+        },
+      ],
+
+      type: "web_app",
+      link: "https://Syafaat03.github.io/digitasi-surat-ukur/",
+    },
+
+    {
       id: "project-01",
       number: "01",
 
@@ -554,6 +605,31 @@ about: {
   ] as SkillCategory[],
 
   experiences: [
+    {
+      id: "exp-3",
+      period: "2026 – Present",
+      role: "Intern",
+      institution:
+        "Kementerian Agraria dan Tata Ruang / Badan Pertanahan Nasional (ATR/BPN)",
+      location: "Palembang, Indonesia",
+
+      bullets: [
+        "Digitising land parcels from Surat Ukur documents and GNSS field data using AutoCAD and ArcGIS.",
+        "Working with GNSS coordinates and geotagging to place parcel data accurately on the map.",
+        "Validating spatial data through overlay, editing, and topology checks before it is used.",
+        "Built DigiTanah, a browser-based digitisation tool used in daily field work, to turn scans and point files into DXF drawings faster.",
+      ],
+
+      technologies: [
+        "AutoCAD",
+        "ArcGIS",
+        "GNSS",
+        "Geotagging",
+        "Spatial Validation",
+        "JavaScript",
+      ],
+    },
+
     {
       id: "exp-1",
       period: "2025 – 2026",

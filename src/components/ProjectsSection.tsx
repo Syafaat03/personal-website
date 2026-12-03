@@ -10,13 +10,14 @@ export const ProjectsSection: React.FC = () => {
     setExpandedId(expandedId === id ? null : id);
   };
 
-  const p1 = portfolioData.featuredProjects[0];
-  const p2 = portfolioData.featuredProjects[1];
-  const p3 = portfolioData.featuredProjects[2];
-  const p4 = portfolioData.featuredProjects[3];
-  const p5 = portfolioData.featuredProjects[4];
-  const p6 = portfolioData.featuredProjects[5];
-  const p7 = portfolioData.featuredProjects[6];
+  const p0 = portfolioData.featuredProjects[0];
+  const p1 = portfolioData.featuredProjects[1];
+  const p2 = portfolioData.featuredProjects[2];
+  const p3 = portfolioData.featuredProjects[3];
+  const p4 = portfolioData.featuredProjects[4];
+  const p5 = portfolioData.featuredProjects[5];
+  const p6 = portfolioData.featuredProjects[6];
+  const p7 = portfolioData.featuredProjects[7];
 
   return (
     <section
@@ -40,13 +41,84 @@ export const ProjectsSection: React.FC = () => {
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-sans max-w-2xl mx-auto mt-4 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             Applied technical research and engineering projects specializing in
             biomedical computer vision, statistical time-series forecasting,
-            healthcare &amp; applied machine learning, and embedded IoT systems.
+            healthcare &amp; applied machine learning, embedded IoT systems,
+            and browser-based tools for land surveying.
           </p>
         </div>
 
         {/* Single continuous grid: cards fill left-to-right before wrapping,
             and each expanded panel spans the full row width right after its card */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Card 0: DigiTanah (current ATR/BPN work, most recent first) */}
+            <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
+                <svg
+                  viewBox="0 0 200 140"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="project-visual w-[60%] opacity-90"
+                >
+                  {/* land parcel boundary */}
+                  <polygon
+                    points="45,30 150,22 168,78 140,118 60,112 38,70"
+                    fill="rgba(240,138,46,0.06)"
+                    stroke="#F08A2E"
+                    strokeWidth="1.5"
+                    strokeDasharray="5 3"
+                  />
+                  {/* inner parcel division */}
+                  <line x1="100" y1="26" x2="104" y2="115" stroke="#B45309" strokeWidth="1" opacity="0.6" />
+                  {/* corner points */}
+                  <circle cx="45" cy="30" r="3.5" fill="#F08A2E" />
+                  <circle cx="150" cy="22" r="3.5" fill="#F08A2E" />
+                  <circle cx="168" cy="78" r="3.5" fill="#F08A2E" />
+                  <circle cx="140" cy="118" r="3.5" fill="#F08A2E" />
+                  <circle cx="60" cy="112" r="3.5" fill="#F08A2E" />
+                  <circle cx="38" cy="70" r="3.5" fill="#F08A2E" />
+                  {/* road */}
+                  <line x1="20" y1="128" x2="185" y2="126" stroke="#64748b" strokeWidth="2" />
+                  <line x1="20" y1="132" x2="185" y2="130" stroke="#64748b" strokeWidth="1" opacity="0.5" />
+                </svg>
+              </div>
+              <div className="p-5 flex flex-col gap-3 flex-1">
+                <h3
+                  className="font-bold text-base text-[#111111] leading-snug"
+                  title={p0.title}
+                >
+                  {p0.title}
+                </h3>
+                <div className="text-xs text-slate-600 flex-1">
+                  {p0.summary}
+                </div>
+                <div className="flex gap-4">
+                  <span className="font-mono text-xs">
+                    <span className="text-[#B45309] font-bold">2</span>
+                    <span className="text-slate-500 ml-1">Modes</span>
+                  </span>
+                  <span className="font-mono text-xs">
+                    <span className="text-[#B45309] font-bold">1:2500</span>
+                    <span className="text-slate-500 ml-1">Scale</span>
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
+                    JavaScript
+                  </span>
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
+                    PDF.js
+                  </span>
+                  <span className="font-mono text-[10px] px-2 py-1 border border-black/10 rounded bg-[#FDEBD7] text-slate-600">
+                    Tesseract.js
+                  </span>
+                </div>
+                <button
+                  aria-expanded={expandedId === "p0"} aria-controls="panel-p0" onClick={() => toggleDetail("p0")}
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#B45309] cursor-pointer text-left underline decoration-transparent hover:decoration-[#B45309] transition-colors"
+                >
+                  View pipeline details
+                </button>
+              </div>
+            </div>
+
           {/* Card 1: Thesis Project */}
             <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
@@ -289,6 +361,120 @@ export const ProjectsSection: React.FC = () => {
                 </button>
               </div>
             </div>
+
+          {/* Expanded Detail Panel (DigiTanah), spans the full grid row width */}
+          {expandedId === "p0" && (
+            <div id="panel-p0" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+              <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
+                <div className="max-w-2xl">
+                  <h4 className="font-bold text-lg text-[#111111] mb-2">
+                    {p0.title}
+                  </h4>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                    {p0.summary}
+                  </p>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {p0.approach}
+                  </p>
+                </div>
+                <div className="flex gap-8 shrink-0">
+                  <div>
+                    <div className="font-mono text-3xl font-bold text-[#B45309] leading-none">
+                      2
+                    </div>
+                    <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
+                      Tools
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-3xl font-bold text-[#B45309] leading-none">
+                      1:2500
+                    </div>
+                    <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
+                      Scale
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 mb-8 flex-wrap font-mono text-xs">
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
+                  Upload Data
+                </div>
+                <span aria-hidden="true" className="text-slate-400">›</span>
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
+                  OCR / Match
+                </div>
+                <span aria-hidden="true" className="text-slate-400">›</span>
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
+                  Digitise to DXF
+                </div>
+                <span aria-hidden="true" className="text-slate-400">›</span>
+                <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
+                  Download DXF / ZIP
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-4 max-w-xl">
+                <div className="flex items-center justify-between gap-4 pb-3 border-b border-black/10">
+                  <div>
+                    <div className="text-sm font-bold text-[#111111]">
+                      Surat Ukur
+                    </div>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      Excel or CSV parcel data matched with a scanned Surat Ukur PDF, digitised to layered DXF
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="font-mono text-sm font-bold text-[#B45309]">
+                      DXF + ZIP
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <div className="text-sm font-bold text-[#111111]">
+                      Titik EGStar
+                    </div>
+                    <div className="text-xs text-slate-500 mt-0.5">
+                      CSV or DXF GNSS points converted to DXF points and labels, TM-3 zone 48.1
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="font-mono text-sm font-bold text-[#B45309]">
+                      DXF + CSV
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {p0.link && (
+                <a
+                  href={p0.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-[#F08A2E]/10 hover:bg-[#F08A2E]/20 text-[#B45309] border border-[#F08A2E]/20 rounded-lg text-sm font-medium transition-colors mb-6 mt-8"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Visit Web App
+                </a>
+              )}
+
+              <div className="pt-2">
+                <button
+                  onClick={() => setExpandedId(null)}
+                  className="bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
+                >
+                  Close details
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Expanded Detail Panel (Thesis), spans the full grid row width */}
           {expandedId === "p1" && (

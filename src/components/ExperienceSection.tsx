@@ -12,7 +12,7 @@ export const ExperienceSection: React.FC = () => {
       className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — heading left, intro as a bordered side note (R-05). */}
+        {/* Section Header, heading left, intro as a bordered side note (R-05). */}
         <div className="flex flex-col md:flex-row md:items-end gap-6 mb-10 md:mb-14">
           <div className="flex-1 reveal reveal--slide">
             <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono inline-flex items-center gap-2">
@@ -26,7 +26,7 @@ export const ExperienceSection: React.FC = () => {
           </div>
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-sans md:max-w-sm md:border-l-2 md:border-[#F08A2E] md:pl-5 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             Practical domain experience across municipal utility data analytics,
-            enterprise IT support, and hardware systems.
+            enterprise IT support, hardware systems, and land surveying and mapping.
           </p>
         </div>
 
