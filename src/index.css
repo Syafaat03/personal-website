@@ -340,8 +340,12 @@ html {
 }
 
 /* 3D brass compass centrepiece (3 Dec 2026 · replaces the armillary
-   sphere in the orbit menu, like the gear before it): the compass
-   photo turns slowly in place, while the menu buttons stay fixed.
+   sphere in the orbit menu, like the gear before it): the brass
+   CASE stays static and only the NEEDLE inside turns (correction
+   3 Dec 2026, user: "bukan berputar gitu, tapi isi kompasnya
+   yang muter" — not the whole compass turning, the inside of the
+   compass turns, like a real compass), while the menu buttons
+   stay fixed.
    SPEED (3 Dec 2026, user: "harus terasa tapi tidak mengganggu
    dan dapat dinikmati" — felt but not distracting, enjoyable):
    120s per turn — a calm, clearly perceptible drift, slow and
@@ -349,12 +353,12 @@ html {
    soft sphere background turns even slower, 300s per turn. Both
    freeze when motion is paused or reduced (see the .motion-paused
    rule below and the prefers-reduced-motion block). */
-@keyframes compass-spin {
+@keyframes needle-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-.compass-spin {
-  animation: compass-spin 120s linear infinite;
+.needle-spin {
+  animation: needle-spin 120s linear infinite;
 }
 @keyframes sphere-bg-spin {
   from { transform: rotate(0deg); }
@@ -363,7 +367,7 @@ html {
 .sphere-bg-spin {
   animation: sphere-bg-spin 300s linear infinite;
 }
-.motion-paused .compass-spin,
+.motion-paused .needle-spin,
 .motion-paused .sphere-bg-spin {
   animation: none;
 }
@@ -550,7 +554,7 @@ html {
   .sphere-ring-c,
   .sphere-ring-d,
   .sphere-ring-e,
-  .compass-spin,
+  .needle-spin,
   .sphere-bg-spin,
   .dust-mote,
   .rain-drop,

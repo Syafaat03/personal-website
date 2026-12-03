@@ -15,14 +15,15 @@ import { ArmillarySphere } from "./ArmillarySphere";
  *
  * ROYAL CLASSIC / AAA MEDIEVAL (3 Dec 2026, supersedes the metal gear
  * and the compass rose): DESKTOP (lg and up) has a large 3D BRASS
- * COMPASS photo (compass-3d.jpg) turning slowly in place at the
- * centre of the orbit (3 Dec 2026: the user asked for a 3D version
- * of his antique brass compass photo to replace the spinning
- * armillary sphere, like the gear before it) · 120s per turn:
- * felt but not distracting ("harus terasa tapi tidak mengganggu
- * dan dapat dinikmati") · with the menu
- * buttons FIXED in place, orbiting right on the compass's outer
- * edge. Buttons never move (the user decided this 3 Dec 2026:
+ * COMPASS photo (compass-3d.jpg) at the centre of the orbit
+ * (3 Dec 2026: the user asked for a 3D version of his antique brass
+ * compass photo to replace the spinning armillary sphere, like the
+ * gear before it). The brass CASE stays STATIC, tilted slightly
+ * (diagonal offset + -10deg); only the NEEDLE inside turns, slowly
+ * at 120s per turn — felt but not distracting ("harus terasa tapi
+ * tidak mengganggu dan dapat dinikmati"), like a real compass — with
+ * the menu buttons FIXED in place, orbiting right on the compass's
+ * outer edge. Buttons never move (the user decided this 3 Dec 2026:
  * moving buttons are hard to chase and click). The active button is
  * highlighted (champagne-gold ring + obsidian fill) and its label
  * sits anchored to the button itself. If compass-3d.jpg has not
@@ -38,9 +39,9 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * the content offset narrowed with it, so the outermost curve
  * sits 32-48px clear of the first letter of the name instead of
  * crowding it. Buttons sit at fixed screen angles; the compass
- * alone turns behind them. The compass is a soft disc (circular
- * mask + radial edge fade), a subtle accent that never competes
- * with the main content. There is NO divider line between the
+ * case stays still behind them and only its needle turns. The
+ * compass is a soft disc (circular mask + radial edge fade), a
+ * subtle accent that never competes with the main content. There is NO divider line between the
  * compass and the page: the disc sinks into the dark space, and
  * the page has no frame around it (App.tsx dropped the
  * hud-frame). Menu labels appear ONLY on hover or focus, never
@@ -167,56 +168,101 @@ export const GameMenu: React.FC<GameMenuProps> = ({
         {/* THE CENTREPIECE: 3D BRASS COMPASS (3 Dec 2026 · replaces
             the armillary sphere, like the gear before it): the
             user's antique brass compass photo (compass-3d.jpg, a
-            clean render with no watermark, 1600x1600) rotating
-            slowly in place, 120s per turn (felt but not
-            distracting, per the user's "harus terasa tapi tidak
-            mengganggu dan dapat dinikmati"), like the gear did.
-            The photo is square on a dark background, so it sits
-            inside a circular mask (rounded-full + overflow-hidden)
-            with a soft radial edge fade, and the disc reads as a
-            real brass object, not a pasted square. The menu
-            buttons below stay FIXED on the disc's outer edge and
-            never move. The warm glows above stay outside the
-            rotating disc (a radial glow is rotation-invariant and
-            must not spin with it).
+            clean render with no watermark, 1600x1600) — but the
+            CASE DOES NOT TURN. Correction 3 Dec 2026 (user:
+            "bukan berputar gitu, tapi isi kompasnya yang muter"):
+            like a real compass, the brass case stays STATIC and
+            only the NEEDLE inside turns, slowly at 120s per turn
+            (needle-spin in index.css; felt but not distracting,
+            per the user's "harus terasa tapi tidak mengganggu
+            dan dapat dinikmati"). The needle is a pure SVG layer
+            on top of the photo: a classic long black leaf-blade
+            needle with a brass centre pin, sized to the needle in
+            the original photo (tips at 27%/73% of the disc, about
+            46% of its diameter) and rotating around the exact
+            centre of the disc. The photo itself is the NEW
+            no-needle render (compass-3d-no-needle.jpg uploaded by
+            the user as compass-3d.jpg): dial + rose + brass case,
+            no black needle, only the centre brass pin — so the
+            SVG needle sits exactly on the pin and nothing is
+            doubled. The photo is square on a dark background, so
+            it sits inside a circular mask (rounded-full +
+            overflow-hidden) with a soft radial edge fade, and the
+            disc reads as a real brass object, not a pasted square.
+            The menu buttons below stay FIXED on the disc's outer
+            edge and never move. The warm glows above stay outside
+            the disc (a radial glow is rotation-invariant and must
+            not spin with the needle).
             FALLBACK: the user uploads compass-3d.jpg himself to
             public/images/ (binaries cannot be pushed by snapshot),
             so until it exists the img's onError flips to the SVG
             armillary sphere (ArmillarySphere.tsx, idPrefix "menu")
-            and the site never shows a broken image.
+            and the site never shows a broken image; the needle
+            layer only renders with the photo, never over the
+            fallback sphere.
             TILTED PLACEMENT (3 Dec 2026 · user: "buat dia agak
             miring gitu penempatannya"): the whole disc wrapper is
             shifted slightly diagonally (up-right) and rotated -10deg
-            — a circular disc spinning in place would swallow a pure
-            rotation tilt (it is just a phase shift), so the visible
-            slant comes from the diagonal offset of its centre
-            against the fixed button orbit. The tilt lives on this
-            wrapper, NOT on the spinning disc inside, so the
-            rotation still turns around the disc's own centre. */}
+            — now that the case is static, the tilt is genuinely
+            visible on the case itself (its ring and crown sit at a
+            slant), not just a phase shift. The tilt lives on this
+            wrapper, NOT on the spinning needle inside, so the
+            needle still turns around the disc's own centre. */}
         <div
           className="absolute inset-0"
           style={{ transform: "translate(14px, -10px) rotate(-10deg)" }}
         >
           {compassOk ? (
-            <div
-              aria-hidden="true"
-              className="compass-spin absolute inset-0 overflow-hidden rounded-full"
-              style={{
-                filter: "drop-shadow(0 18px 32px rgba(0,0,0,0.8))",
-                maskImage:
-                  "radial-gradient(circle at 50% 50%, #000 86%, transparent 98%)",
-                WebkitMaskImage:
-                  "radial-gradient(circle at 50% 50%, #000 86%, transparent 98%)",
-              }}
-            >
-              <img
-                src="/images/compass-3d.jpg"
-                alt=""
-                draggable={false}
-                onError={() => setCompassOk(false)}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 overflow-hidden rounded-full"
+                style={{
+                  filter: "drop-shadow(0 18px 32px rgba(0,0,0,0.8))",
+                  maskImage:
+                    "radial-gradient(circle at 50% 50%, #000 86%, transparent 98%)",
+                  WebkitMaskImage:
+                    "radial-gradient(circle at 50% 50%, #000 86%, transparent 98%)",
+                }}
+              >
+                <img
+                  src="/images/compass-3d.jpg"
+                  alt=""
+                  draggable={false}
+                  onError={() => setCompassOk(false)}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              {/* THE NEEDLE: pure SVG, turning slowly (120s/turn)
+                  around the exact centre of the static disc. The
+                  leaf-blade shape matches the needle in the
+                  original compass photo (long black blade, sharp
+                  tips at 27%/73% of the disc); the brass pin sits
+                  exactly on the photo's own centre pin. */}
+              <div aria-hidden="true" className="needle-spin absolute inset-0">
+                <svg
+                  viewBox="0 0 100 100"
+                  className="h-full w-full"
+                  style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.45))" }}
+                >
+                  <defs>
+                    <radialGradient id="needlePinGold" cx="38%" cy="34%" r="75%">
+                      <stop offset="0%" stopColor="#F0D48A" />
+                      <stop offset="45%" stopColor="#C9A45C" />
+                      <stop offset="100%" stopColor="#7A5F2A" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M50 27 C51.5 36 52.5 43 52.5 50 C52.5 57 51.5 64 50 73 C48.5 64 47.5 57 47.5 50 C47.5 43 48.5 36 50 27 Z"
+                    fill="#181410"
+                    stroke="#5C4928"
+                    strokeWidth="0.4"
+                  />
+                  <circle cx="50" cy="50" r="3.4" fill="url(#needlePinGold)" />
+                  <circle cx="48.8" cy="48.6" r="1" fill="#FFF0D4" opacity="0.85" />
+                </svg>
+              </div>
+            </>
           ) : (
             <ArmillarySphere idPrefix="menu" />
           )}
