@@ -236,16 +236,15 @@ export const Hero: React.FC<HeroProps> = ({
               centre text column and prominent, not aligned with
               it. The 4 selling stats (GPA 3.81, Projects 8,
               Experience Roles 3, Credentials 10) live in a small
-              glass card that overlaps the photo's BOTTOM-LEFT
-              corner, straddling it (24px out to the left, 32px
-              below) — not aligned, but balanced and modern.
-              Bottom-left, not bottom-right, because the panel
-              then reaches toward the centre instead of eating the
-              breathing room on the right, and it balances the
-              card's up-right stagger. Staggered layout kept: the
-              whole unit is shifted up (-16px, -24px at xl) and
-              slightly right, so the composition runs on a gentle
-              diagonal instead of a flat horizontal line.
+              glass card CENTRED on the photo's bottom edge,
+              straddling it (32px below the edge, equal margins
+              on both sides) — not hanging off one corner. The
+              panel was first placed at the bottom-left corner,
+              but the user corrected ("maksud saya itu posisinya"):
+              hanging off the left made it lopsided against the
+              photo, so it is centred (left-1/2, -translate-x-1/2)
+              and sits balanced and symmetrical under the photo.
+              Not aligned, but balanced and modern.
               SOFT EDGES (user: "hapus tepi tegas foto"): the
               photo wrapper has NO border and NO hard edge — a
               four-sided edge-fade mask melts all four sides into
@@ -343,7 +342,12 @@ export const Hero: React.FC<HeroProps> = ({
 
               {/* Corner ornaments on the unit's outer corners
                   (light accents only — the photo itself has no
-                  frame and no hard edge). */}
+                  frame and no hard edge). All four again: the
+                  glass panel is centred on the photo's bottom
+                  edge now (3 Dec 2026, user: "maksud saya itu
+                  posisinya"), so it no longer covers the
+                  bottom-left corner and the ornament there is
+                  clear of it. */}
               <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-6 w-6 border-t-2 border-l-2 border-[#B59E72]" />
               <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-6 w-6 border-t-2 border-r-2 border-[#B59E72]" />
               <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 h-6 w-6 border-b-2 border-l-2 border-[#B59E72]" />
@@ -359,27 +363,44 @@ export const Hero: React.FC<HeroProps> = ({
                   Translucent dark glass with backdrop blur, so
                   the photo shows through faintly behind it; stat
                   numbers are Cormorant Garamond (.font-stat)
-                  with tabular numerals. The panel straddles the
-                  corner (24px left, 32px below) and its top edge
-                  stays below the graduation medal at every
-                  breakpoint. */}
-              <div className="absolute -bottom-8 -left-6 w-[300px] rounded-2xl border border-[#B59E72]/35 bg-[#14100C]/55 p-4 shadow-2xl shadow-black/60 backdrop-blur-md">
-                <div className="grid grid-cols-2 gap-x-5 gap-y-3.5">
-                  <div className="flex items-baseline gap-2">
+                  with tabular numerals. The panel is CENTRED on
+                  the photo's bottom edge (left-1/2,
+                  -translate-x-1/2, 32px below the edge) with
+                  equal margins on both sides — it hangs off no
+                  corner (corrected 3 Dec 2026, user: "maksud saya
+                  itu posisinya"). Its top edge stays below the
+                  graduation medal at every breakpoint.
+                  SYMMETRY (fixed 3 Dec 2026, user: "stats nya kok
+                  ga simetris"): the old layout put value + label
+                  side by side in each cell, so the different value
+                  widths ("3.81" vs "8") pushed every label to a
+                  different x position and the grid read lopsided.
+                  Now every cell is identical — value on its own
+                  line above the label, both left-aligned — inside
+                  a grid-cols-2 with equal column widths, equal
+                  row heights and equal gaps (gap-x-6, gap-y-4),
+                  labels forced to one line (whitespace-nowrap, so
+                  "Experience Roles" cannot wrap and unbalance a
+                  row), and equal p-5 padding on all four sides.
+                  All four values line up in their columns and all
+                  four labels line up too. */}
+              <div className="absolute -bottom-8 left-1/2 w-[300px] -translate-x-1/2 rounded-2xl border border-[#B59E72]/35 bg-[#14100C]/55 p-5 shadow-2xl shadow-black/60 backdrop-blur-md">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+                  <div className="flex min-w-0 flex-col gap-1">
                     <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">3.81</span>
-                    <span className="text-[10px] font-medium text-[#CFC6B4]">GPA</span>
+                    <span className="whitespace-nowrap text-[10px] font-medium leading-none tracking-wide text-[#CFC6B4]">GPA</span>
                   </div>
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex min-w-0 flex-col gap-1">
                     <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">8</span>
-                    <span className="text-[10px] font-medium text-[#CFC6B4]">Projects</span>
+                    <span className="whitespace-nowrap text-[10px] font-medium leading-none tracking-wide text-[#CFC6B4]">Projects</span>
                   </div>
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex min-w-0 flex-col gap-1">
                     <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">3</span>
-                    <span className="text-[10px] font-medium text-[#CFC6B4]">Experience Roles</span>
+                    <span className="whitespace-nowrap text-[10px] font-medium leading-none tracking-wide text-[#CFC6B4]">Experience Roles</span>
                   </div>
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex min-w-0 flex-col gap-1">
                     <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">10</span>
-                    <span className="text-[10px] font-medium text-[#CFC6B4]">Credentials</span>
+                    <span className="whitespace-nowrap text-[10px] font-medium leading-none tracking-wide text-[#CFC6B4]">Credentials</span>
                   </div>
                 </div>
               </div>
