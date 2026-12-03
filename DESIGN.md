@@ -300,3 +300,11 @@ rendered game-bg artwork)
 - The orbit menu is 5 main icons (Home, About, Projects, Experience, Contact) at 22 degrees apart, because 7 crowded icons are harder to scan than 5 spaced ones; Skills and Education live as sub-tabs on the About page, and the #/skills and #/education routes still work.
 - Background map contours halved to ~2-3% opacity and box borders softened (hud-panel 0.35, hud-frame 0.4, hud-divider 0.45), because quiet lines let the name, photo and numbers stand out.
 - Download CV and Contact Me are off Home entirely: Download CV lives on the Contact page, Contact is reached via the orbit menu.
+
+## Final polish: subtle orbit, blended photo, clearer hierarchy (3 Dec 2026)
+- Orbit shrunk 25% (600px wrapper / 280px radius to 450px / 210px) and its centre pushed further past the left edge, because a 600px sphere crowded the name; content offset narrowed with it (lg:pl-72 to lg:pl-56) so the outermost curve clears the first letter of the name by 34px at lg (50px at xl). Layout choice: Subtle Orbital Arc (the orbit stays the navigation, just smaller and quieter).
+- Rings are hairline now (~5px stroke at 0.25-0.35 opacity, glow dimmed with them), because a thick bright ring competes with the name for attention; a thin dim ring reads as an accent.
+- Menu labels appear only on hover or keyboard focus (group-hover / group-focus-within), because a permanently visible "Home" tag next to the active button was visual noise.
+- Photo blends into the canvas with a warm champagne colour grade (top) melting into shadow (bottom) plus a stronger vignette (transparent 45% to black 0.62) and a taller bottom fade, because a pasted-looking photo breaks the dark-gold scene; the frame stays frameless (wet-obsidian shadow only, corner ornaments as light accents).
+- Name line-height loosened 1.05 to 1.18, because three tight Cinzel lines felt cramped; role subtitle is now text-xl semibold champagne while the description is text-sm muted grey, because a clear size/weight step is what makes the reading flow name, role, tagline.
+- Attributes & Record panel stretches to the photo's height (self-stretch, content centred) and keeps one container padding from the right edge, because a shorter panel floating beside a tall photo looked unfinished; stat values use tabular-nums so 3.81, 8, 3, 10 align vertically.

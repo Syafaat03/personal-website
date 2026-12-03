@@ -131,9 +131,12 @@ export default function App() {
       </a>
 
       {/* Content Wrapper: on desktop it sits to the right of the
-          armillary sphere (its visible half reaches ~300px from the
-          left edge), so nothing hides under the sphere. */}
-      <div className="relative z-10 lg:pl-72">
+          armillary sphere (its visible half reaches ~213px from the
+          left edge after the 25% shrink, buttons to ~238px), so
+          nothing hides under the sphere — and the first letter of
+          the name sits 32-48px clear of the outermost curve
+          (lg:pl-56 = 224px + Hero px-12 = 272px at lg). */}
+      <div className="relative z-10 lg:pl-56">
         <Navbar
           currentPage={page}
           onNavigate={navigate}

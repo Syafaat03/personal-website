@@ -23,12 +23,19 @@ import { PAGE_LABELS, type PageId } from "../pages";
  * sits anchored to the button itself. Pure SVG/CSS, no Three.js.
  *
  * The sphere geometry: 5 items, STEP degrees apart, item radius
- * 280px from a centre on the left screen edge, so only the sphere's
- * right half is visible. Buttons sit at fixed screen angles; the
- * rings alone turn behind them. There is NO divider line between
- * the sphere and the page: the rings are open (no filled disc), the
- * sphere sinks into the dark space, and the page has no frame
- * around it (App.tsx dropped the hud-frame).
+ * 210px from a centre on the left screen edge, so only the sphere's
+ * right half is visible. The orbit was shrunk 25% (3 Dec 2026 final
+ * polish: was 600px wide / 280px radius) and the content offset
+ * narrowed with it, so the outermost curve sits 32-48px clear of
+ * the first letter of the name instead of crowding it. Buttons sit
+ * at fixed screen angles; the rings alone turn behind them. The
+ * rings are HAIRLINE and dim (stroke ~5px, opacity 0.25-0.35), a
+ * subtle accent that never competes with the main content. There
+ * is NO divider line between the sphere and the page: the rings
+ * are open (no filled disc), the sphere sinks into the dark space,
+ * and the page has no frame around it (App.tsx dropped the
+ * hud-frame). Menu labels appear ONLY on hover or focus, never
+ * permanently visible.
  *
  * 5 MAIN MENUS ONLY (3 Dec 2026 slimming): Home, About, Projects,
  * Experience, Contact. Skills and Education are NOT in the orbit:
@@ -49,7 +56,10 @@ import { PAGE_LABELS, type PageId } from "../pages";
 const STEP = 22; // degrees between neighbouring items on the wheel:
   // widened 3 Dec 2026 (was 14 with 7 items) so the 5 main icons
   // are not crowded on the orbit arc
-const RADIUS = 280; // px from the wheel centre to each menu button
+const RADIUS = 210; // px from the wheel centre to each menu button
+  // (was 280; shrunk 25% in the 3 Dec 2026 final polish so the
+  // orbit is a subtle arc, not a wall, and clears the name by
+  // 32-48px together with the narrowed lg:pl-56 content offset)
 
 interface MenuItem {
   id: PageId;
@@ -105,8 +115,8 @@ export const GameMenu: React.FC<GameMenuProps> = ({
   return (
     <>
     {/* Desktop: the armillary sphere, fixed on the left edge. The
-        wrapper is 600px wide, centred on the left screen edge
-        (left: -300px), so only its right half is visible. The rings
+        wrapper is 450px wide, centred on the left screen edge
+        (left: -225px), so only its right half is visible. The rings
         turn on their own axes; the buttons below are placed at FIXED
         screen positions on the sphere's outer edge and never move. */}
     <nav
@@ -115,7 +125,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
     >
       <div
         aria-hidden="true"
-        className="absolute left-[-300px] top-1/2 -mt-[300px] h-[600px] w-[600px]"
+        className="absolute left-[-225px] top-1/2 -mt-[225px] h-[450px] w-[450px]"
       >
         {/* Sharp pale cold-gold light (#FFF0D4) from the top-right of
             the sphere, almost no ambient light (AAA lighting,
@@ -128,7 +138,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "radial-gradient(circle at 68% 26%, rgba(255,240,212,0.30) 0%, rgba(255,240,212,0.08) 34%, transparent 62%)",
+              "radial-gradient(circle at 68% 26%, rgba(255,240,212,0.18) 0%, rgba(255,240,212,0.05) 34%, transparent 62%)",
           }}
         />
         {/* Warm dim centre glow (#1A1510) behind the sphere. */}
@@ -137,7 +147,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           className="absolute inset-0 rounded-full"
           style={{
             background:
-              "radial-gradient(circle at 50% 50%, rgba(26,21,16,0.85) 0%, rgba(26,21,16,0.35) 55%, transparent 75%)",
+              "radial-gradient(circle at 50% 50%, rgba(26,21,16,0.5) 0%, rgba(26,21,16,0.2) 55%, transparent 75%)",
           }}
         />
         {/* THE ARMILLARY SPHERE (AAA medieval, 3 Dec 2026 · replaces
@@ -185,8 +195,8 @@ export const GameMenu: React.FC<GameMenuProps> = ({
               </linearGradient>
               {/* Warm glowing core. */}
               <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#fff0d4" stopOpacity="0.85" />
-                <stop offset="45%" stopColor="#b59e72" stopOpacity="0.3" />
+                <stop offset="0%" stopColor="#fff0d4" stopOpacity="0.5" />
+                <stop offset="45%" stopColor="#b59e72" stopOpacity="0.18" />
                 <stop offset="100%" stopColor="#b59e72" stopOpacity="0" />
               </radialGradient>
               <radialGradient id="orbGrad" cx="38%" cy="32%" r="75%">
@@ -198,17 +208,20 @@ export const GameMenu: React.FC<GameMenuProps> = ({
             {/* Axle through the centre, tilted, drawn first so the
                 rings cross over it. */}
             <g transform="rotate(24 300 300)">
-              <line x1={300} y1={16} x2={300} y2={584} stroke="url(#axleBrass)" strokeWidth={5} />
+              <line x1={300} y1={16} x2={300} y2={584} stroke="url(#axleBrass)" strokeWidth={3} strokeOpacity={0.35} />
               <circle cx={300} cy={16} r={9} fill="#2b2318" stroke="#b59e72" strokeWidth={1.5} />
               <circle cx={300} cy={584} r={9} fill="#2b2318" stroke="#b59e72" strokeWidth={1.5} />
             </g>
-            {/* Ring A · equatorial, horizontal. The rim highlight is
-                a short pale-gold arc on the top-right edge only
-                (dasharray 150 of ~1130 circumference, starting at
-                3 o'clock so it sits on the top-right quadrant). */}
+            {/* Ring A · equatorial, horizontal. HAIRLINE + DIM (final
+                polish, 3 Dec 2026): ~5px stroke at 0.3 opacity, so
+                the rings are a subtle accent, not a wall competing
+                with the name. The rim highlight is a short pale-gold
+                arc on the top-right edge only (dasharray 150 of
+                ~1130 circumference, starting at 3 o'clock so it sits
+                on the top-right quadrant). */}
             <g className="sphere-ring-a">
-              <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="url(#ringBrass)" strokeWidth={11} />
-              <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="#fff0d4" strokeWidth={2} strokeOpacity={0.85} strokeDasharray="150 980" />
+              <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="url(#ringBrass)" strokeWidth={5} strokeOpacity={0.3} />
+              <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="#fff0d4" strokeWidth={1.5} strokeOpacity={0.35} strokeDasharray="150 980" />
               {/* Engraved beads riding on the ring. */}
               {Array.from({ length: 18 }).map((_, k) => {
                 const a = (k * 20 * Math.PI) / 180;
@@ -219,7 +232,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                     cy={300 - 86 * Math.cos(a)}
                     r={1.8}
                     fill="#b59e72"
-                    fillOpacity={0.5}
+                    fillOpacity={0.3}
                   />
                 );
               })}
@@ -227,25 +240,25 @@ export const GameMenu: React.FC<GameMenuProps> = ({
             {/* Ring B · same band tilted 62deg, turning the other way. */}
             <g className="sphere-ring-b">
               <g transform="rotate(62 300 300)">
-                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="url(#ringBrass)" strokeWidth={11} />
-                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="#fff0d4" strokeWidth={2} strokeOpacity={0.8} strokeDasharray="150 980" />
+                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="url(#ringBrass)" strokeWidth={5} strokeOpacity={0.3} />
+                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="#fff0d4" strokeWidth={1.5} strokeOpacity={0.3} strokeDasharray="150 980" />
               </g>
             </g>
             {/* Ring C · tilted 118deg, slowest. */}
             <g className="sphere-ring-c">
               <g transform="rotate(118 300 300)">
-                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="url(#ringBrass)" strokeWidth={10} />
-                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="#fff0d4" strokeWidth={2} strokeOpacity={0.75} strokeDasharray="120 1010" />
+                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="url(#ringBrass)" strokeWidth={5} strokeOpacity={0.3} />
+                <ellipse cx={300} cy={300} rx={272} ry={86} fill="none" stroke="#fff0d4" strokeWidth={1.5} strokeOpacity={0.3} strokeDasharray="120 1010" />
               </g>
             </g>
             {/* Ring D · meridian, vertical. */}
             <g className="sphere-ring-d">
-              <ellipse cx={300} cy={300} rx={86} ry={272} fill="none" stroke="url(#ringBrass)" strokeWidth={10} />
-              <ellipse cx={300} cy={300} rx={86} ry={272} fill="none" stroke="#fff0d4" strokeWidth={2} strokeOpacity={0.8} strokeDasharray="120 1010" />
+              <ellipse cx={300} cy={300} rx={86} ry={272} fill="none" stroke="url(#ringBrass)" strokeWidth={5} strokeOpacity={0.3} />
+              <ellipse cx={300} cy={300} rx={86} ry={272} fill="none" stroke="#fff0d4" strokeWidth={1.5} strokeOpacity={0.3} strokeDasharray="120 1010" />
             </g>
             {/* Outer engraved ring with brass studs, turning slowest. */}
             <g className="sphere-ring-e">
-              <circle cx={300} cy={300} r={284} fill="none" stroke="#5c4928" strokeWidth={2} strokeOpacity={0.8} />
+              <circle cx={300} cy={300} r={284} fill="none" stroke="#5c4928" strokeWidth={1} strokeOpacity={0.3} />
               {Array.from({ length: 24 }).map((_, k) => {
                 const a = (k * 15 * Math.PI) / 180;
                 return (
@@ -255,15 +268,15 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                     cy={300 - 284 * Math.cos(a)}
                     r={2}
                     fill="#b59e72"
-                    fillOpacity={0.45}
+                    fillOpacity={0.3}
                   />
                 );
               })}
             </g>
             {/* Glowing warm core and the central orb. */}
             <circle cx={300} cy={300} r={54} fill="url(#coreGlow)" />
-            <circle cx={300} cy={300} r={20} fill="url(#orbGrad)" stroke="#fff0d4" strokeOpacity={0.55} strokeWidth={1} />
-            <circle cx={293} cy={292} r={4} fill="#fff0d4" fillOpacity={0.9} />
+            <circle cx={300} cy={300} r={20} fill="url(#orbGrad)" stroke="#fff0d4" strokeOpacity={0.35} strokeWidth={1} />
+            <circle cx={293} cy={292} r={4} fill="#fff0d4" fillOpacity={0.6} />
           </svg>
         </div>
 
@@ -279,7 +292,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           return (
             <div
               key={item.id}
-              className="absolute left-1/2 top-1/2"
+              className="absolute left-1/2 top-1/2 group"
               style={{
                 transform: `translate(-50%, -50%) rotate(${wheelAngle}deg) translate(${RADIUS}px) rotate(${-wheelAngle}deg)`,
               }}
@@ -301,17 +314,19 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                   aria-hidden="true"
                 />
               </button>
-              {/* Active page label, anchored to its own fixed button:
-                  a small plaque immediately to the right of the active
-                  circle, so label and button are always together. */}
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#0b0a09]/90 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#B59E72] shadow-lg"
-                >
-                  {PAGE_LABELS[item.id]}
-                </span>
-              )}
+              {/* Page label, anchored to its own fixed button: a small
+                  plaque immediately to the right of the circle, so
+                  label and button are always together. It appears
+                  ONLY on hover or keyboard focus (final polish,
+                  3 Dec 2026): a permanently visible "Home" tag next
+                  to the active button was visual noise competing
+                  with the name. */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#0b0a09]/90 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#B59E72] shadow-lg opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+              >
+                {PAGE_LABELS[item.id]}
+              </span>
             </div>
           );
         })}

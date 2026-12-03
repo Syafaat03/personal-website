@@ -188,14 +188,18 @@ export const Hero: React.FC<HeroProps> = ({
               the single stats source and the centre stays quiet. */}
           <div className="col-span-5 space-y-5 min-h-0">
             <div className="hero-anim" style={{ "--hero-delay": "120ms" } as React.CSSProperties}>
-              <h1 className="font-display text-5xl xl:text-6xl font-semibold tracking-tight text-[#F2EBDD] leading-[1.05]">
+              <h1 className="font-display text-5xl xl:text-6xl font-semibold tracking-tight text-[#F2EBDD] leading-[1.18]">
                 {hero.fullName}
               </h1>
-              <h2 className="text-lg font-bold text-[#B59E72] mt-2 font-sans">
+              {/* Role subtitle, clearly larger and warmer than the
+                  description below it (final polish, 3 Dec 2026):
+                  text-xl semibold champagne vs text-sm muted grey,
+                  so the reading flow is name -> role -> tagline. */}
+              <h2 className="text-xl font-semibold tracking-wide text-[#B59E72] mt-3 font-sans">
                 AI &amp; Computer Vision | Computer Systems Graduate
               </h2>
             </div>
-            <p className="hero-anim text-sm sm:text-base text-[#CFC6B4] leading-relaxed max-w-xl font-sans" style={{ "--hero-delay": "240ms" } as React.CSSProperties}>
+            <p className="hero-anim text-sm text-[#CFC6B4] leading-relaxed max-w-xl font-sans" style={{ "--hero-delay": "240ms" } as React.CSSProperties}>
               Computer Systems graduate from{" "}
               <span className="text-[#F2EBDD] font-medium">
                 Universitas Sriwijaya
@@ -226,7 +230,19 @@ export const Hero: React.FC<HeroProps> = ({
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top"
               />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_52%,rgba(0,0,0,0.5)_100%)]" />
+              {/* Warm colour grade so the photo reads as part of the
+                  same dark-gold canvas instead of pasted on: a warm
+                  champagne wash from the top, melting into shadow at
+                  the bottom (final polish, 3 Dec 2026). */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(165deg, rgba(181,158,114,0.16) 0%, rgba(181,158,114,0.04) 32%, transparent 55%, rgba(0,0,0,0.30) 100%)",
+                }}
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.62)_100%)]" />
               {/* Thin gold inner glow. */}
               <div
                 aria-hidden="true"
@@ -245,7 +261,7 @@ export const Hero: React.FC<HeroProps> = ({
               <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 h-6 w-6 border-b-2 border-r-2 border-[#B59E72]" />
               {/* Soft bottom fade so the photo edge melts into the
                   dark background (no text sits on it anymore). */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/55 to-transparent" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
             </div>
 
             {/* ATTRIBUTES & RECORD, simplified (3 Dec 2026): only the
@@ -255,27 +271,32 @@ export const Hero: React.FC<HeroProps> = ({
                 page (ThesisPipelineVisualizer / ProjectsSection,
                 where the thesis is explained). No divider lines
                 between rows: the numbers show clean. Stat numbers
-                are Cormorant Garamond (.font-stat). */}
-            <div className="wet-obsidian-panel w-[240px] xl:w-[260px] shrink-0 self-center rounded-none p-6">
+                are Cormorant Garamond (.font-stat) with tabular
+                numerals, so the values align vertically. The panel
+                stretches to the photo's height (self-stretch +
+                justify-center) so it never floats alone, and its
+                right edge sits one container padding (xl:px-16)
+                from the screen edge. */}
+            <div className="wet-obsidian-panel w-[240px] xl:w-[260px] shrink-0 self-stretch rounded-none p-6 flex flex-col justify-center">
               <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">
                 Attributes &amp; Record
               </p>
               <div className="mt-4 space-y-4">
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">GPA</span>
-                  <span className="font-stat text-2xl font-semibold text-[#F2EBDD]">3.81</span>
+                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">3.81</span>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">Projects</span>
-                  <span className="font-stat text-2xl font-semibold text-[#F2EBDD]">8</span>
+                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">8</span>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">Experience Roles</span>
-                  <span className="font-stat text-2xl font-semibold text-[#F2EBDD]">3</span>
+                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">3</span>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="text-xs font-medium text-[#CFC6B4]">Credentials</span>
-                  <span className="font-stat text-2xl font-semibold text-[#F2EBDD]">10</span>
+                  <span className="font-stat tabular-nums text-2xl font-semibold text-[#F2EBDD]">10</span>
                 </div>
               </div>
             </div>
