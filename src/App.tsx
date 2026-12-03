@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { Navbar } from "./components/Navbar";
+import { GameMenu } from "./components/GameMenu";
 import { Hero } from "./components/Hero";
 import { AboutSection } from "./components/AboutSection";
 import { ProjectsSection } from "./components/ProjectsSection";
@@ -35,6 +36,7 @@ export default function App() {
       {/* Content Wrapper */}
       <div className="relative z-10">
         <Navbar onOpenResume={() => setResumeOpen(true)} />
+        <GameMenu motionPaused={motionPaused} />
 
         <main id="main">
           <Hero onOpenResume={() => setResumeOpen(true)} />

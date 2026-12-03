@@ -173,6 +173,15 @@ html {
   transform: translateX(0);
 }
 
+/* GameMenu gear: rotates on click, then the page follows (App.tsx
+   "Pause motion" control and prefers-reduced-motion stop it). */
+.game-gear {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.motion-paused .game-gear {
+  transition: none;
+}
+
 /* R-39: a pause control (App.tsx "Pause motion" button) stops the two
    endless animations; prefers-reduced-motion below disables them entirely. */
 .motion-paused .hero-gradient,

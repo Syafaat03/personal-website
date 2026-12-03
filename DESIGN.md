@@ -71,3 +71,17 @@ in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
   because a modal that lets Tab escape into the background is unfinished.
 - Every interactive element shows `cursor: pointer` from the base layer,
   because a clickable control that shows an arrow cursor lies about itself.
+
+## GameMenu (user request, 3 Dec 2026)
+- A fixed arc of circular section buttons on the left (desktop only), because
+  the user wanted the plain top navigation replaced by a game-style menu like
+  the Settings screen he sent, and the site needed a second, spatial way to
+  move between sections without adding a new section.
+- The gear spins 180 degrees before the page scrolls, because the user asked
+  for the gear to turn first and then "drag" to the chosen section.
+- Gold ring + black button for the active item, because the reference image
+  marks its selected item (General) exactly that way.
+- Hidden below the lg breakpoint, because at phone/tablet widths the arc
+  would overlap the full-width content.
+- Motion pause and prefers-reduced-motion make the scroll instant with no
+  gear spin, because motion that cannot be stopped is unfinished (R-39).
