@@ -25,8 +25,8 @@ export const SkillsSection: React.FC = () => {
       id="skills"
       className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — stacked: heading first, intro underneath (R-05). */}
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
+        {/* Section Header, stacked: heading first, intro underneath (R-05). */}
         <div className="mb-10 md:mb-14">
           <div className="reveal reveal--slide">
             <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono inline-flex items-center gap-2">

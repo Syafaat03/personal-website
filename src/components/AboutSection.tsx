@@ -29,8 +29,8 @@ export const AboutSection: React.FC = () => {
       id="about"
       className="pt-12 md:pt-20 pb-16 md:pb-32 bg-[#FDEBD7]/60"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — asymmetric editorial: big serif heading low-left, intro top-right */}
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
+        {/* Section Header, asymmetric editorial: big serif heading low-left, intro top-right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
           <div className="lg:col-span-5 reveal reveal--slide">
             <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono inline-flex items-center gap-2">

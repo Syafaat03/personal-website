@@ -40,7 +40,7 @@ export const ContactSection: React.FC = () => {
       id="contact"
       className="hero-gradient py-16 md:py-32 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24 text-center">
         {/* Section Header */}
         <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono">
           Connect

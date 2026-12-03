@@ -51,7 +51,7 @@ export const ProjectsSection: React.FC = () => {
       id="projects"
       className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Section Header, centred: the flagship section gets the centred
             composition, unlike the asymmetric headers elsewhere (R-05). */}
         <div className="text-center mb-10 md:mb-14">
@@ -78,7 +78,7 @@ export const ProjectsSection: React.FC = () => {
             Focus mode: while a panel is open the other cards are hidden
             (see each card's className), so the open project and its panel
             are the only project content on screen; closing restores the grid. */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {/* Card 0: DigiTanah (current ATR/BPN work, most recent first) */}
             <div className={`reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20${expandedId && expandedId !== "p0" ? " hidden" : ""}`} style={{ "--offset": "0px", "--reveal-delay": "0ms" } as React.CSSProperties}>
               <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
@@ -394,7 +394,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (DigiTanah), spans the full grid row width */}
           {expandedId === "p0" && (
-            <div id="panel-p0" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p0" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -508,7 +508,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Thesis), spans the full grid row width */}
           {expandedId === "p1" && (
-            <div id="panel-p1" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p1" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -619,7 +619,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Time Series), spans the full grid row width */}
           {expandedId === "p2" && (
-            <div id="panel-p2" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p2" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -758,7 +758,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Water Level Monitoring), spans the full grid row width */}
           {expandedId === "p3" && (
-            <div id="panel-p3" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p3" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1097,7 +1097,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (TaskToDo), spans the full grid row width */}
           {expandedId === "p4" && (
-            <div id="panel-p4" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p4" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1173,7 +1173,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Cervical Precancer Lesion Classification), spans the full grid row width */}
           {expandedId === "p5" && (
-            <div id="panel-p5" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p5" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1343,7 +1343,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Diabetes Readmission), spans the full grid row width */}
           {expandedId === "p6" && (
-            <div id="panel-p6" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p6" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1512,7 +1512,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Poultry Disease Classification), spans the full grid row width */}
           {expandedId === "p7" && (
-            <div id="panel-p7" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p7" role="region" aria-label="Project details" tabIndex={-1} className="col-span-1 md:col-span-2 lg:col-span-3 xl:col-span-4 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">

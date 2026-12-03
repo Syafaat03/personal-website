@@ -11,7 +11,7 @@ export const ExperienceSection: React.FC = () => {
       id="experience"
       className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Section Header, heading left, intro as a bordered side note (R-05). */}
         <div className="flex flex-col md:flex-row md:items-end gap-6 mb-10 md:mb-14">
           <div className="flex-1 reveal reveal--slide">

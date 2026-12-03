@@ -18,8 +18,8 @@ export const EducationSection: React.FC = () => {
       id="education"
       className="pt-12 md:pt-20 pb-16 md:pb-32 bg-[#FDEBD7]/40"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — centred, like Projects but with a narrower intro (R-05). */}
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
+        {/* Section Header, centred, like Projects but with a narrower intro (R-05). */}
         <div className="text-center mb-10 md:mb-14">
           <div className="reveal reveal--slide">
             <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono inline-flex items-center gap-2">

@@ -28,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
       id="hero"
       className="relative pt-24 pb-12 md:pt-36 md:pb-24 overflow-hidden bg-white"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         <div className="hero-gradient rounded-[24px] bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A] px-6 py-10 sm:px-10 md:px-14 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
           {/* Left Column */}

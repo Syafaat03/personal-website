@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           : "bg-transparent py-5"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a
