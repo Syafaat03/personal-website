@@ -120,102 +120,60 @@ export const Hero: React.FC<HeroProps> = ({
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/60 to-transparent" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/70 via-black/35 to-transparent" />
 
-        {/* Overlay content, above the photo. */}
-        <div className="relative z-10 flex flex-1 flex-col justify-between px-5 pt-20 pb-32">
-          <div>
-            <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-white" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-              <span>Open to opportunities</span>
-            </div>
-            <h1 className="hero-anim font-display text-5xl font-semibold tracking-tight text-white leading-[1.05] mt-3" style={{ "--hero-delay": "120ms" } as React.CSSProperties}>
-              {hero.fullName}
-            </h1>
-            <h2 className="hero-anim text-lg font-bold text-[#F9B87A] mt-2 font-sans" style={{ "--hero-delay": "200ms" } as React.CSSProperties}>
-              AI &amp; Computer Vision | Computer Systems Graduate
-            </h2>
-            <div className="hero-anim flex items-center gap-2 text-sm text-white/90 font-sans mt-3" style={{ "--hero-delay": "280ms" } as React.CSSProperties}>
-              <MapPin className="w-4 h-4 text-white/90" />
-              <span>Palembang, Sumatera Selatan</span>
-            </div>
-          </div>
+        {/* Overlay content, above the photo: ONLY the name plate and
+            two small factual chips. No bio, no buttons, no badge pill,
+            no "Open to opportunities" line, no social links on the
+            mobile home screen: those live on their own pages (About,
+            Contact) and Download CV stays in the top header. The name
+            sits below his feet like a character-select name plate. */}
+        <div className="relative z-10 flex-1">
+          {/* Small factual chips beside him (no numbers, no GPA:
+              his GPA is not in the records, so no invented stats). */}
+          <span className="absolute left-4 top-[42%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+            AI Engineer
+          </span>
+          <span className="absolute right-4 top-[52%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+            S.Kom · UNSRI
+          </span>
 
-          <div>
-            <p className="hero-anim text-sm text-white/90 leading-relaxed font-sans" style={{ "--hero-delay": "340ms" } as React.CSSProperties}>
-              Computer Systems graduate from Universitas Sriwijaya with
-              experience in artificial intelligence, computer vision, machine
-              learning, data analysis, and computer systems.
-            </p>
-            <div className="hero-anim flex flex-wrap items-center gap-3 pt-4" style={{ "--hero-delay": "420ms" } as React.CSSProperties}>
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="btn-lift min-h-[44px] px-6 py-3 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs flex items-center gap-2.5 transition-all shadow-lg shadow-black/10 cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-                <span>Download CV</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate("contact")}
-                className="btn-lift min-h-[44px] px-6 py-3 rounded-full bg-white hover:bg-slate-200 text-slate-800 hover:text-[#111111] font-medium text-sm flex items-center gap-2 transition-all cursor-pointer"
-              >
-                <Mail className="w-4 h-4 text-slate-600" />
-                <span>Contact Me</span>
-              </button>
+          {/* Character-select name plate, below his feet. */}
+          <div className="absolute inset-x-0 bottom-28 flex justify-center px-5">
+            <div className="rounded-2xl bg-black/70 px-5 py-3 text-center backdrop-blur-sm">
+              <p className="font-display text-lg font-semibold text-white leading-tight">
+                {hero.fullName}
+              </p>
+              <p className="text-xs font-semibold text-[#f5d76e] mt-0.5">
+                S.Kom · Universitas Sriwijaya
+              </p>
             </div>
-            <div className="hero-anim flex items-center gap-5 pt-4 text-sm text-white/90 font-sans" style={{ "--hero-delay": "520ms" } as React.CSSProperties}>
-              <a
-                href={hero.actions.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-white transition-colors"
-              >
-                <Github className="w-4 h-4" />
-                <span>GitHub</span>
-              </a>
-              <span className="text-white/70">•</span>
-              <a
-                href={hero.actions.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-white transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-            <p className="pt-3 text-[11px] text-white/70 font-sans">
-              Drag the photo to move it
-            </p>
           </div>
         </div>
       </div>
 
-      {/* ============ DESKTOP HERO (lg and up): unchanged banner ============ */}
-      <div className="hidden lg:block w-full px-5 sm:px-10 lg:px-16 xl:px-24">
-        <div className="hero-gradient rounded-[24px] bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A] px-6 py-10 sm:px-10 md:px-14 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-
-          {/* Left Column */}
-          <div className="lg:col-span-7 space-y-6 max-lg:order-2">
-
-            {/* Availability */}
+      {/* ============ DESKTOP HERO (lg and up): character-select screen ============
+          Like the Marvel roster reference the user sent: the selected
+          character large on the right with a stats panel beside him,
+          name plate as the character name. The rotating half-gear
+          wheel on the left is the navigation (no portrait grid).
+          Stats are factual counts and thesis metrics only: 8 featured
+          projects, 3 experience roles, 10 credentials, 4 focus areas,
+          lesion IoU 0.4959 and Dice 0.6630. No GPA, no invented numbers. */}
+      <div className="hidden lg:flex w-full px-5 sm:px-10 lg:px-12 xl:px-16 min-h-[calc(100dvh-72px)] items-center">
+        <div className="grid w-full grid-cols-12 gap-10 xl:gap-14 items-center py-10">
+          {/* Left: name plate, role, bio, buttons, socials */}
+          <div className="col-span-5 space-y-6">
             <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-slate-700" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
               <span>Open to opportunities</span>
             </div>
-
-            {/* Main Heading */}
             <div className="hero-anim" style={{ "--hero-delay": "120ms" } as React.CSSProperties}>
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#111111] leading-[1.05]">
+              <h1 className="font-display text-5xl xl:text-6xl font-semibold tracking-tight text-[#111111] leading-[1.05]">
                 {hero.fullName}
               </h1>
-
-              <h2 className="text-xl sm:text-2xl font-bold text-[#B45309] mt-2 font-sans">
+              <h2 className="text-xl font-bold text-[#B45309] mt-2 font-sans">
                 AI &amp; Computer Vision | Computer Systems Graduate
               </h2>
             </div>
-
-            {/* Bio */}
             <p className="hero-anim text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl font-sans" style={{ "--hero-delay": "240ms" } as React.CSSProperties}>
               Computer Systems graduate from{" "}
               <span className="text-[#111111] font-medium">
@@ -226,17 +184,11 @@ export const Hero: React.FC<HeroProps> = ({
               Experienced in medical imaging, forecasting, networking,
               IoT, and software development.
             </p>
-
-            {/* Location */}
             <div className="hero-anim flex items-center gap-2 text-sm text-slate-600 font-sans" style={{ "--hero-delay": "340ms" } as React.CSSProperties}>
               <MapPin className="w-4 h-4 text-slate-600" />
               <span>Palembang, Sumatera Selatan</span>
             </div>
-
-            {/* Buttons */}
             <div className="hero-anim flex flex-wrap items-center gap-4 pt-2" style={{ "--hero-delay": "420ms" } as React.CSSProperties}>
-
-              {/* Download CV */}
               <button
                 type="button"
                 onClick={onOpenResume}
@@ -246,8 +198,6 @@ export const Hero: React.FC<HeroProps> = ({
                 <Download className="w-4 h-4" />
                 <span>Download CV</span>
               </button>
-
-              {/* Contact: opens the Contact page, not a scroll. */}
               <button
                 type="button"
                 onClick={() => onNavigate("contact")}
@@ -257,12 +207,8 @@ export const Hero: React.FC<HeroProps> = ({
                 <Mail className="w-4 h-4 text-slate-600" />
                 <span>Contact Me</span>
               </button>
-
             </div>
-
-            {/* Social Links */}
             <div className="hero-anim flex items-center gap-5 pt-3 text-sm text-slate-600 font-sans" style={{ "--hero-delay": "520ms" } as React.CSSProperties}>
-
               <a
                 href={hero.actions.github}
                 target="_blank"
@@ -272,9 +218,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <Github className="w-4 h-4" />
                 <span>GitHub</span>
               </a>
-
               <span className="text-slate-600">•</span>
-
               <a
                 href={hero.actions.linkedin}
                 target="_blank"
@@ -284,51 +228,80 @@ export const Hero: React.FC<HeroProps> = ({
                 <Linkedin className="w-4 h-4 text-[#B45309]" />
                 <span>LinkedIn</span>
               </a>
-
             </div>
           </div>
 
-          {/* Right Column: photo in the peach banner. */}
-          <div className="hero-anim lg:col-span-5 flex flex-col items-center lg:items-end" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
-            <div className="w-full max-w-[300px] sm:max-w-[340px] space-y-4">
-
-              {/* Photo */}
-              <div className="hero-photo relative overflow-hidden rounded-3xl bg-white aspect-[3/4] w-full shadow-xl shadow-black/10">
-                <img
-                  src="/images/syafaat_photo.jpg"
-                  alt={`${hero.fullName}, S.Kom`}
-                  width={960}
-                  height={1280}
-                  fetchpriority="high"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                />
+          {/* Right: the character + his stats panel */}
+          <div className="hero-anim col-span-7 flex items-stretch justify-end gap-6" style={{ "--hero-delay": "300ms" } as React.CSSProperties}>
+            <div className="hero-photo relative overflow-hidden rounded-3xl border-2 border-[#c9a227] bg-white aspect-[3/4] w-full max-w-[360px] shadow-xl shadow-black/10">
+              <img
+                src="/images/syafaat_photo.jpg"
+                alt={`${hero.fullName}, S.Kom`}
+                width={960}
+                height={1280}
+                fetchpriority="high"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-5 pb-4 pt-14">
+                <p className="font-display text-xl font-semibold text-white leading-tight">
+                  {hero.fullName}
+                </p>
+                <p className="text-xs font-semibold text-[#f5d76e] mt-0.5">
+                  S.Kom · Universitas Sriwijaya
+                </p>
               </div>
+            </div>
 
-              {/* Degree Badge */}
-              <div className="flex justify-center">
-                <div className="float-soft inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 shadow-md">
-
-                  <div className="w-2 h-2 rounded-full bg-[#F08A2E]" />
-
-                  <span className="text-sm font-bold text-[#111111] tracking-wide font-sans">
-                    S.Kom
-                  </span>
-
-                  <span className="text-slate-600 text-xs">
-                    •
-                  </span>
-
-                  <span className="text-xs text-slate-600 font-sans">
-                    UNSRI
-                  </span>
-
+            {/* Stats panel: real counts and thesis metrics only. */}
+            <div className="w-[248px] shrink-0 self-center rounded-3xl bg-white border border-black/10 shadow-lg shadow-black/5 p-5">
+              <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#7C2D12]">
+                Character Stats
+              </p>
+              <div className="mt-4 space-y-3">
+                <div className="flex items-baseline justify-between border-b border-black/5 pb-2">
+                  <span className="text-xs font-medium text-slate-600">Featured Projects</span>
+                  <span className="font-display text-2xl font-semibold text-[#111111]">8</span>
+                </div>
+                <div className="flex items-baseline justify-between border-b border-black/5 pb-2">
+                  <span className="text-xs font-medium text-slate-600">Experience Roles</span>
+                  <span className="font-display text-2xl font-semibold text-[#111111]">3</span>
+                </div>
+                <div className="flex items-baseline justify-between border-b border-black/5 pb-2">
+                  <span className="text-xs font-medium text-slate-600">Credentials</span>
+                  <span className="font-display text-2xl font-semibold text-[#111111]">10</span>
+                </div>
+                <div className="flex items-baseline justify-between border-b border-black/5 pb-2">
+                  <span className="text-xs font-medium text-slate-600">Focus Areas</span>
+                  <span className="font-display text-2xl font-semibold text-[#111111]">4</span>
                 </div>
               </div>
-
+              <div className="mt-4 space-y-3">
+                <div>
+                  <div className="flex items-baseline justify-between text-xs">
+                    <span className="font-medium text-slate-600">Thesis Lesion IoU</span>
+                    <span className="font-bold text-[#111111]">0.4959</span>
+                  </div>
+                  <div className="mt-1 h-2 rounded-full bg-black/5 overflow-hidden">
+                    <div className="h-full rounded-full bg-[#F08A2E]" style={{ width: "49.6%" }} />
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-baseline justify-between text-xs">
+                    <span className="font-medium text-slate-600">Thesis Lesion Dice</span>
+                    <span className="font-bold text-[#111111]">0.6630</span>
+                  </div>
+                  <div className="mt-1 h-2 rounded-full bg-black/5 overflow-hidden">
+                    <div className="h-full rounded-full bg-[#F08A2E]" style={{ width: "66.3%" }} />
+                  </div>
+                </div>
+              </div>
+              <p className="mt-4 text-[11px] leading-relaxed text-slate-600">
+                Thesis: cervical lesion segmentation, YOLOv11-seg + SAM 2
+                (fine-tuned).
+              </p>
             </div>
           </div>
-
         </div>
       </div>
     </section>

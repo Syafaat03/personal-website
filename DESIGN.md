@@ -73,25 +73,35 @@ in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
   because a clickable control that shows an arrow cursor lies about itself.
 
 ## GameMenu (user request, 3 Dec 2026)
-- A fixed arc of circular section buttons on the left (desktop only), because
-  the user wanted the plain top navigation replaced by a game-style menu like
-  the Settings screen he sent, and the site needed a second, spatial way to
-  move between sections without adding a new section.
-- The gear spins 180 degrees before the page scrolls, because the user asked
-  for the gear to turn first and then "drag" to the chosen section.
-- Gold ring + black button for the active item, because the reference image
-  marks its selected item (General) exactly that way.
-- Hidden below the lg breakpoint, because at phone/tablet widths the arc
-  would overlap the full-width content.
-- Motion pause and prefers-reduced-motion make the scroll instant with no
-  gear spin, because motion that cannot be stopped is unfinished (R-39).
+- Desktop navigation is a large HALF-GEAR WHEEL on the left, because
+  the user said the rectangular left panel killed the game feel: the
+  gear is the menu's background, its centre sits on the left screen
+  edge so only its right half shows, and the menu buttons are
+  attached to its teeth/rim.
+- The wheel rotates to bring the clicked item to the centre/active
+  position (gold ring + black fill), because a gear that turns when a
+  menu is pressed is the game interaction the user asked for; items
+  are 14 degrees apart on the wheel so the farthest item stays
+  visible at the screen edge, and icons stay upright while the wheel
+  turns (counter-rotated), because a tilted icon would be unreadable.
+- Buttons are icon-only on the wheel and the active page's name is
+  shown in a small plaque at the top-left, because labels beside the
+  buttons would overlap the page content.
+- Hidden below the lg breakpoint, because at phone/tablet widths the
+  wheel would overlap the full-width content.
+- Motion pause and prefers-reduced-motion make the page swap instant
+  with no gear spin, because motion that cannot be stopped is
+  unfinished (R-39).
 
 ## Mobile game-home (user request, 3 Dec 2026)
 - Below the lg breakpoint the desktop arc is replaced by a fixed bottom
   arc bar, because the user wanted the mobile view to feel like the game
   home screen he sent, with his own photo as the centre character.
-- The hero photo leads on mobile (text below it) with a gold ring,
-  because the reference puts its character in the centre of the screen.
+- The hero photo fills the mobile screen edge-to-edge as the
+  character, with only his name + degree as a name plate and two
+  small factual chips (see "Mobile Home: photo + name only" below),
+  because the reference puts its character in the centre of the
+  screen and the user wanted the first screen uncrowded.
 - The bottom bar bends into a smile-shaped curve with Home raised in the
   middle, because that is the reference layout and it keeps the thumb's
   home target biggest and easiest to reach.
@@ -112,17 +122,40 @@ in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
   is rendered, with a fade/slide/scale transition after the gear spin.
 - Hash routing (#/about, ...) with legacy #about mapping, because deep
   links, refresh, and the browser back button must land on the right page.
-- The desktop menu is a full-height left panel (w-60), because the user
-  wanted the menu to be a real panel he uses, not a small floating arc;
-  the top header's section links were removed for the same reason, and
-  the content and header shift right by the panel width on lg screens.
+- The desktop menu is the half-gear wheel on the left (see GameMenu),
+  because the user wanted the menu to be a real panel he uses, not a
+  small floating arc; the top header's section links were removed for
+  the same reason, and the content and header shift right by the
+  wheel's visible half on lg screens.
 - Menu buttons are bigger (56px desktop circles, 48px mobile, 64px Home),
   because the user asked for them to be bigger and easier to hit.
-- Mobile hero is raised (less top padding, tighter banner, smaller photo),
-  because the user said the mobile view sat too low with empty space above.
-- The mobile arc curve is lifted more (Home -20px), because the menu
-  should sit higher on the phone screen too.
 - Page changes focus the new page and scroll to top, because a new screen
   must announce itself to keyboard and screen-reader users.
 - Pause motion / prefers-reduced-motion makes page swaps instant with no
   gear spin, because motion that cannot be stopped is unfinished (R-39).
+
+## Desktop Home: character-select screen (user request, 3 Dec 2026)
+- Desktop Home is a character-selection screen (Marvel roster
+  reference): Syafaat's photo large on the right with a stats panel
+  beside it and his name + degree as the character name plate,
+  because the user wanted the desktop to use his character and stats
+  like the mobile one; the gear wheel stays as the navigation and
+  there is no portrait grid, because the gear is the menu he asked for.
+- Stats are real counts and thesis metrics only (8 featured projects,
+  3 experience roles, 10 credentials, 4 focus areas, lesion IoU
+  0.4959, Dice 0.6630), because a stat that cannot be verified from
+  his portfolio data is a fabricated claim (R-17/R-36); no GPA is
+  shown, because its value is not in the records.
+
+## Mobile Home: photo + name only (user request, 3 Dec 2026)
+- The mobile first screen shows only the full-screen photo, his name
+  + degree in a modest name plate below his feet, and two small
+  factual chips beside him ("AI Engineer", "S.Kom · UNSRI"), because
+  the user said the first screen felt too crowded and should read
+  like a character-select name plate; bio, buttons, badge pill,
+  "Open to opportunities", and social links were removed from that
+  screen only (the content still lives on About/Contact, and
+  Download CV stays in the top header).
+- The photo stays draggable, because the user asked for a character
+  that can be moved; the drag is off when motion is paused or
+  reduced, because motion that cannot be stopped is unfinished (R-39).

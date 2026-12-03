@@ -107,8 +107,9 @@ export default function App() {
       </a>
 
       {/* Content Wrapper: on desktop it sits to the right of the
-          full-height left game panel (w-60), so nothing hides under it. */}
-      <div className="relative z-10 lg:pl-60">
+          half-gear wheel (its visible half reaches ~300px from the
+          left edge), so nothing hides under the gear. */}
+      <div className="relative z-10 lg:pl-72">
         <Navbar
           onOpenResume={() => setResumeOpen(true)}
           currentPage={page}

@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       id="main-nav"
-      className={`fixed top-0 left-0 lg:left-60 right-0 z-40 transition-all duration-200 ${
+      className={`fixed top-0 left-0 lg:left-72 right-0 z-40 transition-all duration-200 ${
         isScrolled
           ? "bg-white/95 backdrop-blur-md border-b border-black/10 py-3"
           : /* Mobile Home is a full-screen photo, so the header needs a
