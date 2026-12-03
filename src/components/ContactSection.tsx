@@ -6,10 +6,17 @@ import {
   Copy,
   Check,
   ArrowUpRight,
+  Download,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 
-export const ContactSection: React.FC = () => {
+interface ContactSectionProps {
+  onOpenResume: () => void;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  onOpenResume,
+}) => {
   const { contact } = portfolioData;
   const [copied, setCopied] = useState(false);
 
@@ -108,6 +115,19 @@ export const ContactSection: React.FC = () => {
               <span>GitHub</span>
             </a>
           </div>
+
+          {/* Download CV lives here now (moved off Home 3 Dec 2026 at
+              the user's request: Home was too crowded, and the CV
+              belongs at the end of the site). Opens the same resume
+              modal as the old Home button did. */}
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="btn-lift w-full min-h-[44px] px-4 py-3 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#1a1510] text-xs font-sans font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download CV</span>
+          </button>
         </div>
 
         {/* Footer info */}

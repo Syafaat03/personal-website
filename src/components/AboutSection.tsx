@@ -1,10 +1,24 @@
-import React from "react";
+import React, { useState } from "react";
 import { Eye, LineChart, Cpu } from "lucide-react";
 import { ContourMark } from "./ContourMark";
+import { SkillsSection } from "./SkillsSection";
+import { EducationSection } from "./EducationSection";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 import { portfolioData } from "../data/portfolioData";
+
+type AboutTab = "profile" | "skills" | "education";
 
 export const AboutSection: React.FC = () => {
   const { about } = portfolioData;
+  /* Sub-tabs (3 Dec 2026 slimming): Skills and Education left the
+     main orbit menu, so they live here as tabs on the About page.
+     The #/skills and #/education hash routes still render the full
+     standalone pages — these tabs are an additional way in, not a
+     replacement. Re-running the reveal hook per tab: tab content
+     mounts after the page-level hook ran, so without this the new
+     .reveal elements would stay invisible. */
+  const [tab, setTab] = useState<AboutTab>("profile");
+  useScrollReveal(tab);
 
   const pillars = [
     {
@@ -47,7 +61,36 @@ export const AboutSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Focus Pillars */}
+        {/* Sub-tabs: Profile (this page), Skills, Education. Skills
+            and Education are no longer in the orbit menu; they live
+            here. */}
+        <div className="flex flex-wrap gap-2 mb-10 md:mb-12" role="tablist" aria-label="About sections">
+          {(
+            [
+              { id: "profile", label: "Profile" },
+              { id: "skills", label: "Skills" },
+              { id: "education", label: "Education" },
+            ] as { id: AboutTab; label: string }[]
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`min-h-[44px] px-5 py-2.5 rounded-full font-display text-xs font-bold tracking-[0.18em] cursor-pointer transition-all ${
+                tab === t.id
+                  ? "bg-[#B59E72] text-[#1a1510]"
+                  : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5"
+              }`}
+            >
+              {t.label.toUpperCase()}
+            </button>
+          ))}
+        </div>
+
+        {tab === "profile" && (
+        /* Focus Pillars */
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
@@ -79,6 +122,12 @@ export const AboutSection: React.FC = () => {
             );
           })}
         </div>
+        )}
+
+        {/* Skills and Education render embedded (no outer page
+            padding/background of their own) when opened as tabs. */}
+        {tab === "skills" && <SkillsSection embedded />}
+        {tab === "education" && <EducationSection embedded />}
       </div>
     </section>
   );

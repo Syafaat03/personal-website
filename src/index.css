@@ -123,21 +123,22 @@
     radial-gradient(ellipse 90% 70% at 50% 30%, rgba(181, 158, 114, 0.06) 0%, transparent 60%),
     radial-gradient(ellipse 60% 45% at 82% 78%, rgba(181, 158, 114, 0.04) 0%, transparent 65%),
     radial-gradient(ellipse 55% 40% at 12% 85%, rgba(120, 90, 40, 0.05) 0%, transparent 65%),
-    /* Ancient topographic / fantasy-map contour rings at 4-6%
-       opacity (3 Dec 2026 refinement): several ring sets at
+    /* Ancient topographic / fantasy-map contour rings at ~2-3%
+       opacity (lowered 3 Dec 2026 declutter: the 4-6% rings were
+       too loud and fought the main elements): several ring sets at
        different centres and spacings, so the obsidian reads as
        an old map with real depth, not empty black. */
-    repeating-radial-gradient(circle at 78% 22%, transparent 0, transparent 56px, rgba(181, 158, 114, 0.05) 56px, rgba(181, 158, 114, 0.05) 57px, transparent 58px),
-    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(181, 158, 114, 0.04) 72px, rgba(181, 158, 114, 0.04) 73px, transparent 74px),
-    repeating-radial-gradient(circle at 45% 55%, transparent 0, transparent 88px, rgba(181, 158, 114, 0.045) 88px, rgba(181, 158, 114, 0.045) 89px, transparent 90px),
-    repeating-radial-gradient(circle at 90% 60%, transparent 0, transparent 44px, rgba(181, 158, 114, 0.055) 44px, rgba(181, 158, 114, 0.055) 45px, transparent 46px),
-    repeating-radial-gradient(circle at 8% 18%, transparent 0, transparent 64px, rgba(181, 158, 114, 0.04) 64px, rgba(181, 158, 114, 0.04) 65px, transparent 66px),
+    repeating-radial-gradient(circle at 78% 22%, transparent 0, transparent 56px, rgba(181, 158, 114, 0.025) 56px, rgba(181, 158, 114, 0.025) 57px, transparent 58px),
+    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(181, 158, 114, 0.02) 72px, rgba(181, 158, 114, 0.02) 73px, transparent 74px),
+    repeating-radial-gradient(circle at 45% 55%, transparent 0, transparent 88px, rgba(181, 158, 114, 0.022) 88px, rgba(181, 158, 114, 0.022) 89px, transparent 90px),
+    repeating-radial-gradient(circle at 90% 60%, transparent 0, transparent 44px, rgba(181, 158, 114, 0.028) 44px, rgba(181, 158, 114, 0.028) 45px, transparent 46px),
+    repeating-radial-gradient(circle at 8% 18%, transparent 0, transparent 64px, rgba(181, 158, 114, 0.02) 64px, rgba(181, 158, 114, 0.02) 65px, transparent 66px),
     /* Warm ambient vignette: dim light at the edges, dark corners. */
     radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
 }
 .hud-frame {
   position: relative;
-  border: 1px solid rgba(92, 73, 40, 0.6);
+  border: 1px solid rgba(92, 73, 40, 0.4);
 }
 .hud-frame::before,
 .hud-frame::after {
@@ -161,12 +162,12 @@
 }
 .hud-panel {
   background: linear-gradient(180deg, rgba(28, 23, 18, 0.92), rgba(20, 16, 10, 0.92));
-  border: 1px solid rgba(92, 73, 40, 0.55);
+  border: 1px solid rgba(92, 73, 40, 0.35);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
 }
 .hud-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(92, 73, 40, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(92, 73, 40, 0.45), transparent);
 }
 /* Active sphere-menu button: champagne glow so the selected page
    reads as the lit button on the armillary sphere. */

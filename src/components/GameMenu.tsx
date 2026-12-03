@@ -3,9 +3,7 @@ import {
   Briefcase,
   Crown,
   FolderKanban,
-  GraduationCap,
   Home,
-  Layers,
   Mail,
   User,
 } from "lucide-react";
@@ -24,13 +22,19 @@ import { PAGE_LABELS, type PageId } from "../pages";
  * highlighted (champagne-gold ring + obsidian fill) and its label
  * sits anchored to the button itself. Pure SVG/CSS, no Three.js.
  *
- * The sphere geometry: 7 items, STEP degrees apart, item radius
+ * The sphere geometry: 5 items, STEP degrees apart, item radius
  * 280px from a centre on the left screen edge, so only the sphere's
  * right half is visible. Buttons sit at fixed screen angles; the
  * rings alone turn behind them. There is NO divider line between
  * the sphere and the page: the rings are open (no filled disc), the
  * sphere sinks into the dark space, and the page has no frame
  * around it (App.tsx dropped the hud-frame).
+ *
+ * 5 MAIN MENUS ONLY (3 Dec 2026 slimming): Home, About, Projects,
+ * Experience, Contact. Skills and Education are NOT in the orbit:
+ * they live as sub-tabs on the About page (AboutSection), and the
+ * #/skills and #/education hash routes still work — those pages
+ * were not deleted, only taken out of the main orbit.
  *
  * MOBILE (below lg): the fixed bottom arc bar from the game home
  * screen reference (Home raised in the middle). Tapping an icon
@@ -42,7 +46,9 @@ import { PAGE_LABELS, type PageId } from "../pages";
  * page swaps instantly.
  */
 
-const STEP = 14; // degrees between neighbouring items on the wheel
+const STEP = 22; // degrees between neighbouring items on the wheel:
+  // widened 3 Dec 2026 (was 14 with 7 items) so the 5 main icons
+  // are not crowded on the orbit arc
 const RADIUS = 280; // px from the wheel centre to each menu button
 
 interface MenuItem {
@@ -54,9 +60,7 @@ const MENU_ITEMS: MenuItem[] = [
   { id: "home", icon: Home },
   { id: "about", icon: User },
   { id: "projects", icon: FolderKanban },
-  { id: "skills", icon: Layers },
   { id: "experience", icon: Briefcase },
-  { id: "education", icon: GraduationCap },
   { id: "contact", icon: Mail },
 ];
 
@@ -66,16 +70,16 @@ const MENU_ITEMS: MenuItem[] = [
 const MOBILE_ITEMS: (MenuItem & { arcY: number })[] = [
   // arcY is only ever 0 or negative (lifted up): a positive lift
   // pushed the side items' labels below the viewport, clipping them.
+  // 5 items only, like the desktop orbit: Skills and Education live
+  // as sub-tabs on the About page.
   { id: "about", icon: User, arcY: 0 },
-  { id: "projects", icon: FolderKanban, arcY: -4 },
-  { id: "skills", icon: Layers, arcY: -10 },
+  { id: "projects", icon: FolderKanban, arcY: -6 },
   { id: "home", icon: Home, arcY: -20 },
-  { id: "experience", icon: Briefcase, arcY: -10 },
-  { id: "education", icon: GraduationCap, arcY: -4 },
+  { id: "experience", icon: Briefcase, arcY: -6 },
   { id: "contact", icon: Mail, arcY: 0 },
 ];
 
-const MID = (MENU_ITEMS.length - 1) / 2; // 3, the middle item index
+const MID = (MENU_ITEMS.length - 1) / 2; // 2, the middle item index
 
 interface GameMenuProps {
   motionPaused: boolean;

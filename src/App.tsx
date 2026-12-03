@@ -162,14 +162,14 @@ export default function App() {
             }`}
           >
             {page === "home" && (
-              <Hero onOpenResume={() => setResumeOpen(true)} onNavigate={navigate} motionPaused={motionPaused} />
+              <Hero motionPaused={motionPaused} />
             )}
             {page === "about" && <AboutSection />}
             {page === "projects" && <ProjectsSection />}
             {page === "skills" && <SkillsSection />}
             {page === "experience" && <ExperienceSection />}
             {page === "education" && <EducationSection />}
-            {page === "contact" && <ContactSection />}
+            {page === "contact" && <ContactSection onOpenResume={() => setResumeOpen(true)} />}
           </div>
         </main>
 

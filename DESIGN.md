@@ -280,8 +280,8 @@ rendered game-bg artwork)
   90-degree corners, 0 25px 50px black shadow, blur(12px), because wet
   black stone with one sharp top shine reads as expensive; border colours
   stay in Tailwind classes, because an unlayered rule would beat the
-  layered utilities. The photo card keeps its corner ornaments and
-  double gold border on top of the wet panel.
+  layered utilities. The photo card keeps its corner ornaments on top
+  of the wet panel (the double gold border was removed 3 Dec 2026).
 - Atmosphere (Atmosphere.tsx): 26 gold dust motes (1-2px, 15-25% opacity)
   drifting around the sphere, 18 fine rain/dew particles falling slowly,
   two slow dark fog banks, because micro-particles in a shaft of light
@@ -291,3 +291,12 @@ rendered game-bg artwork)
   it (.photo-glint), because a single sheen crossing the portrait on
   hover is the AAA "legendary card" touch; it is off when motion is
   paused or reduced.
+
+## Declutter & 3-column restructure (3 Dec 2026)
+- Home is 3 columns now (was 4): LEFT orbit menu, CENTRE name + tagline only (no buttons at all — navigation already lives on the side), RIGHT photo + 4 selling stats. Because one quiet centre column reads as confident, not empty.
+- The stats panel shows only GPA 3.81, Projects 8, Experience Roles 3, Credentials 10; IoU 0.4959 / Dice 0.6630 and the thesis note moved to the Projects page (ThesisPipelineVisualizer / ProjectsSection), because technical metrics belong where the thesis is explained.
+- The photo lost its rigid double-gold box frame and inner hairline frame; only the small corner ornaments stay, as light accents, and the photo melts into the dark with a vignette and soft bottom fade. The repeated name plate on the photo is gone — the name appears once, in the centre heading.
+- The HUD bar ("ARCHIVES OF THE REALM · SCHOLAR & ENGINEER") is deleted, because it was filler labelling what the visitor can already see.
+- The orbit menu is 5 main icons (Home, About, Projects, Experience, Contact) at 22 degrees apart, because 7 crowded icons are harder to scan than 5 spaced ones; Skills and Education live as sub-tabs on the About page, and the #/skills and #/education routes still work.
+- Background map contours halved to ~2-3% opacity and box borders softened (hud-panel 0.35, hud-frame 0.4, hud-divider 0.45), because quiet lines let the name, photo and numbers stand out.
+- Download CV and Contact Me are off Home entirely: Download CV lives on the Contact page, Contact is reached via the orbit menu.

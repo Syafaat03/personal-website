@@ -9,7 +9,9 @@ import {
 import { portfolioData } from "../data/portfolioData";
 import { ContourMark } from "./ContourMark";
 
-export const SkillsSection: React.FC = () => {
+export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
+  embedded = false,
+}) => {
   const { skills } = portfolioData;
 
   const categoryIcons = [
@@ -23,9 +25,13 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#1c1712]/80"
+      className={
+        embedded
+          ? "pb-8"
+          : "pt-24 md:pt-28 pb-16 md:pb-32 bg-[#1c1712]/80"
+      }
     >
-      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
+      <div className={embedded ? "w-full" : "w-full px-5 sm:px-10 lg:px-16 xl:px-24"}>
         {/* Section Header, stacked: heading first, intro underneath (R-05). */}
         <div className="mb-10 md:mb-14">
           <div className="reveal reveal--slide">
