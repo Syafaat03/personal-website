@@ -67,13 +67,15 @@ const MENU_ITEMS: MenuItem[] = [
  *  highest, so the row bends into a smile-shaped curve like the
  *  reference mobile game home screen. arcY is the vertical lift. */
 const MOBILE_ITEMS: (MenuItem & { arcY: number })[] = [
-  { id: "about", icon: User, arcY: 16 },
-  { id: "projects", icon: FolderKanban, arcY: 10 },
-  { id: "skills", icon: Layers, arcY: 2 },
+  // arcY is only ever 0 or negative (lifted up): a positive lift
+  // pushed the side items' labels below the viewport, clipping them.
+  { id: "about", icon: User, arcY: 0 },
+  { id: "projects", icon: FolderKanban, arcY: -4 },
+  { id: "skills", icon: Layers, arcY: -10 },
   { id: "home", icon: Home, arcY: -20 },
-  { id: "experience", icon: Briefcase, arcY: 2 },
-  { id: "education", icon: GraduationCap, arcY: 10 },
-  { id: "contact", icon: Mail, arcY: 16 },
+  { id: "experience", icon: Briefcase, arcY: -10 },
+  { id: "education", icon: GraduationCap, arcY: -4 },
+  { id: "contact", icon: Mail, arcY: 0 },
 ];
 
 const MID = (MENU_ITEMS.length - 1) / 2; // 3, the middle item index
@@ -153,12 +155,6 @@ export const GameMenu: React.FC<GameMenuProps> = ({
       aria-label="Section menu"
       className="hidden lg:block fixed left-0 top-0 bottom-0 z-40 pointer-events-none"
     >
-      {/* Active page plaque, top-left: the wheel's buttons are
-          icon-only, so the active page's name lives here. */}
-      <p className="pointer-events-auto absolute left-4 top-24 z-10 rounded-full bg-black/85 px-4 py-2 text-xs font-semibold tracking-wide text-[#f5d76e] shadow-lg">
-        {PAGE_LABELS[currentPage]}
-      </p>
-
       <div
         aria-hidden="true"
         className="absolute left-[-300px] top-1/2 -mt-[300px] h-[600px] w-[600px]"
@@ -225,6 +221,19 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                     aria-hidden="true"
                   />
                 </button>
+                {/* Active page label, anchored to its own button: a
+                    small plaque immediately to the right of the active
+                    circle, inside the counter-rotated wrapper, so it
+                    follows the button as the wheel turns and never
+                    sits detached at the top-left. */}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/85 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#f5d76e] shadow-lg"
+                  >
+                    {PAGE_LABELS[item.id]}
+                  </span>
+                )}
               </div>
             );
           })}
@@ -256,12 +265,16 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           strokeWidth="1.5"
         />
       </svg>
+      {/* Gear button: top-LEFT of the bar (was top-right, where it sat
+          on the arc curve directly under the Pause motion button and
+          looked crowded). The Pause button now lives at the top-right
+          under the header (App.tsx), so the two never stack. */}
       <button
         type="button"
         onClick={() => goTo("home")}
         aria-label="Back to Home page"
         title="Back to Home"
-        className="absolute -top-6 right-3 w-10 h-10 rounded-full bg-black border-2 border-[#c9a227] flex items-center justify-center shadow-md cursor-pointer"
+        className="absolute -top-5 left-3 w-10 h-10 rounded-full bg-black border-2 border-[#c9a227] flex items-center justify-center shadow-md cursor-pointer"
       >
         <Cog
           className="w-5 h-5 text-[#f5d76e] game-gear"
@@ -269,7 +282,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           aria-hidden="true"
         />
       </button>
-      <div className="flex items-end px-1 pt-3 pb-2">
+      <div className="flex items-end px-1 pt-4 pb-3">
         {MOBILE_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = currentPage === item.id;
@@ -278,7 +291,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           return (
             <div
               key={item.id}
-              className="flex-1 flex flex-col items-center gap-0.5"
+              className="flex-1 min-w-0 flex flex-col items-center gap-1"
               style={{ transform: `translateY(${item.arcY}px)` }}
             >
               <button
@@ -287,8 +300,8 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 aria-label={`Go to ${PAGE_LABELS[item.id]} page`}
                 aria-current={isActive ? "page" : undefined}
                 title={PAGE_LABELS[item.id]}
-                className={`min-h-[48px] min-w-[48px] rounded-full flex items-center justify-center border-2 transition-all duration-300 cursor-pointer ${
-                  isHome ? "w-16 h-16" : "w-12 h-12"
+                className={`min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center border-2 transition-all duration-300 cursor-pointer ${
+                  isHome ? "w-14 h-14" : "w-11 h-11"
                 } ${
                   isActive
                     ? "bg-black border-[#c9a227] shadow-lg shadow-black/20"
@@ -304,7 +317,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 />
               </button>
               <span
-                className={`text-[10px] font-semibold leading-none ${
+                className={`whitespace-nowrap text-[9px] font-semibold leading-none tracking-tight ${
                   isActive ? "text-[#7c2d12]" : "text-slate-600"
                 }`}
               >

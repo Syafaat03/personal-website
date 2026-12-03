@@ -127,21 +127,27 @@ export const Hero: React.FC<HeroProps> = ({
             Contact) and Download CV stays in the top header. The name
             sits below his feet like a character-select name plate. */}
         <div className="relative z-10 flex-1">
-          {/* Small factual chips beside him: AI Engineer, S.Kom, GPA 3.81
-              (told by the user 3 Dec 2026). */}
-          <span className="absolute left-4 top-[32%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-            GPA 3.81
-          </span>
-          <span className="absolute left-4 top-[42%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-            AI Engineer
-          </span>
-          <span className="absolute right-4 top-[52%] rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-            S.Kom · UNSRI
-          </span>
+          {/* Small factual chips beside him, in ONE neat left-aligned
+              column with consistent spacing (was three spans scattered
+              at 32% / 42% / 52% on alternating sides, at uneven
+              heights). GPA 3.81 (told by the user 3 Dec 2026). */}
+          <div className="absolute left-4 top-[24%] flex flex-col items-start gap-2">
+            <span className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+              GPA 3.81
+            </span>
+            <span className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+              AI Engineer
+            </span>
+            <span className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+              S.Kom · UNSRI
+            </span>
+          </div>
 
-          {/* Character-select name plate, below his feet. */}
+          {/* Character-select name plate, below his feet. Capped width
+              so the full name always fits, and the Pause motion button
+              no longer sits over it (it moved to the top-right, App.tsx). */}
           <div className="absolute inset-x-0 bottom-28 flex justify-center px-5">
-            <div className="rounded-2xl bg-black/70 px-5 py-3 text-center backdrop-blur-sm">
+            <div className="max-w-[calc(100vw-2.5rem)] rounded-2xl bg-black/70 px-5 py-3 text-center backdrop-blur-sm">
               <p className="font-display text-lg font-semibold text-white leading-tight">
                 {hero.fullName}
               </p>
