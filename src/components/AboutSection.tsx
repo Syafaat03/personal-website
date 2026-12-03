@@ -27,22 +27,22 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#FDEBD7]/60"
+      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#0a1322]"
     >
       <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Section Header, asymmetric editorial: big serif heading low-left, intro top-right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
           <div className="lg:col-span-5 reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+            <span className="text-xs font-semibold text-[#f5d76e] tracking-wider uppercase font-mono inline-flex items-center gap-2">
               <ContourMark className="w-5 h-5" />
               About Me
             </span>
 
-            <h2 className="text-5xl sm:text-6xl font-semibold text-[#111111] tracking-tight mt-2">
+            <h2 className="text-5xl sm:text-6xl font-semibold text-[#eef2f8] tracking-tight mt-2">
               AI, Data &amp; Computer Systems
             </h2>
           </div>
-          <p className="lg:col-span-7 text-base sm:text-lg text-slate-600 leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+          <p className="lg:col-span-7 text-base sm:text-lg text-[#c3cddd] leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             {about.paragraph}
           </p>
         </div>
@@ -55,23 +55,23 @@ export const AboutSection: React.FC = () => {
             return (
               <div
                 key={pillar.title}
-                className="reveal reveal--zoom card-lift p-6 rounded-[20px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col justify-between"
+                className="reveal reveal--zoom card-lift p-6 rounded-[20px] bg-[#101b31] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
                 style={{ "--offset": idx === 1 ? "24px" : idx === 2 ? "12px" : "0px", "--reveal-delay": `${idx * 90}ms` } as React.CSSProperties}
               >
                 <div>
                   {/* Pillar Header */}
-                  <div className="flex items-center gap-3 mb-6 pb-3 border-b border-black/10">
-                    <div className="p-2 rounded-full bg-[#FDEBD7] text-[#B45309]">
+                  <div className="flex items-center gap-3 mb-6 pb-3 border-b border-white/10">
+                    <div className="p-2 rounded-full bg-[#c9a227]/15 text-[#f5b04c]">
                       <Icon className="w-4 h-4" />
                     </div>
 
-                    <h3 className="text-sm font-bold text-[#111111] tracking-wide font-sans">
+                    <h3 className="text-sm font-bold text-[#eef2f8] tracking-wide font-sans">
                       {pillar.title}
                     </h3>
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-[#c3cddd] leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>

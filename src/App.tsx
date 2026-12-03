@@ -97,7 +97,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-white text-[#111111] relative selection:bg-[#F08A2E] selection:text-[#111111] font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-[#070d1a] text-[#eef2f8] relative selection:bg-[#F08A2E] selection:text-[#111111] font-sans overflow-x-hidden">
       {/* R-32: skip link for keyboard users */}
       <a
         href="#main"
@@ -159,7 +159,7 @@ export default function App() {
         aria-pressed={motionPaused}
         aria-label={motionPaused ? "Resume motion" : "Pause motion"}
         title={motionPaused ? "Resume motion" : "Pause motion"}
-        className="fixed top-20 lg:top-auto lg:bottom-5 right-4 lg:right-5 z-50 min-h-[44px] min-w-[44px] rounded-full bg-white border border-black/10 shadow-lg flex items-center justify-center gap-2 px-3 text-xs font-medium text-slate-700 hover:text-[#111111]"
+        className="fixed top-20 lg:top-auto lg:bottom-5 right-4 lg:right-5 z-50 min-h-[44px] min-w-[44px] rounded-full bg-[#101b31] border border-white/10 shadow-lg flex items-center justify-center gap-2 px-3 text-xs font-medium text-[#c3cddd] hover:text-[#eef2f8]"
       >
         {motionPaused ? (
           <Play className="w-4 h-4" aria-hidden="true" />

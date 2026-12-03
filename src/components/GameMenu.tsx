@@ -14,33 +14,27 @@ import { PAGE_LABELS, type PageId } from "../pages";
 /**
  * GameMenu: game-style navigation.
  *
- * DESKTOP (lg and up): a large HALF-GEAR WHEEL on the left, not a
- * rectangular panel. The gear's centre sits on the left screen edge,
- * so only its right half is visible. Menu items are attached to the
- * gear's teeth/rim along the visible arc. Clicking a menu rotates the
- * whole wheel until the clicked item reaches the centre/active
- * position (gold ring + black fill), then the page changes with the
- * fade/slide transition (App.tsx). Clicking an item below the centre
- * turns the wheel so that item travels up to the centre; clicking one
- * above turns it down to the centre. The top header has no section
- * links: this wheel is the desktop navigation.
+ * DESKTOP (lg and up): a large HALF-GEAR WHEEL on the left, and the
+ * menu buttons FIXED in place along its rim. This is the behaviour the
+ * user decided on 3 Dec 2026: the gear itself spins when a menu is
+ * pressed, but the buttons DO NOT move with it. Moving buttons are
+ * hard to chase and click and confusing to aim at; a gear spinning
+ * behind fixed, predictable buttons keeps the game feel without the
+ * confusion. The active button is highlighted (gold ring + black fill)
+ * and its label sits anchored to the button itself.
  *
- * The wheel geometry: 7 items, STEP degrees apart on the wheel, item
- * angles centred on the active page. STEP is 14 degrees and the item
- * radius is 280px, so the farthest item from the active page sits at
- * most 84 degrees away and stays visible at the screen edge, and the
- * vertical gap between neighbouring buttons is ~68px (buttons are
- * 56px, so they do not overlap). Labels are icon-only on the wheel;
- * the active page's name is shown in a small plaque at the top-left,
- * so labels never overlap the page content.
+ * The wheel geometry: 7 items, STEP degrees apart, item radius 280px
+ * from a centre on the left screen edge, so only the gear's right half
+ * is visible. Buttons sit at fixed screen angles; the gear SVG alone
+ * rotates (spin state, +180deg per navigation) behind them.
  *
  * MOBILE (below lg): the fixed bottom arc bar from the game home
  * screen reference (Home raised in the middle). Tapping an icon
  * spins it once and switches to that page. The small gear at the
- * bar's top-right spins on every tap and goes back to Home.
+ * bar's top-left spins on every tap and goes back to Home.
  *
  * When motion is paused (App.tsx "Pause motion" control) or
- * prefers-reduced-motion is set, the gear does not rotate and the
+ * prefers-reduced-motion is set, the gear does not spin and the
  * page swaps instantly.
  */
 
@@ -91,28 +85,27 @@ export const GameMenu: React.FC<GameMenuProps> = ({
   currentPage,
   onNavigate,
 }) => {
-  const activeIndex = Math.max(
-    0,
-    MENU_ITEMS.findIndex((item) => item.id === currentPage)
-  );
-  /**
-   * Wheel rotation (degrees, CSS clockwise positive). The active item
-   * must sit at screen angle 0 (pointing right, at centre height):
-   * rotation = -(activeIndex - MID) * STEP.
-   */
-  const [rotation, setRotation] = useState(
-    () => -(activeIndex - MID) * STEP
-  );
+  /** Gear spin (degrees, CSS clockwise positive). The gear alone
+   *  rotates in place; the buttons never move. Each navigation adds
+   *  180deg, so the spin is always visible and always in the same
+   *  direction. */
+  const [spin, setSpin] = useState(0);
   /** Last tapped item + a counter that re-triggers its one-shot spin. */
   const [tappedId, setTappedId] = useState("");
   const [tapKey, setTapKey] = useState(0);
   const spinTimer = useRef<number | null>(null);
+  const lastPageRef = useRef<PageId>(currentPage);
 
-  // Hash changes (back/forward, deep links) move the wheel too, so the
-  // active item is always at the centre even without a click.
+  // Hash changes without a click (back/forward, deep links) also spin
+  // the gear once, so the gear always turns when the page changes.
   useEffect(() => {
-    setRotation(-(activeIndex - MID) * STEP);
-  }, [activeIndex]);
+    if (lastPageRef.current !== currentPage) {
+      lastPageRef.current = currentPage;
+      if (!motionPaused) {
+        setSpin((s) => s + 180);
+      }
+    }
+  }, [currentPage, motionPaused]);
 
   useEffect(() => {
     return () => {
@@ -130,19 +123,16 @@ export const GameMenu: React.FC<GameMenuProps> = ({
     setTappedId(id);
     setTapKey((k) => k + 1);
 
-    if (instant) {
-      // Motion off: no gear spin, switch pages at once.
-      onNavigate(id);
-      return;
+    if (!instant) {
+      // The gear spins in place behind the fixed buttons; the page
+      // changes after the spin starts (App.tsx waits ~340ms).
+      setSpin((s) => s + 180);
+      lastPageRef.current = id;
     }
-
-    // The wheel turns first (its rotation is driven by currentPage via
-    // the effect above, animating through the CSS transition), then the
-    // page changes (App.tsx waits ~340ms).
     onNavigate(id);
   };
 
-  const wheelTransition = motionPaused
+  const gearTransition = motionPaused
     ? "none"
     : "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -150,7 +140,9 @@ export const GameMenu: React.FC<GameMenuProps> = ({
     <>
     {/* Desktop: the half-gear wheel, fixed on the left edge. The
         wrapper is 600px wide, centred on the left screen edge
-        (left: -300px), so only its right half is visible. */}
+        (left: -300px), so only its right half is visible. The gear
+        SVG rotates on its own; the buttons below are placed at FIXED
+        screen positions and never move. */}
     <nav
       aria-label="Section menu"
       className="hidden lg:block fixed left-0 top-0 bottom-0 z-40 pointer-events-none"
@@ -159,11 +151,11 @@ export const GameMenu: React.FC<GameMenuProps> = ({
         aria-hidden="true"
         className="absolute left-[-300px] top-1/2 -mt-[300px] h-[600px] w-[600px]"
       >
+        {/* The gear itself, rotating in place behind the buttons. */}
         <div
-          className="relative h-full w-full"
-          style={{ transform: `rotate(${rotation}deg)`, transition: wheelTransition }}
+          className="absolute inset-0"
+          style={{ transform: `rotate(${spin}deg)`, transition: gearTransition }}
         >
-          {/* The gear itself: teeth + disc, gold and black on white. */}
           <svg
             viewBox="0 0 600 600"
             className="absolute inset-0 h-full w-full"
@@ -176,68 +168,66 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 width={26}
                 height={42}
                 rx={4}
-                fill="#111111"
+                fill="#14213d"
                 stroke="#c9a227"
                 strokeWidth={1.5}
                 transform={`rotate(${(k * 360) / TEETH} 300 300)`}
               />
             ))}
-            <circle cx={300} cy={300} r={284} fill="#ffffff" stroke="#111111" strokeWidth={2} />
+            <circle cx={300} cy={300} r={284} fill="#0d1526" stroke="#c9a227" strokeWidth={2} />
             <circle cx={300} cy={300} r={262} fill="none" stroke="#c9a227" strokeWidth={2} />
-            <circle cx={300} cy={300} r={196} fill="none" stroke="#111111" strokeOpacity={0.12} strokeWidth={2} />
+            <circle cx={300} cy={300} r={196} fill="none" stroke="#c9a227" strokeOpacity={0.25} strokeWidth={2} />
             <circle cx={300} cy={300} r={46} fill="#111111" stroke="#c9a227" strokeWidth={3} />
           </svg>
-
-          {/* Menu buttons, attached to the gear's rim. Each button is
-              placed at its fixed wheel angle and counter-rotated so
-              its icon stays upright on screen while the wheel turns. */}
-          {MENU_ITEMS.map((item, i) => {
-            const Icon = item.icon;
-            const isActive = currentPage === item.id;
-            const wheelAngle = (i - MID) * STEP;
-            return (
-              <div
-                key={item.id}
-                className="absolute left-1/2 top-1/2"
-                style={{
-                  transform: `translate(-50%, -50%) rotate(${wheelAngle}deg) translate(${RADIUS}px) rotate(${-wheelAngle - rotation}deg)`,
-                  transition: wheelTransition,
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => goTo(item.id)}
-                  aria-label={`Go to ${PAGE_LABELS[item.id]} page`}
-                  aria-current={isActive ? "page" : undefined}
-                  title={PAGE_LABELS[item.id]}
-                  className={`pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
-                    isActive
-                      ? "border-[#c9a227] bg-black shadow-lg shadow-black/30"
-                      : "border-black/15 bg-white text-slate-600 shadow-md hover:border-[#c9a227]"
-                  }`}
-                >
-                  <Icon
-                    className={`h-6 w-6 ${isActive ? "text-[#f5d76e]" : ""}`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {/* Active page label, anchored to its own button: a
-                    small plaque immediately to the right of the active
-                    circle, inside the counter-rotated wrapper, so it
-                    follows the button as the wheel turns and never
-                    sits detached at the top-left. */}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/85 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#f5d76e] shadow-lg"
-                  >
-                    {PAGE_LABELS[item.id]}
-                  </span>
-                )}
-              </div>
-            );
-          })}
         </div>
+
+        {/* Menu buttons, FIXED in place along the gear's rim. Each
+            button sits at its fixed wheel angle; unlike the old
+            bring-to-centre wheel, nothing here rotates, so every
+            button is always in the same place and always clickable. */}
+        {MENU_ITEMS.map((item, i) => {
+          const Icon = item.icon;
+          const isActive = currentPage === item.id;
+          const wheelAngle = (i - MID) * STEP;
+          return (
+            <div
+              key={item.id}
+              className="absolute left-1/2 top-1/2"
+              style={{
+                transform: `translate(-50%, -50%) rotate(${wheelAngle}deg) translate(${RADIUS}px) rotate(${-wheelAngle}deg)`,
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => goTo(item.id)}
+                aria-label={`Go to ${PAGE_LABELS[item.id]} page`}
+                aria-current={isActive ? "page" : undefined}
+                title={PAGE_LABELS[item.id]}
+                className={`pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
+                  isActive
+                    ? "border-[#c9a227] bg-black shadow-lg shadow-black/30"
+                    : "border-white/20 bg-[#101b31] text-[#c3cddd] shadow-md hover:border-[#c9a227]"
+                }`}
+              >
+                <Icon
+                  className={`h-6 w-6 ${isActive ? "text-[#f5d76e]" : ""}`}
+                  aria-hidden="true"
+                />
+              </button>
+              {/* Active page label, anchored to its own fixed button:
+                  a small plaque immediately to the right of the active
+                  circle, so label and button are always together. */}
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-black/85 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#f5d76e] shadow-lg"
+                >
+                  {PAGE_LABELS[item.id]}
+                </span>
+              )}
+            </div>
+          );
+        })}
       </div>
     </nav>
 
@@ -245,11 +235,11 @@ export const GameMenu: React.FC<GameMenuProps> = ({
         reference mobile game home screen. Home sits in the middle,
         raised highest; the other pages bend down to the sides.
         Tapping an icon spins it once and switches to that page.
-        The small gear at the top-right of the bar spins on every tap
+        The small gear at the top-left of the bar spins on every tap
         and goes back to the Home page when tapped itself. */}
     <nav
       aria-label="Section menu"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-black/10 pb-[env(safe-area-inset-bottom)]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0d1526]/95 backdrop-blur-md border-t border-white/10 pb-[env(safe-area-inset-bottom)]"
     >
       {/* Smile-shaped curve the buttons sit on. */}
       <svg
@@ -265,10 +255,8 @@ export const GameMenu: React.FC<GameMenuProps> = ({
           strokeWidth="1.5"
         />
       </svg>
-      {/* Gear button: top-LEFT of the bar (was top-right, where it sat
-          on the arc curve directly under the Pause motion button and
-          looked crowded). The Pause button now lives at the top-right
-          under the header (App.tsx), so the two never stack. */}
+      {/* Gear button: top-LEFT of the bar. It spins on every tap and
+          goes back to the Home page when tapped itself. */}
       <button
         type="button"
         onClick={() => goTo("home")}
@@ -278,7 +266,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
       >
         <Cog
           className="w-5 h-5 text-[#f5d76e] game-gear"
-          style={{ transform: `rotate(${rotation}deg)` }}
+          style={{ transform: `rotate(${spin}deg)` }}
           aria-hidden="true"
         />
       </button>
@@ -305,7 +293,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 } ${
                   isActive
                     ? "bg-black border-[#c9a227] shadow-lg shadow-black/20"
-                    : "bg-white border-black/15 text-slate-600 shadow-md"
+                    : "bg-[#101b31] border-white/20 text-[#c3cddd] shadow-md"
                 }`}
               >
                 <Icon
@@ -318,7 +306,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
               </button>
               <span
                 className={`whitespace-nowrap text-[9px] font-semibold leading-none tracking-tight ${
-                  isActive ? "text-[#7c2d12]" : "text-slate-600"
+                  isActive ? "text-[#f5d76e]" : "text-[#c3cddd]"
                 }`}
               >
                 {PAGE_LABELS[item.id]}

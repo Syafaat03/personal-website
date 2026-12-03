@@ -1,22 +1,20 @@
 # DESIGN.md: Syafaat Portfolio
 
 Design direction: a personal portfolio for a fresh-graduate AI / computer-vision
-job seeker, in the user-chosen Canva editorial pastel style.
+job seeker, in a dark cinematic game style (user-approved preview, 3 Dec 2026).
 Design Read: a personal portfolio for a fresh graduate seeking AI / data roles,
-in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
+in a dark cinematic game style, dial **ENERGY 3 / RHYTHM 3 / MOTION 2**.
 
-## Palette (R-29: 2 core pastels + 1 accent, neutrals free)
-- Peach `#FDEBD7` is the primary section background, because it is the warmest
-  pastel and matches the hero gradient, so the page reads as one warm page.
-- Sky `#DCEAF7` is the second section background, because a cool pastel is
-  needed to separate the forecasting / technical sections from the warm ones.
-- Orange `#F08A2E` (text `#7C2D12` / `#92400E` where contrast requires it) is
-  the single accent, because one accent keeps the page calm and every orange
-  element (metric, link, motif) reads as "the important thing".
-- Ink `#111111` on white is the text colour, because near-black on white is
-  the highest-contrast, most readable pairing available.
-- Leaf `#E9F1BE` appears only as a hover highlight, because a highlight must
-  differ from section backgrounds or it is invisible. Lavender is retired.
+## Palette (R-29: 2 core darks + 1 accent, neutrals free)
+- Deep navy-black `#070D1A` is the page background and `#101B31` / `#0D1526`
+  are the panel backgrounds, because the approved game preview is dark
+  and cinematic; sections alternate between the two darks for separation.
+- Gold `#C9A227` (light `#F5D76E`) is the single accent, because one accent
+  keeps the page calm and every gold element (gear, active ring, HUD chip)
+  reads as "the important thing"; gold buttons use dark text, because
+  light text on gold fails WCAG AA.
+- Text `#EEF2F8` primary and `#C3CDDD` secondary on the dark panels, because
+  both pairs pass WCAG AA at 4.5:1 (checked with the antislop-human checker).
 
 ## Typography (R-06)
 - Fraunces (serif) for h1/h2 only, because a high-contrast editorial serif
@@ -72,26 +70,32 @@ in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
 - Every interactive element shows `cursor: pointer` from the base layer,
   because a clickable control that shows an arrow cursor lies about itself.
 
-## GameMenu (user request, 3 Dec 2026)
-- Desktop navigation is a large HALF-GEAR WHEEL on the left, because
-  the user said the rectangular left panel killed the game feel: the
-  gear is the menu's background, its centre sits on the left screen
-  edge so only its right half shows, and the menu buttons are
-  attached to its teeth/rim.
-- The wheel rotates to bring the clicked item to the centre/active
-  position (gold ring + black fill), because a gear that turns when a
-  menu is pressed is the game interaction the user asked for; items
-  are 14 degrees apart on the wheel so the farthest item stays
-  visible at the screen edge, and icons stay upright while the wheel
-  turns (counter-rotated), because a tilted icon would be unreadable.
-- Buttons are icon-only on the wheel and the active page's name is
-  shown in a small plaque at the top-left, because labels beside the
-  buttons would overlap the page content.
-- Hidden below the lg breakpoint, because at phone/tablet widths the
-  wheel would overlap the full-width content.
-- Motion pause and prefers-reduced-motion make the page swap instant
-  with no gear spin, because motion that cannot be stopped is
-  unfinished (R-39).
+## Dark cinematic game theme (user-approved preview, 3 Dec 2026)
+- The light pastel editorial theme is replaced by a dark cinematic game
+  theme, because the user approved the dark preview and said the light
+  version did not feel like a game: page `#070D1A`, panels `#101B31` /
+  `#0D1526`, gold `#C9A227` / `#F5D76E` as the single accent, text
+  `#EEF2F8` primary and `#C3CDDD` secondary. All pairs were re-checked
+  with the antislop-human contrast checker and pass WCAG AA; gold
+  buttons use dark `#111111` text, because light text on gold fails.
+- The CV document inside ResumeModal stays a white paper sheet with
+  black text, because a CV must read like a document, not a dark panel.
+- HUD: a "GPA 3.81" gold chip sits in the desktop header, because the
+  game preview's HUD is the quickest identity signal on every page;
+  the Character Stats panel keeps factual stats only (no invented numbers).
+
+## GameMenu: fixed buttons, rotating gear (user decision, 3 Dec 2026)
+- The desktop gear now spins IN PLACE as a background when a menu is
+  pressed (+180deg per navigation), while the menu buttons stay FIXED
+  in their arc positions, because the user decided moving buttons are
+  hard to chase and confusing to click; a spinning gear behind fixed
+  buttons keeps the game feel with predictable navigation. The old
+  bring-to-centre rotation and counter-rotation were removed.
+- The active button keeps its gold ring + black fill and its label
+  anchored to the button itself, because a label detached from its
+  button was the bug fixed in the previous commit.
+- Mobile bottom arc is unchanged (buttons were already fixed there);
+  its small gear spins on every tap.
 
 ## Mobile game-home (user request, 3 Dec 2026)
 - Below the lg breakpoint the desktop arc is replaced by a fixed bottom
