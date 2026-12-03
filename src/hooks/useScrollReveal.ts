@@ -4,7 +4,7 @@ import { useEffect } from "react";
  * Scroll-reveal: adds `.is-visible` to every `.reveal` element as it
  * enters the viewport. Elements already visible on load reveal at once.
  * Falls back to showing everything if IntersectionObserver is unavailable.
- * Runs once on mount — sections are all rendered by then; the expandable
+ * Runs once on mount, sections are all rendered by then; the expandable
  * project panels keep their own `animate-in` classes instead.
  */
 export function useScrollReveal() {

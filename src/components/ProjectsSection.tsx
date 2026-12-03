@@ -24,7 +24,7 @@ export const ProjectsSection: React.FC = () => {
       className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — centred: the flagship section gets the centred
+        {/* Section Header, centred: the flagship section gets the centred
             composition, unlike the asymmetric headers elsewhere (R-05). */}
         <div className="text-center mb-10 md:mb-14">
           <div className="reveal reveal--slide">
@@ -290,7 +290,7 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
 
-          {/* Expanded Detail Panel (Thesis) — spans the full grid row width */}
+          {/* Expanded Detail Panel (Thesis), spans the full grid row width */}
           {expandedId === "p1" && (
             <div id="panel-p1" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
@@ -401,7 +401,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
           )}
 
-          {/* Expanded Detail Panel (Time Series) — spans the full grid row width */}
+          {/* Expanded Detail Panel (Time Series), spans the full grid row width */}
           {expandedId === "p2" && (
             <div id="panel-p2" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
@@ -540,7 +540,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
           )}
 
-          {/* Expanded Detail Panel (Water Level Monitoring) — spans the full grid row width */}
+          {/* Expanded Detail Panel (Water Level Monitoring), spans the full grid row width */}
           {expandedId === "p3" && (
             <div id="panel-p3" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
@@ -879,7 +879,7 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
 
-          {/* Expanded Detail Panel (TaskToDo) — spans the full grid row width */}
+          {/* Expanded Detail Panel (TaskToDo), spans the full grid row width */}
           {expandedId === "p4" && (
             <div id="panel-p4" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
@@ -955,7 +955,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
           )}
 
-          {/* Expanded Detail Panel (Cervical Precancer Lesion Classification) — spans the full grid row width */}
+          {/* Expanded Detail Panel (Cervical Precancer Lesion Classification), spans the full grid row width */}
           {expandedId === "p5" && (
             <div id="panel-p5" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
@@ -1125,7 +1125,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
           )}
 
-          {/* Expanded Detail Panel (Diabetes Readmission) — spans the full grid row width */}
+          {/* Expanded Detail Panel (Diabetes Readmission), spans the full grid row width */}
           {expandedId === "p6" && (
             <div id="panel-p6" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
@@ -1294,7 +1294,7 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
 
-          {/* Expanded Detail Panel (Poultry Disease Classification) — spans the full grid row width */}
+          {/* Expanded Detail Panel (Poultry Disease Classification), spans the full grid row width */}
           {expandedId === "p7" && (
             <div id="panel-p7" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">

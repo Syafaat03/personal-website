@@ -1,4 +1,4 @@
-# DESIGN.md — Syafaat Portfolio
+# DESIGN.md: Syafaat Portfolio
 
 Design direction: a personal portfolio for a fresh-graduate AI / computer-vision
 job seeker, in the user-chosen Canva editorial pastel style.
