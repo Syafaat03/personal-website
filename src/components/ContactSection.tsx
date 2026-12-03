@@ -38,11 +38,11 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="hero-gradient py-28 md:py-36 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
+      className="hero-gradient py-16 md:py-32 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Section Header */}
-        <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
+        <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono">
           Connect
         </span>
         <h2 className="reveal text-5xl sm:text-6xl md:text-7xl font-semibold text-[#111111] tracking-tight mt-2 mb-4">
@@ -65,7 +65,7 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleCopyEmail}
-                className="btn-lift px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-200 text-slate-800 text-xs font-sans font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+                className="btn-lift min-h-[44px] px-4 py-2.5 rounded-lg bg-slate-200 hover:bg-slate-200 text-slate-800 text-xs font-sans font-medium flex items-center gap-1.5 transition-all cursor-pointer"
                 title="Copy email"
               >
                 {copied ? (
@@ -78,7 +78,7 @@ export const ContactSection: React.FC = () => {
 
               <a
                 href={`mailto:${contact.email}`}
-                className="btn-lift px-3.5 py-1.5 rounded-lg bg-black hover:bg-[#2a2a2a] text-white text-xs font-sans font-semibold flex items-center gap-1 transition-all"
+                className="btn-lift min-h-[44px] px-4 py-2.5 rounded-lg bg-black hover:bg-[#2a2a2a] text-white text-xs font-sans font-semibold flex items-center gap-1 transition-all"
               >
                 <span>Mail</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -111,7 +111,7 @@ export const ContactSection: React.FC = () => {
         </div>
 
         {/* Footer info */}
-        <div className="pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-slate-500">
+        <div className="pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-slate-700">
           <span>
             © {new Date().getFullYear()} Syafaat Muhammad Bahril Huda, S.Kom.
             All rights reserved.

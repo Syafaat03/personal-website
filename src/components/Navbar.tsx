@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import {
-  Terminal,
   Download,
   Github,
   Linkedin,
@@ -64,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             className="flex items-center gap-2 group cursor-pointer"
             id="nav-logo"
           >
-            <div className="w-8 h-8 rounded-lg bg-black/10 flex items-center justify-center text-[#B45309] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+            <div className="w-8 h-8 rounded-lg bg-black/10 flex items-center justify-center text-[#7C2D12] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               S
             </div>
             <span className="font-sans font-bold text-sm text-[#111111] tracking-tight group-hover:text-[#B45309] transition-colors">
@@ -73,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-sans font-semibold text-slate-600 uppercase tracking-[0.15em]">
+          <nav className="hidden md:flex items-center gap-8 text-xs font-sans font-semibold text-slate-600 ">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -95,7 +94,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               href={portfolioData.hero.actions.github}
               target="_blank"
               rel="noreferrer"
-              className="p-2 rounded-xl bg-white/80 text-slate-600 hover:text-[#111111] transition-all text-xs"
+              aria-label="GitHub" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-white/80 text-slate-600 hover:text-[#111111] transition-all text-xs flex items-center justify-center"
               title="GitHub"
               id="nav-github-link"
             >
@@ -106,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               href={portfolioData.hero.actions.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="p-2 rounded-xl bg-white/80 text-slate-600 hover:text-[#B45309] transition-all text-xs"
+              aria-label="LinkedIn" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-white/80 text-slate-600 hover:text-[#B45309] transition-all text-xs flex items-center justify-center"
               title="LinkedIn"
               id="nav-linkedin-link"
             >
@@ -115,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
             <button
               onClick={onOpenResume}
-              className="btn-lift px-4 py-2 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-sans font-semibold text-xs uppercase tracking-wider flex items-center gap-1.5 transition-all shadow-md shadow-black/10 cursor-pointer"
+              className="btn-lift min-h-[44px] px-4 py-2 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-sans font-semibold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-black/10 cursor-pointer"
               id="nav-resume-btn"
             >
               <Download className="w-3.5 h-3.5" />
@@ -127,15 +126,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           <div className="flex items-center gap-2 md:hidden">
             <button
               onClick={onOpenResume}
-              className="px-3 py-1.5 rounded-full bg-black text-white font-sans font-semibold text-xs uppercase tracking-wider flex items-center gap-1"
+              className="min-h-[44px] px-4 py-2.5 rounded-full bg-black text-white font-sans font-semibold text-xs flex items-center gap-1"
             >
               <Download className="w-3 h-3" />
               <span>CV</span>
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-lg bg-white text-[#111111]"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-white text-[#111111] flex items-center justify-center"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" />
@@ -148,7 +149,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 p-4 rounded-xl bg-white shadow-2xl flex flex-col gap-3 font-sans text-sm text-[#94A3B8]">
+          <div id="mobile-menu" className="md:hidden mt-3 p-4 rounded-xl bg-white shadow-2xl flex flex-col gap-3 font-sans text-sm text-slate-700">
             {navLinks.map((link) => (
               <a
                 key={link.href}

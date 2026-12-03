@@ -127,7 +127,7 @@ about: {
         "Cervical precancerous lesion segmentation on colposcopy images presents irregular contours, contrast gradients, and label noise requiring reliable spatial localization.",
 
       approach:
-        "YOLO detects initial candidate lesion regions, which are converted into adaptive contour prompts for SAM 2 and SAM 3. Both models perform zero-shot segmentation using identical prompts and are evaluated against pathologist ground truth using IoU and Dice.",
+        "YOLO detects initial candidate lesion regions, which are converted into adaptive contour prompts for SAM 2 and SAM 3. Both models perform fine-tuned segmentation using identical prompts and are evaluated against pathologist ground truth using IoU and Dice.",
 
       technologies: [
         "Python",
@@ -168,7 +168,7 @@ about: {
       title:
         "Analysis and Prediction of Customer Count, Permanent Reconnection, and New Connections (Kerja Praktik)",
 
-      subtitle: "ARIMA × Holt-Winters — Perumda Tirta Musi Palembang",
+      subtitle: "ARIMA × Holt-Winters, Perumda Tirta Musi Palembang",
 
       badge: "Data & Forecasting",
 
@@ -193,24 +193,25 @@ about: {
       ],
 
       result:
-        "ARIMA performed better for Customer_Count and slightly better for New_Connections, while Holt-Winters performed marginally better for Reconnect. Both models were used for 12-month forecasting.",
+        "ARIMA performed better for Customer_Count and Reconnect, while Holt-Winters performed better for New_Connections. Both models were used for 12-month forecasting.",
 
       keyMetrics: [
         {
           label: "Customer_Count MAE",
-          value: "2.45",
+          value: "5.59",
         },
         {
           label: "Reconnect MAE",
-          value: "46.00",
+          value: "1.71",
         },
         {
           label: "Historical Data",
-          value: "14 Months",
+          value: "12 Months",
         },
       ],
 
       type: "time_series",
+      link: "https://tirta-musi-forecast-api.onrender.com",
     },
 
     {
@@ -269,7 +270,7 @@ about: {
       id: "project-04",
       number: "04",
 
-      title: "TaskToDo — Student Task Management App",
+      title: "TaskToDo: Student Task Management App",
 
       subtitle: "Firebase Web App (Team Project)",
 
@@ -317,7 +318,7 @@ about: {
       title:
         "Classification of Cervical Precancer Lesion Images Using LAB Color Features and CatBoost Classifier (Biomedical Imaging Project)",
 
-      subtitle: "LAB Color Space × CatBoost Classifier — Team Project",
+      subtitle: "LAB Color Space × CatBoost Classifier, Team Project",
 
       badge: "AI & Medical Image Classification",
 
@@ -368,7 +369,7 @@ about: {
 
       title: "Predicting 30-Day Hospital Readmission for Diabetic Patients",
 
-      subtitle: "XGBoost × Random Forest — UCI Diabetes 130-US Hospitals Dataset",
+      subtitle: "XGBoost × Random Forest, UCI Diabetes 130-US Hospitals Dataset",
 
       badge: "Data & Machine Learning",
 
@@ -420,7 +421,7 @@ about: {
       title:
         "Poultry Disease Classification from Droppings Images Using CNN and ResNet50",
 
-      subtitle: "CNN vs ResNet50 — Non-Invasive Poultry Health Screening",
+      subtitle: "CNN vs ResNet50, Non-Invasive Poultry Health Screening",
 
       badge: "AI & Computer Vision",
 
@@ -752,7 +753,7 @@ about: {
       id: "pub-1",
       type: "publication",
 
-      title: "ARS 2025 — Author & Presenter",
+      title: "ARS 2025, Author & Presenter",
 
       issuer: "Annual Research Seminar",
 

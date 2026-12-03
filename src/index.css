@@ -24,6 +24,27 @@
     color: #111111;
   }
 
+  /* R-39: every interactive element shows it can be used; disabled ones do not */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* R-32: visible focus indicator everywhere (never removed, only restyled) */
+  :focus-visible {
+    outline: 2px solid #7c2d12;
+    outline-offset: 2px;
+  }
+
   /* Huge serif headings, Canva editorial style (h1/h2 only; card titles stay sans) */
   h1,
   h2,
@@ -64,7 +85,7 @@
 }
 
 /* =====================================================
-   Motion — Canva-inspired, subtle only
+   Motion, Canva-inspired, subtle only
    Scroll-reveal + hero entrance + hover lift/tilt.
    All transforms are driven by CSS custom properties
    (--offset / --tilt / --reveal-delay) so staggered
@@ -129,6 +150,49 @@ html {
   transform: translateY(var(--offset, 0px)) rotate(var(--tilt, 0deg));
 }
 
+/* R-19: three distinct, purposeful reveal styles (not one fade+rise everywhere).
+   --fade: quiet lists (skills, timeline) that should not slide.
+   --zoom: feature cards, a small scale-in that matches their hover lift.
+   --slide: section headings, entering from the left like an editorial rule. */
+.reveal--fade {
+  transform: none;
+}
+.reveal--fade.is-visible {
+  transform: translateY(var(--offset, 0px));
+}
+.reveal--zoom {
+  transform: translateY(28px) scale(0.97) rotate(var(--tilt, 0deg));
+}
+.reveal--zoom.is-visible {
+  transform: translateY(var(--offset, 0px)) scale(1) rotate(var(--tilt, 0deg));
+}
+.reveal--slide {
+  transform: translateX(-20px);
+}
+.reveal--slide.is-visible {
+  transform: translateX(0);
+}
+
+/* R-39: a pause control (App.tsx "Pause motion" button) stops the two
+   endless animations; prefers-reduced-motion below disables them entirely. */
+.motion-paused .hero-gradient,
+.motion-paused .float-soft {
+  animation-play-state: paused;
+}
+.motion-paused .hero-anim {
+  animation: none;
+  opacity: 1;
+}
+
+/* R-03/R-05: stagger and tilt are desktop grid effects only; on the
+   single-column mobile layout they read as uneven gaps and a crooked card. */
+@media (max-width: 767px) {
+  .reveal {
+    --offset: 0px !important;
+    --tilt: 0deg !important;
+  }
+}
+
 /* Hover lift for cards (revealed or not) */
 .card-lift {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.3s ease;
@@ -191,6 +255,9 @@ html {
     scroll-behavior: auto;
   }
   .reveal,
+  .reveal--fade,
+  .reveal--zoom,
+  .reveal--slide,
   .hero-anim {
     opacity: 1 !important;
     transform: none !important;
@@ -204,7 +271,7 @@ html {
 }
 
 /* =====================================================
-   Print styles — fallback for manual browser print
+   Print styles, fallback for manual browser print
    (Ctrl/Cmd+P). The in-app "Download PDF" button no
    longer uses window.print(); it renders via
    html2canvas-pro + jsPDF instead. This block only

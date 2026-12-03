@@ -7,6 +7,7 @@ import {
   Users,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import { ContourMark } from "./ContourMark";
 
 export const SkillsSection: React.FC = () => {
   const { skills } = portfolioData;
@@ -22,13 +23,14 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="pt-16 md:pt-20 pb-28 md:pb-36 bg-[#DCEAF7]/60"
+      className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — asymmetric editorial: big serif heading low-left, intro top-right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
-          <div className="lg:col-span-5 reveal">
-            <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
+        {/* Section Header — stacked: heading first, intro underneath (R-05). */}
+        <div className="mb-10 md:mb-14">
+          <div className="reveal reveal--slide">
+            <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+              <ContourMark className="w-5 h-5" />
               Expertise
             </span>
 
@@ -36,7 +38,7 @@ export const SkillsSection: React.FC = () => {
               Skills &amp; Competencies
             </h2>
           </div>
-          <p className="lg:col-span-7 text-base sm:text-lg text-slate-600 leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-sans max-w-2xl mt-4 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             A practical toolkit spanning artificial intelligence, data,
             computer systems, software, and collaborative problem-solving.
           </p>
@@ -50,14 +52,14 @@ export const SkillsSection: React.FC = () => {
             return (
               <div
                 key={category.title}
-                className={`reveal card-lift p-6 rounded-[24px] bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col ${
+                className={`reveal reveal--fade card-lift p-6 rounded-2xl bg-white border border-black/10 hover:border-black/20 transition-all flex flex-col ${
                   idx === 3 ? "lg:col-span-1" : ""
                 }`}
                 style={{ "--offset": idx % 3 === 1 ? "20px" : idx % 3 === 2 ? "10px" : "0px", "--reveal-delay": `${idx * 80}ms` } as React.CSSProperties}
               >
                 {/* Category Header */}
                 <div className="flex items-center gap-3 mb-6 pb-3 border-b border-black/10">
-                  <div className="p-2 rounded-xl bg-[#FDEBD7] text-[#B45309]">
+                  <div className="p-2 rounded-lg border border-black/10 bg-[#FDEBD7] text-[#B45309]">
                     <Icon className="w-4 h-4" />
                   </div>
 
@@ -76,7 +78,7 @@ export const SkillsSection: React.FC = () => {
                         key={skill}
                         className={`skill-badge px-3 py-1.5 rounded-lg text-xs font-medium font-sans border transition-colors ${
                           isCore
-                            ? "bg-[#FDEBD7] text-[#B45309] border-black/10 shadow-none"
+                            ? "bg-[#FDEBD7] text-[#7C2D12] border-black/10 shadow-none"
                             : "bg-white text-slate-700 border-transparent hover:border-black/10"
                         }`}
                       >

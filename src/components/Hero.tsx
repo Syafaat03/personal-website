@@ -26,7 +26,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section
       id="hero"
-      className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-white"
+      className="relative pt-24 pb-12 md:pt-36 md:pb-24 overflow-hidden bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="hero-gradient rounded-[24px] bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A] px-6 py-10 sm:px-10 md:px-14 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -36,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
             {/* Availability */}
             <div className="hero-anim inline-flex items-center gap-2.5 text-sm font-medium text-slate-700" style={{ "--hero-delay": "0ms" } as React.CSSProperties}>
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse shadow-sm shadow-emerald-400/50" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
               <span>Open to opportunities</span>
             </div>
 
@@ -76,7 +76,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="btn-lift px-6 py-3 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs uppercase tracking-wider flex items-center gap-2.5 transition-all shadow-lg shadow-black/10 cursor-pointer"
+                className="btn-lift min-h-[44px] px-6 py-3 rounded-full bg-black hover:bg-[#2a2a2a] text-white font-semibold text-xs flex items-center gap-2.5 transition-all shadow-lg shadow-black/10 cursor-pointer"
                 id="hero-btn-download-cv"
               >
                 <Download className="w-4 h-4" />
@@ -133,6 +133,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <img
                   src="/images/syafaat_photo.jpg"
                   alt={`${hero.fullName}, S.Kom`}
+                  width={960}
+                  height={1280}
+                  fetchpriority="high"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                 />
@@ -142,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <div className="flex justify-center">
                 <div className="float-soft inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 shadow-md">
 
-                  <div className="w-2 h-2 rounded-full bg-[#F08A2E] animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-[#F08A2E]" />
 
                   <span className="text-sm font-bold text-[#111111] tracking-wide font-sans">
                     S.Kom

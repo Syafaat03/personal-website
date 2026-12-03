@@ -23,7 +23,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
   } = portfolioData;
 
   const cvRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
 
   /* Prevent background scrolling */
   useEffect(() => {
@@ -38,20 +41,45 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     };
   }, [isOpen]);
 
-  /* Escape key */
+  /* Escape key + focus trap (R-32/R-39): focus moves into the modal on open
+     and Tab cycles inside it until it closes. */
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleEscape = (event: KeyboardEvent) => {
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable: HTMLElement[] = (
+        Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ) as HTMLElement[]
+      ).filter(
+        (el: HTMLElement) =>
+          !el.hasAttribute("disabled") && el.offsetParent !== null
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
 
@@ -60,11 +88,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     if (!cvRef.current || isGenerating) return;
 
     setIsGenerating(true);
+    setPdfError(null);
 
     // Clone the CV node into an offscreen, unclipped container.
     // Capturing the original directly freezes the tab because it lives
     // inside an `overflow-y-auto` element nested in a `max-h-[92vh]`
-    // modal — html2canvas mis-measures that clipped/scrollable box.
+    // modal, html2canvas mis-measures that clipped/scrollable box.
     const original = cvRef.current;
     const clone = original.cloneNode(true) as HTMLDivElement;
 
@@ -200,6 +229,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
       pdf.save(fileName);
     } catch (error) {
       console.error("Failed to generate PDF:", error);
+      // R-27: a failed PDF must be visible to the user, not only in the console.
+      setPdfError(
+        "PDF generation failed. Please try again, or use your browser print (Ctrl+P) instead."
+      );
     } finally {
       document.body.removeChild(wrapper);
       setIsGenerating(false);
@@ -219,7 +252,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
         }
       }}
     >
-      <div className="relative w-full max-w-4xl max-h-[92vh] bg-white border border-black/10 rounded-xl shadow-2xl flex flex-col my-auto overflow-hidden">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Curriculum Vitae"
+        className="relative w-full max-w-4xl max-h-[92vh] bg-white border border-black/10 rounded-xl shadow-2xl flex flex-col my-auto overflow-hidden"
+      >
 
         {/* =====================================================
             MODAL HEADER
@@ -243,7 +282,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               type="button"
               onClick={handleDownloadPdf}
               disabled={isGenerating}
-              className="px-3.5 py-1.5 rounded-lg bg-black hover:bg-[#2a2a2a] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2.5 rounded-lg bg-black hover:bg-[#2a2a2a] disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
             >
               {isGenerating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -255,9 +294,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
             {/* Close */}
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-white hover:bg-slate-200 text-slate-600 hover:text-[#111111] transition-colors cursor-pointer"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-lg bg-white hover:bg-slate-200 text-slate-600 hover:text-[#111111] transition-colors cursor-pointer flex items-center justify-center"
               aria-label="Close resume"
             >
               <X className="w-5 h-5" />
@@ -265,6 +305,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
           </div>
         </div>
+
+        {/* R-27: visible PDF error state */}
+        {pdfError && (
+          <div
+            role="alert"
+            className="no-print mx-6 mt-3 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
+          >
+            {pdfError}
+          </div>
+        )}
 
         {/* =====================================================
             CV DOCUMENT
@@ -569,7 +619,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                       {certification.title}
                     </span>
 
-                    {" — "}
+                    {", "}
 
                     {certification.issuer}
 

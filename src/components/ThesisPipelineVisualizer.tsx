@@ -56,7 +56,7 @@ export const ThesisPipelineVisualizer: React.FC<
       key: "sam_seg",
       number: "03",
       title: "SAM 2 / SAM 3",
-      subtitle: "Dual Zero-Shot Segmentation",
+      subtitle: "Dual Fine-Tuned Segmentation",
       icon: Cpu,
       badge: "Step 3: Foundation Models",
       summary:
@@ -821,7 +821,7 @@ export const ThesisPipelineVisualizer: React.FC<
         <div className="p-4 sm:p-6 space-y-6 font-sans">
           <div className="text-xs text-slate-700 leading-relaxed max-w-2xl">
             SAM 2 and SAM 3 process the identical prompt coordinate set (13
-            positive, 7 negative points) in a zero-shot inference pipeline.
+            positive, 7 negative points) in a fine-tuned inference pipeline.
             Below is the comparative mask prediction delineation:
           </div>
 
@@ -939,13 +939,13 @@ export const ThesisPipelineVisualizer: React.FC<
                   <th className="py-2.5 px-3 text-center">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-black/10">
                 <tr className="hover:bg-slate-200/30 transition-colors">
                   <td className="py-3 px-3">
                     <div className="font-semibold text-slate-700">
                       YOLO Only
                     </div>
-                    <div className="text-[10px] text-[#94A3B8]">
+                    <div className="text-[10px] text-slate-600">
                       Baseline localization bounding box detection
                     </div>
                   </td>
@@ -962,15 +962,15 @@ export const ThesisPipelineVisualizer: React.FC<
                   </td>
                 </tr>
 
-                <tr className="hover:bg-emerald-950/20 bg-emerald-950/10 transition-colors border-l-2 border-emerald-500">
+                <tr className="hover:bg-emerald-100 bg-emerald-100 transition-colors border-l-2 border-emerald-500">
                   <td className="py-3 px-3">
                     <div className="font-bold text-emerald-700 flex items-center gap-1.5">
                       <span>YOLO + SAM2 Contour</span>
-                      <span className="px-1.5 py-0.2 text-[9px] rounded bg-emerald-500/20 text-emerald-300">
+                      <span className="px-1.5 py-0.2 text-[9px] rounded bg-emerald-100 text-emerald-800">
                         BEST
                       </span>
                     </div>
-                    <div className="text-[10px] text-emerald-200/80">
+                    <div className="text-[10px] text-emerald-800">
                       SAM 2 adaptive contour prompt methodology
                     </div>
                   </td>
@@ -992,7 +992,7 @@ export const ThesisPipelineVisualizer: React.FC<
                     <div className="font-semibold text-slate-700">
                       YOLO + SAM3 Contour
                     </div>
-                    <div className="text-[10px] text-[#94A3B8]">
+                    <div className="text-[10px] text-slate-600">
                       SAM 3 adaptive contour prompt methodology
                     </div>
                   </td>

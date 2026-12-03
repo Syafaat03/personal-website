@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 import { ExternalLink } from "lucide-react";
+import { ContourMark } from "./ContourMark";
 
 export const ProjectsSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -20,13 +21,15 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="pt-16 md:pt-20 pb-28 md:pb-36 bg-white"
+      className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — asymmetric editorial: big serif heading low-left, intro top-right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
-          <div className="lg:col-span-5 reveal">
-            <span className="text-xs font-semibold text-[#B45309] tracking-wider uppercase font-mono">
+        {/* Section Header — centred: the flagship section gets the centred
+            composition, unlike the asymmetric headers elsewhere (R-05). */}
+        <div className="text-center mb-10 md:mb-14">
+          <div className="reveal reveal--slide">
+            <span className="text-xs font-semibold text-[#7C2D12] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+              <ContourMark className="w-5 h-5" />
               Featured Projects
             </span>
 
@@ -34,7 +37,7 @@ export const ProjectsSection: React.FC = () => {
               Selected Engineering Work
             </h2>
           </div>
-          <p className="lg:col-span-7 text-base sm:text-lg text-slate-600 leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-sans max-w-2xl mx-auto mt-4 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             Applied technical research and engineering projects specializing in
             biomedical computer vision, statistical time-series forecasting,
             healthcare &amp; applied machine learning, and embedded IoT systems.
@@ -68,12 +71,12 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug"
                   title={p1.title}
                 >
                   {p1.title}
                 </h3>
-                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1">
                   {p1.summary}
                 </div>
                 <div className="flex gap-4">
@@ -98,7 +101,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => toggleDetail("p1")}
+                  aria-expanded={expandedId === "p1"} aria-controls="panel-p1" onClick={() => toggleDetail("p1")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-[#B45309] cursor-pointer text-left underline decoration-transparent hover:decoration-[#B45309] transition-colors"
                 >
                   View pipeline details
@@ -156,21 +159,21 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug"
                   title={p2.title}
                 >
                   {p2.title}
                 </h3>
-                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1">
                   {p2.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-amber-700 font-bold">2.45</span>
+                    <span className="text-amber-700 font-bold">5.59</span>
                     <span className="text-slate-500 ml-1">MAE</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-emerald-700 font-bold">13</span>
+                    <span className="text-emerald-700 font-bold">12</span>
                     <span className="text-slate-500 ml-1">Months</span>
                   </span>
                 </div>
@@ -183,7 +186,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => toggleDetail("p2")}
+                  aria-expanded={expandedId === "p2"} aria-controls="panel-p2" onClick={() => toggleDetail("p2")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-amber-700 cursor-pointer text-left underline decoration-transparent hover:decoration-amber-400 transition-colors"
                 >
                   View pipeline details
@@ -193,7 +196,7 @@ export const ProjectsSection: React.FC = () => {
 
             {/* Card 3: Water Level Monitoring System (IoT) */}
             <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "14px", "--reveal-delay": "160ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#E9F1BE] border-b border-black/10 relative flex items-center justify-center">
+              <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -245,12 +248,12 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug"
                   title={p3.title}
                 >
                   {p3.title}
                 </h3>
-                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1">
                   {p3.summary}
                 </div>
                 <div className="flex gap-4">
@@ -279,7 +282,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => toggleDetail("p3")}
+                  aria-expanded={expandedId === "p3"} aria-controls="panel-p3" onClick={() => toggleDetail("p3")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-emerald-700 cursor-pointer text-left underline decoration-transparent hover:decoration-emerald-400 transition-colors"
                 >
                   View pipeline details
@@ -289,7 +292,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Thesis) — spans the full grid row width */}
           {expandedId === "p1" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p1" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -327,17 +330,17 @@ export const ProjectsSection: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   YOLO Detection
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   Prompt Generation
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   SAM 2/3 Segmentation
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F08A2E] shrink-0" />{" "}
                   IoU/Dice Evaluation
@@ -400,7 +403,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Time Series) — spans the full grid row width */}
           {expandedId === "p2" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p2" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -416,7 +419,7 @@ export const ProjectsSection: React.FC = () => {
                 <div className="flex gap-8 shrink-0">
                   <div>
                     <div className="font-mono text-3xl font-bold text-amber-700 leading-none">
-                      2.45
+                      5.59
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
                       Best MAE
@@ -424,7 +427,7 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                   <div>
                     <div className="font-mono text-3xl font-bold text-emerald-700 leading-none">
-                      13
+                      12
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
                       Months Data
@@ -438,17 +441,17 @@ export const ProjectsSection: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   Data Preparation
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   ADF Stationarity Test
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   ARIMA & Holt-Winters Fitting
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />{" "}
                   MAE / RMSE Evaluation
@@ -467,10 +470,10 @@ export const ProjectsSection: React.FC = () => {
                   </div>
                   <div className="text-right shrink-0">
                     <div className="font-mono text-sm font-bold text-[#B45309]">
-                      MAE 2.45
+                      MAE 5.59
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
-                      RMSE 2.45
+                      RMSE 5.80
                     </div>
                   </div>
                 </div>
@@ -481,15 +484,15 @@ export const ProjectsSection: React.FC = () => {
                       Reconnect
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
-                      Holt-Winters lower error
+                      ARIMA lower error
                     </div>
                   </div>
                   <div className="text-right shrink-0">
                     <div className="font-mono text-sm font-bold text-amber-700">
-                      MAE 46.00
+                      MAE 1.71
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
-                      RMSE 64.36
+                      RMSE 1.93
                     </div>
                   </div>
                 </div>
@@ -500,32 +503,46 @@ export const ProjectsSection: React.FC = () => {
                       New_Connections
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
-                      Tied on MAE, ARIMA lower RMSE
+                      Holt-Winters lower error
                     </div>
                   </div>
                   <div className="text-right shrink-0">
                     <div className="font-mono text-sm font-bold text-[#B45309]">
-                      MAE 139.50
+                      MAE 8.91
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
-                      RMSE 187.04
+                      RMSE 9.03
                     </div>
                   </div>
                 </div>
               </div>
 
-              <button
-                onClick={() => setExpandedId(null)}
-                className="mt-8 bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
-              >
-                Close details
-              </button>
+              {p2.link && (
+                <a
+                  href={p2.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 border border-amber-500/20 rounded-lg text-sm font-medium transition-colors mb-6"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Visit Web App
+                </a>
+              )}
+
+              <div className="pt-2">
+                <button
+                  onClick={() => setExpandedId(null)}
+                  className="bg-transparent border-none p-0 text-xs text-slate-600 cursor-pointer underline hover:text-slate-700 transition-colors"
+                >
+                  Close details
+                </button>
+              </div>
             </div>
           )}
 
           {/* Expanded Detail Panel (Water Level Monitoring) — spans the full grid row width */}
           {expandedId === "p3" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p3" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -571,17 +588,17 @@ export const ProjectsSection: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   Ultrasonic Sensing
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   ESP32 Processing
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   Relay/Buzzer Actuation
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />{" "}
                   ThingsBoard Dashboard
@@ -652,7 +669,7 @@ export const ProjectsSection: React.FC = () => {
 
             {/* Card 4: TaskToDo (Web App / Logic & Firebase) */}
             <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "240ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#EDE7F3] border-b border-black/10 relative flex items-center justify-center">
+              <div className="h-32 bg-[#FDEBD7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -684,12 +701,12 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug"
                   title={p4.title}
                 >
                   {p4.title}
                 </h3>
-                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1">
                   {p4.summary}
                 </div>
                 <div className="flex gap-4">
@@ -710,7 +727,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => toggleDetail("p4")}
+                  aria-expanded={expandedId === "p4"} aria-controls="panel-p4" onClick={() => toggleDetail("p4")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-violet-700 cursor-pointer text-left underline decoration-transparent hover:decoration-violet-400 transition-colors"
                 >
                   View pipeline details
@@ -753,12 +770,12 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug"
                   title={p5.title}
                 >
                   {p5.title}
                 </h3>
-                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1">
                   {p5.summary}
                 </div>
                 <div className="flex gap-4">
@@ -787,7 +804,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => toggleDetail("p5")}
+                  aria-expanded={expandedId === "p5"} aria-controls="panel-p5" onClick={() => toggleDetail("p5")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-rose-700 cursor-pointer text-left underline decoration-transparent hover:decoration-rose-400 transition-colors"
                 >
                   View pipeline details
@@ -824,12 +841,12 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug"
                   title={p6.title}
                 >
                   {p6.title}
                 </h3>
-                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1">
                   {p6.summary}
                 </div>
                 <div className="flex gap-4">
@@ -838,7 +855,7 @@ export const ProjectsSection: React.FC = () => {
                     <span className="text-slate-500 ml-1">XGB Acc</span>
                   </span>
                   <span className="font-mono text-xs">
-                    <span className="text-indigo-400 font-bold">.9999</span>
+                    <span className="text-indigo-700 font-bold">.9999</span>
                     <span className="text-slate-500 ml-1">RF AUC</span>
                   </span>
                 </div>
@@ -854,7 +871,7 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => toggleDetail("p6")}
+                  aria-expanded={expandedId === "p6"} aria-controls="panel-p6" onClick={() => toggleDetail("p6")}
                   className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-sky-700 cursor-pointer text-left underline decoration-transparent hover:decoration-sky-400 transition-colors"
                 >
                   View pipeline details
@@ -864,7 +881,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (TaskToDo) — spans the full grid row width */}
           {expandedId === "p4" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p4" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -894,17 +911,17 @@ export const ProjectsSection: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Login & Auth
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Task Dashboard
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Task Checklist
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-violet-600 shrink-0" />{" "}
                   Schedule Import
@@ -940,7 +957,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Cervical Precancer Lesion Classification) — spans the full grid row width */}
           {expandedId === "p5" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p5" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -986,17 +1003,17 @@ export const ProjectsSection: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   RGB → LAB Conversion
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   Luminance Normalization
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   40-Feature Extraction
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />{" "}
                   CatBoost Classification
@@ -1110,7 +1127,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Diabetes Readmission) — spans the full grid row width */}
           {expandedId === "p6" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p6" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1133,7 +1150,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-3xl font-bold text-indigo-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-indigo-700 leading-none">
                       0.9999
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -1148,17 +1165,17 @@ export const ProjectsSection: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   EDA & Imputation
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   SMOTE Balancing
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   GridSearchCV Tuning
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-600 shrink-0" />{" "}
                   Metric Evaluation
@@ -1170,7 +1187,7 @@ export const ProjectsSection: React.FC = () => {
                   <div>
                     <div className="text-sm font-bold text-[#111111]">XGBoost</div>
                     <div className="text-xs text-slate-500 mt-0.5">
-                      200 estimators, depth 6 — best F1 & recall
+                      200 estimators, depth 6, best F1 & recall
                     </div>
                   </div>
                   <div className="text-right shrink-0">
@@ -1189,11 +1206,11 @@ export const ProjectsSection: React.FC = () => {
                       Random Forest
                     </div>
                     <div className="text-xs text-slate-500 mt-0.5">
-                      200 estimators — best AUC, more precision-stable
+                      200 estimators, best AUC, more precision-stable
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono text-sm font-bold text-indigo-400">
+                    <div className="font-mono text-sm font-bold text-indigo-700">
                       Acc 64.1%
                     </div>
                     <div className="font-mono text-[11px] text-slate-500 mt-0.5">
@@ -1214,7 +1231,7 @@ export const ProjectsSection: React.FC = () => {
 
             {/* Card 7: Poultry Disease Classification (CNN × ResNet50) */}
             <div className="reveal card-lift group col-span-1 border border-black/10 rounded-[24px] bg-white overflow-hidden flex flex-col transition-colors duration-200 hover:border-black/20" style={{ "--offset": "0px", "--reveal-delay": "480ms" } as React.CSSProperties}>
-              <div className="h-32 bg-[#E9F1BE] border-b border-black/10 relative flex items-center justify-center">
+              <div className="h-32 bg-[#DCEAF7] border-b border-black/10 relative flex items-center justify-center">
                 <svg
                   viewBox="0 0 200 140"
                   xmlns="http://www.w3.org/2000/svg"
@@ -1239,17 +1256,17 @@ export const ProjectsSection: React.FC = () => {
               </div>
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <h3
-                  className="font-bold text-base text-[#111111] leading-snug line-clamp-2"
+                  className="font-bold text-base text-[#111111] leading-snug"
                   title={p7.title}
                 >
                   {p7.title}
                 </h3>
-                <div className="text-xs text-slate-600 flex-1 line-clamp-3">
+                <div className="text-xs text-slate-600 flex-1">
                   {p7.summary}
                 </div>
                 <div className="flex gap-4">
                   <span className="font-mono text-xs">
-                    <span className="text-lime-400 font-bold">90.09%</span>
+                    <span className="text-lime-700 font-bold">90.09%</span>
                     <span className="text-slate-500 ml-1">CNN Acc</span>
                   </span>
                   <span className="font-mono text-xs">
@@ -1269,8 +1286,8 @@ export const ProjectsSection: React.FC = () => {
                   </span>
                 </div>
                 <button
-                  onClick={() => toggleDetail("p7")}
-                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-lime-400 cursor-pointer text-left underline decoration-transparent hover:decoration-lime-400 transition-colors"
+                  aria-expanded={expandedId === "p7"} aria-controls="panel-p7" onClick={() => toggleDetail("p7")}
+                  className="mt-1 bg-transparent border-none p-0 text-xs font-medium text-lime-700 cursor-pointer text-left underline decoration-transparent hover:decoration-lime-700 transition-colors"
                 >
                   View pipeline details
                 </button>
@@ -1279,7 +1296,7 @@ export const ProjectsSection: React.FC = () => {
 
           {/* Expanded Detail Panel (Poultry Disease Classification) — spans the full grid row width */}
           {expandedId === "p7" && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
+            <div id="panel-p7" role="region" aria-label="Project details" className="col-span-1 md:col-span-2 lg:col-span-3 border border-black/10 rounded-xl bg-white p-6 sm:p-8 animate-in fade-in slide-in-from-top-4 duration-300">
               <div className="flex justify-between items-start gap-6 mb-8 flex-wrap">
                 <div className="max-w-2xl">
                   <h4 className="font-bold text-lg text-[#111111] mb-2">
@@ -1294,7 +1311,7 @@ export const ProjectsSection: React.FC = () => {
                 </div>
                 <div className="flex gap-8 shrink-0">
                   <div>
-                    <div className="font-mono text-3xl font-bold text-lime-400 leading-none">
+                    <div className="font-mono text-3xl font-bold text-lime-700 leading-none">
                       90.09%
                     </div>
                     <div className="text-xs font-mono text-slate-500 mt-2 uppercase tracking-wider">
@@ -1317,17 +1334,17 @@ export const ProjectsSection: React.FC = () => {
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   Resize & Normalize
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   80/10/10 Split
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   CNN / ResNet50 Training
                 </div>
-                <span className="text-slate-600">—</span>
+                <span aria-hidden="true" className="text-slate-400">›</span>
                 <div className="flex items-center gap-2 text-slate-700 px-3 py-1.5 border border-black/10 rounded-full bg-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-lime-400 shrink-0" />{" "}
                   Confusion Matrix Analysis
@@ -1339,11 +1356,11 @@ export const ProjectsSection: React.FC = () => {
                   <div className="text-xs font-bold text-[#111111]">CNN</div>
                   <div className="h-2 bg-black/10 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-lime-400 rounded-full shadow-[0_0_10px_rgba(163,230,53,0.3)]"
+                      className="h-full bg-lime-400 rounded-full"
                       style={{ width: "90.09%" }}
                     />
                   </div>
-                  <div className="font-mono text-xs font-bold text-lime-400 text-right">
+                  <div className="font-mono text-xs font-bold text-lime-700 text-right">
                     90.09%
                   </div>
                 </div>
