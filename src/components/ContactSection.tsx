@@ -38,7 +38,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="hero-gradient py-16 md:py-32 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
+      className="hero-gradient pt-24 pb-16 md:pt-32 md:pb-32 bg-gradient-to-br from-[#FDE8D3] via-[#FDEBD7] to-[#F9B87A]"
     >
       <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24 text-center">
         {/* Section Header */}

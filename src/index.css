@@ -173,6 +173,31 @@ html {
   transform: translateX(0);
 }
 
+/* Game page transition: each menu click opens a NEW PAGE, not a scroll.
+   The old page fades/slides out while the gear spins (App.tsx waits
+   ~340ms), then the new page enters with a fade + rise + slight scale.
+   .motion-paused and prefers-reduced-motion below make both instant. */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.page-view {
+  animation: page-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-view.page-leaving {
+  animation: none;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.995);
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+.motion-paused .page-view,
+.motion-paused .page-view.page-leaving {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* GameMenu gear: rotates on click, then the page follows (App.tsx
    "Pause motion" control and prefers-reduced-motion stop it). */
 .game-gear {
@@ -291,6 +316,13 @@ html {
   }
   .game-tap-spin {
     animation: none !important;
+  }
+  .page-view,
+  .page-view.page-leaving {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

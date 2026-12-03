@@ -4,10 +4,10 @@ import { useEffect } from "react";
  * Scroll-reveal: adds `.is-visible` to every `.reveal` element as it
  * enters the viewport. Elements already visible on load reveal at once.
  * Falls back to showing everything if IntersectionObserver is unavailable.
- * Runs once on mount, sections are all rendered by then; the expandable
- * project panels keep their own `animate-in` classes instead.
+ * Re-runs when `dep` changes, because each game page mounts fresh
+ * .reveal elements that a mount-once hook would never see.
  */
-export function useScrollReveal() {
+export function useScrollReveal(dep?: unknown) {
   useEffect(() => {
     const els = Array.from(
       document.querySelectorAll<HTMLElement>(".reveal")
@@ -32,5 +32,6 @@ export function useScrollReveal() {
 
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dep]);
 }

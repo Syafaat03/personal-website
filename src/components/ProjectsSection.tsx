@@ -49,7 +49,7 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="pt-12 md:pt-20 pb-16 md:pb-32 bg-white"
+      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-white"
     >
       <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Section Header, centred: the flagship section gets the centred

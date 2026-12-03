@@ -8,12 +8,19 @@ import {
   Mail,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import { PAGE_LABELS, type PageId } from "../pages";
 
 interface NavbarProps {
   onOpenResume: () => void;
+  currentPage: PageId;
+  onNavigate: (page: PageId) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenResume,
+  currentPage,
+  onNavigate,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -25,43 +32,48 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: "About", href: "#about" },
-    { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
-    { label: "Experience", href: "#experience" },
-    { label: "Education", href: "#education" },
-    { label: "Contact", href: "#contact" },
+  // Desktop header carries NO section links: the full-height left game
+  // panel is the site's navigation. The mobile dropdown below keeps the
+  // same pages, because the bottom arc bar is small and the dropdown is
+  // the readable fallback.
+  const navLinks: { label: string; page: PageId }[] = [
+    { label: PAGE_LABELS.about, page: "about" },
+    { label: PAGE_LABELS.projects, page: "projects" },
+    { label: PAGE_LABELS.skills, page: "skills" },
+    { label: PAGE_LABELS.experience, page: "experience" },
+    { label: PAGE_LABELS.education, page: "education" },
+    { label: PAGE_LABELS.contact, page: "contact" },
   ];
 
-  const scrollTo = (href: string) => {
+  const goTo = (page: PageId) => {
     setMobileMenuOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    onNavigate(page);
   };
 
   return (
     <header
       id="main-nav"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
+      className={`fixed top-0 left-0 lg:left-60 right-0 z-40 transition-all duration-200 ${
         isScrolled
           ? "bg-white/95 backdrop-blur-md border-b border-black/10 py-3"
-          : "bg-transparent py-5"
+          : /* Mobile Home is a full-screen photo, so the header needs a
+              light bar over it to stay readable; on desktop it stays
+              transparent over the light hero. */
+            "bg-white/85 backdrop-blur-md lg:bg-transparent py-5"
       }`}
     >
       <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
         <div className="flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo: goes to the Home page. */}
           <a
-            href="#hero"
+            href="#/home"
             onClick={(e) => {
               e.preventDefault();
-              scrollTo("#hero");
+              goTo("home");
             }}
             className="flex items-center gap-2 group cursor-pointer"
             id="nav-logo"
+            aria-current={currentPage === "home" ? "page" : undefined}
           >
             <div className="w-8 h-8 rounded-lg bg-black/10 flex items-center justify-center text-[#7C2D12] font-bold text-sm transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
               S
@@ -71,22 +83,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-xs font-sans font-semibold text-slate-600 ">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo(link.href);
-                }}
-                className="nav-link hover:text-[#111111] transition-colors py-1 cursor-pointer"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          {/* No desktop section links here: the left game panel is the
+              navigation on desktop. Only logo, social links, and CV. */}
 
           {/* Desktop Actions */}
           <div className="hidden sm:flex items-center gap-3">
@@ -152,12 +150,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           <div id="mobile-menu" className="md:hidden mt-3 p-4 rounded-xl bg-white shadow-2xl flex flex-col gap-3 font-sans text-sm text-slate-700">
             {navLinks.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
+                key={link.page}
+                href={`#/${link.page}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollTo(link.href);
+                  goTo(link.page);
                 }}
+                aria-current={currentPage === link.page ? "page" : undefined}
                 className="py-1.5 px-2 rounded hover:bg-black/10 hover:text-[#111111] transition-colors"
               >
                 {link.label}

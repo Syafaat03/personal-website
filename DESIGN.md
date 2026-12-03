@@ -104,3 +104,25 @@ in a Canva editorial pastel style, dial **ENERGY 2 / RHYTHM 3 / MOTION 2**.
   bar on mobile, because a fixed bar must not hide anything.
 - No game content was added (no levels, gems, gacha, missions, or shop),
   because the reference's game systems are not this site's content.
+
+## True page navigation (user request, 3 Dec 2026)
+- Each menu click opens a NEW PAGE (Home, About, Projects, Skills,
+  Experience, Education, Contact), because the user said scrolling down
+  the same page felt boring and not like a game; only the selected page
+  is rendered, with a fade/slide/scale transition after the gear spin.
+- Hash routing (#/about, ...) with legacy #about mapping, because deep
+  links, refresh, and the browser back button must land on the right page.
+- The desktop menu is a full-height left panel (w-60), because the user
+  wanted the menu to be a real panel he uses, not a small floating arc;
+  the top header's section links were removed for the same reason, and
+  the content and header shift right by the panel width on lg screens.
+- Menu buttons are bigger (56px desktop circles, 48px mobile, 64px Home),
+  because the user asked for them to be bigger and easier to hit.
+- Mobile hero is raised (less top padding, tighter banner, smaller photo),
+  because the user said the mobile view sat too low with empty space above.
+- The mobile arc curve is lifted more (Home -20px), because the menu
+  should sit higher on the phone screen too.
+- Page changes focus the new page and scroll to top, because a new screen
+  must announce itself to keyboard and screen-reader users.
+- Pause motion / prefers-reduced-motion makes page swaps instant with no
+  gear spin, because motion that cannot be stopped is unfinished (R-39).
