@@ -19,11 +19,11 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * (3 Dec 2026: the user asked for a 3D version of his antique brass
  * compass photo to replace the spinning armillary sphere, like the
  * gear before it). The brass CASE stays STATIC, tilted slightly
- * (diagonal offset + -10deg); only the NEEDLE inside turns, slowly
- * at 120s per turn — felt but not distracting ("harus terasa tapi
- * tidak mengganggu dan dapat dinikmati"), like a real compass — with
- * the menu buttons FIXED in place, orbiting right on the compass's
- * outer edge. Buttons never move (the user decided this 3 Dec 2026:
+ * (diagonal offset + -10deg); only the ROSE + NEEDLE inside turn,
+ * slowly at 120s per turn — felt but not distracting ("harus
+ * terasa tapi tidak mengganggu dan dapat dinikmati"), like a real
+ * compass — with the menu buttons FIXED in place, orbiting right
+ * on the compass's outer edge. Buttons never move (the user decided this 3 Dec 2026:
  * moving buttons are hard to chase and click). The active button is
  * highlighted (champagne-gold ring + obsidian fill) and its label
  * sits anchored to the button itself. If compass-3d.jpg has not
@@ -39,8 +39,8 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * the content offset narrowed with it, so the outermost curve
  * sits 32-48px clear of the first letter of the name instead of
  * crowding it. Buttons sit at fixed screen angles; the compass
- * case stays still behind them and only its needle turns. The
- * compass is a soft disc (circular mask + radial edge fade), a
+ * case stays still behind them and only its rose + needle turn.
+ * The compass is a soft disc (circular mask + radial edge fade), a
  * subtle accent that never competes with the main content. There is NO divider line between the
  * compass and the page: the disc sinks into the dark space, and
  * the page has no frame around it (App.tsx dropped the
@@ -121,11 +121,11 @@ export const GameMenu: React.FC<GameMenuProps> = ({
       armillary sphere is the centrepiece instead). */
   const [compassOk, setCompassOk] = useState(true);
 
-  /** 3D needle image present? True until its img onError fires
-      (the user uploads compass-needle-3d.png himself; until then
-      the needle layer is simply hidden and the static compass
+  /** 3D inner layer present? True until its img onError fires
+      (the user uploads compass-inner-3d.png himself; until then
+      the layer is simply hidden and the plain-dial compass
       shows on its own). */
-  const [needleOk, setNeedleOk] = useState(true);
+  const [innerOk, setInnerOk] = useState(true);
 
   const goTo = (id: PageId) => {
     setTappedId(id);
@@ -181,42 +181,56 @@ export const GameMenu: React.FC<GameMenuProps> = ({
             only the NEEDLE inside turns, slowly at 120s per turn
             (needle-spin in index.css; felt but not distracting,
             per the user's "harus terasa tapi tidak mengganggu
-            dan dapat dinikmati"). The needle is a REAL 3D IMAGE
-            (compass-needle-3d.png, 1920x1280 transparent PNG:
-            a 3D-rendered black needle with metallic highlights
-            and a brass centre pin, background already removed),
-            layered on top of the static photo and turning with
-            it — NOT a flat SVG drawing (the user: "ga 3d dong").
-            The needle layer is centred on the disc and sized to
-            52% of the compass width, so the needle itself spans
-            about 49% of the disc, like the needle in the
-            original photo; its brass pin sits exactly on the
-            photo's own centre pin (measured: the pin is at the
-            image centre, offset under 0.3%), and a subtle CSS
-            drop-shadow grounds the needle on the dial. The photo
-            itself is the NEW no-needle render
-            (compass-3d-no-needle.jpg uploaded by the user as
-            compass-3d.jpg): dial + rose + brass case, no black
-            needle, only the centre brass pin — so the 3D needle
-            sits exactly on the pin and nothing is doubled. The
-            photo is square on a dark background, so it sits
-            inside a circular mask (rounded-full + overflow-hidden)
-            with a soft radial edge fade, and the disc reads as a
+            dan dapat dinikmati"). The rotating part is the
+            multi-pointed STAR ROSE plus the needle, together in
+            ONE 3D image layer (compass-inner-3d.png, 1600x1600
+            transparent PNG: a 3D eight-pointed star rose with
+            metallic highlights, the 3D-rendered black needle
+            lying diagonally across it, and a brass centre pin —
+            background already removed), layered on top of the
+            static photo at exactly the same size and position
+            and turning with it — NOT a flat SVG drawing (the
+            user: "ga 3d dong"). The inner PNG is the same size
+            as the case image, so it overlays exactly: the rose
+            points reach the degree ring, the needle sits
+            diagonally across it, and the brass pin sits exactly
+            on the photo's own centre pin. A subtle CSS
+            drop-shadow grounds the rose and needle on the dial.
+            The photo itself is the NEW plain-dial render
+            (compass-3d-no-rose.jpg uploaded by the user as
+            compass-3d.jpg): brass case, plain dial with only
+            the degree ring and the centre brass pin — no rose,
+            no needle — so nothing is doubled. The photo is
+            square on a dark background, so it sits inside a
+            circular mask (rounded-full + overflow-hidden) with
+            a soft radial edge fade, and the disc reads as a
             real brass object, not a pasted square. The menu
             buttons below stay FIXED on the disc's outer edge and
             never move. The warm glows above stay outside the
             disc (a radial glow is rotation-invariant and must
-            not spin with the needle).
+            not spin with the inner layer).
+            PIVOT (measured, not guessed): the rose is a
+            symmetric 8-pointed star, so its centre is its
+            alpha-bbox centre — (800, 776) in the 1600px frame,
+            i.e. 48.5% down the frame, not 50%: the dial centre
+            sits slightly above the image centre. The rotating
+            layer therefore uses transform-origin "50% 48.5%",
+            so the rose turns around its own centre instead of
+            wobbling around the image centre (verified by
+            compositing the two images: the rose reaches the
+            degree ring symmetrically on all four sides).
             FALLBACKS: the user uploads both images himself to
             public/images/ (binaries cannot be pushed by snapshot)
-            — compass-3d.jpg and compass-needle-3d.png. Until the
+            — compass-3d.jpg and compass-inner-3d.png. Until the
             compass exists, the img's onError flips to the SVG
             armillary sphere (ArmillarySphere.tsx, idPrefix "menu")
-            and the site never shows a broken image; the needle
+            and the site never shows a broken image; the inner
             layer only renders with the photo, never over the
-            fallback sphere. Until the needle exists, its img's
-            onError hides just the needle layer and the static
-            compass shows on its own.
+            fallback sphere. Until the inner PNG exists, its img's
+            onError hides just that layer and the plain-dial
+            compass shows on its own (it still looks fine).
+            The intermediate compass-rose-3d.png and
+            compass-needle-3d.png are NOT used on the site.
             TILTED PLACEMENT (3 Dec 2026 · user: "buat dia agak
             miring gitu penempatannya"): the whole disc wrapper is
             shifted slightly diagonally (up-right) and rotated -10deg
@@ -250,29 +264,31 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                   className="h-full w-full object-cover"
                 />
               </div>
-              {/* THE NEEDLE: a REAL 3D image (compass-needle-3d.png,
-                  transparent PNG), turning slowly (120s/turn)
-                  around the exact centre of the static disc. The
-                  layer is centred on the disc and sized to 52%
-                  of the compass width; the needle's brass pin
-                  sits exactly on the photo's own centre pin. A
-                  subtle drop-shadow grounds the needle on the
-                  dial. If the PNG has not been uploaded yet,
-                  onError hides just this layer and the static
-                  compass shows on its own. */}
-              {needleOk && (
+              {/* THE INNER LAYER: the 3D star rose + needle in ONE
+                  transparent PNG (compass-inner-3d.png, 1600x1600
+                  — the same size as the case image, so it overlays
+                  exactly), turning slowly (120s/turn) around the
+                  rose's own centre (transform-origin 50% 48.5%:
+                  the dial centre sits slightly above the image
+                  centre, measured from the rose's alpha bbox).
+                  A subtle drop-shadow grounds the rose and needle
+                  on the dial. If the PNG has not been uploaded
+                  yet, onError hides just this layer and the
+                  plain-dial compass shows on its own. */}
+              {innerOk && (
                 <div
                   aria-hidden="true"
-                  className="needle-spin absolute inset-0 flex items-center justify-center"
+                  className="needle-spin absolute inset-0"
+                  style={{ transformOrigin: "50% 48.5%" }}
                 >
                   <img
-                    src="/images/compass-needle-3d.png"
+                    src="/images/compass-inner-3d.png"
                     alt=""
                     draggable={false}
-                    onError={() => setNeedleOk(false)}
-                    className="w-[52%]"
+                    onError={() => setInnerOk(false)}
+                    className="h-full w-full object-cover"
                     style={{
-                      filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.5))",
+                      filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.55))",
                     }}
                   />
                 </div>

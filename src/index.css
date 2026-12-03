@@ -341,14 +341,17 @@ html {
 
 /* 3D brass compass centrepiece (3 Dec 2026 · replaces the armillary
    sphere in the orbit menu, like the gear before it): the brass
-   CASE stays static and only the NEEDLE inside turns (correction
-   3 Dec 2026, user: "bukan berputar gitu, tapi isi kompasnya
-   yang muter" — not the whole compass turning, the inside of the
-   compass turns, like a real compass), while the menu buttons
-   stay fixed. The needle is a real 3D image (compass-needle-3d.png)
-   layered over the static photo — not a flat SVG drawing (user:
+   CASE stays static and only the ROSE + NEEDLE inside turn
+   (correction 3 Dec 2026, user: "bukan berputar gitu, tapi isi
+   kompasnya yang muter" — not the whole compass turning, the
+   inside of the compass turns, like a real compass), while the
+   menu buttons stay fixed. The rotating part is one 3D image
+   layer (compass-inner-3d.png: star rose + needle, transparent
+   PNG) over the static photo — not a flat SVG drawing (user:
    "ga 3d dong") — and this needle-spin animation is what turns
-   that image layer, around the exact centre of the disc.
+   that image layer, around the rose's own centre (the layer sets
+   transform-origin 50% 48.5% in GameMenu.tsx, because the dial
+   centre sits slightly above the image centre).
    SPEED (3 Dec 2026, user: "harus terasa tapi tidak mengganggu
    dan dapat dinikmati" — felt but not distracting, enjoyable):
    120s per turn — a calm, clearly perceptible drift, slow and
