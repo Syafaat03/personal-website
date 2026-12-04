@@ -124,7 +124,26 @@ import { PageShell } from "./PageShell";
    Back scrolls to the header top (not the panel top as in
    round 29) so the returned header is actually in view; the
    open scroll is unchanged (detail scroll-mt-32, measured
-   post-hide). Mobile overlay untouched. */
+   post-hide). Mobile overlay untouched.
+
+   ROUND 32 (5 Dec 2026) — DETAIL FITS ONE SCREEN (lg+ only).
+   BASELINE measured in a real browser on the 4a7d2f31 code:
+   the LIST already fits at every viewport (900=900, 907=907,
+   1080=1080 — all 8 cards + header + footer visible), so the
+   list is NOT re-compacted. The THESIS detail also fits
+   (900=900, top 165 bottom 702). Only the DIGITANAH detail
+   overflows: scrollHeight 932 vs 900 (32px over) and 932 vs
+   907 (25px over); detail top 133 / bottom 815 at 900px, top
+   140 / bottom 822 at 907px. It is the tallest detail (long
+   Approach text + a Visit link the thesis lacks: mt-8 + 44px
+   button). Compaction is detail-INTERNAL only, lg+ only, no
+   text cut, no wording/data change, body text stays 14px:
+   detail padding sm:p-6 to lg:p-4 (-16), title mt-2 to
+   lg:mt-1 (-4), divider my-5 to lg:my-4 (-8), slot padding
+   p-5 to lg:p-4 (-8), Technologies mt-6 to lg:mt-5 (-4),
+   metrics mt-6 to lg:mt-5 (-4), Visit mt-8 to lg:mt-6 (-8)
+   = -52px, so DigiTanah lands at about 880px at a 900px
+   viewport (about 20px spare). Mobile overlay untouched. */
 
 type TypeIcon = React.ComponentType<{ className?: string }>;
 
@@ -163,7 +182,7 @@ const ProjectDetailView: React.FC<{
     role="region"
     aria-label={`${project.title} details`}
     tabIndex={-1}
-    className="scroll-mt-32 rounded-md border border-white/10 bg-black/15 p-5 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] focus-visible:outline-none sm:p-6"
+    className="scroll-mt-32 rounded-md border border-white/10 bg-black/15 p-5 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] focus-visible:outline-none sm:p-6 lg:p-4"
   >
     <button
       type="button"
@@ -174,7 +193,7 @@ const ProjectDetailView: React.FC<{
       Back to projects
     </button>
 
-    <div className="mt-2 flex flex-wrap items-start justify-between gap-3">
+    <div className="mt-2 flex flex-wrap items-start justify-between gap-3 lg:mt-1">
       <div className="min-w-0">
         {/* ROUND 28 (fix 7): serif title like the other pages,
             normal case, ±22px, leading-snug — was bold sans in
@@ -189,7 +208,7 @@ const ProjectDetailView: React.FC<{
       </span>
     </div>
 
-    <div className="hud-divider my-5" />
+    <div className="hud-divider my-5 lg:my-4" />
 
     {/* Three big slots — Problem / Approach / Result,
         each rendered VERBATIM from the data fields. */}
@@ -203,7 +222,7 @@ const ProjectDetailView: React.FC<{
       ).map(([label, text]) => (
         <div
           key={label}
-          className="rounded-md border border-white/10 bg-black/15 p-5"
+          className="rounded-md border border-white/10 bg-black/15 p-5 lg:p-4"
         >
           <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72]">
             {label}
@@ -219,7 +238,7 @@ const ProjectDetailView: React.FC<{
         string from the data (generic Wrench icon; the
         SLOT is the icon treatment, the label is the real
         technology name). */}
-    <h4 className="mb-3 mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72]">
+    <h4 className="mb-3 mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72] lg:mt-5">
       Technologies
     </h4>
     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -236,7 +255,7 @@ const ProjectDetailView: React.FC<{
 
     {/* Key metrics — compact stat row, real data. */}
     {project.keyMetrics && project.keyMetrics.length > 0 && (
-      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4 lg:mt-5">
         {project.keyMetrics.map((metric) => (
           <div key={metric.label}>
             <div className="font-mono text-2xl font-bold leading-none text-[#B59E72]">
@@ -255,7 +274,7 @@ const ProjectDetailView: React.FC<{
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B59E72]/20 bg-[#B59E72]/10 px-4 py-2 text-sm font-medium text-[#B59E72] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72]"
+        className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B59E72]/20 bg-[#B59E72]/10 px-4 py-2 text-sm font-medium text-[#B59E72] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] lg:mt-6"
       >
         <ExternalLink className="h-4 w-4" aria-hidden="true" />
         Visit Web App
