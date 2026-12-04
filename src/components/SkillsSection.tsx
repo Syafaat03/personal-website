@@ -219,8 +219,8 @@ const tierFor = (skill: string, skillIdx: number): Rarity =>
 /* SHORT TAB LABELS (round 18, 4 Dec 2026 · user: "Tab pecah jadi
    dua baris" — after the panel narrowed to 1120px, "Web &
    Software" and "Professional Skills" dropped to a second row).
-   Short labels + tracking-[0.12em] px-3.5 so all 5 tabs fit ONE
-   row inside the 1070px panel. The LONG category name stays in
+   Short labels + tracking-[0.12em] px-3 so all 5 tabs fit ONE
+   row inside the panel. The LONG category name stays in
    each tab's aria-label for screen readers. */
 const TAB_SHORT: Record<string, string> = {
   "AI & Computer Vision": "AI & Vision",
@@ -230,25 +230,15 @@ const TAB_SHORT: Record<string, string> = {
   "Professional Skills": "Professional",
 };
 
-/* ROUND 21 — PageShell (4 Dec 2026): the standalone page renders
-   inside the shared <PageShell> (max-w 1280px, centred in the
-   content area); the embedded About-tab branch renders in a plain
-   w-full div so the wrapper is not doubled (AboutSection's
-   PageShell already wraps it). Defined at module level so the
-   element type is stable across renders. */
-const SkillsShell: React.FC<{
-  embedded: boolean;
-  children: React.ReactNode;
-}> = ({ embedded, children }) =>
-  embedded ? (
-    <div className="w-full">{children}</div>
-  ) : (
-    <PageShell>{children}</PageShell>
-  );
-
-export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
-  embedded = false,
-}) => {
+/* ROUND 23 (4 Dec 2026): every size in this file ×0.9 (real sizes,
+   never CSS zoom) — the page only looked right at 90% browser
+   zoom. Slots 132px → 120px, tabs 44px → 40px min-height, title
+   30/36px → 27/32px, and so on (see the class names). The
+   component is STANDALONE-ONLY: the `embedded` prop and the
+   SkillsShell helper are GONE (round 23) — About no longer
+   renders SkillsSection as a tab, so the page always renders
+   inside the shared <PageShell> (max-w 1360px, left-aligned). */
+export const SkillsSection: React.FC = () => {
   const { skills } = portfolioData;
   const [activeCat, setActiveCat] = useState(0);
   const active = skills[activeCat];
@@ -274,51 +264,42 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
   return (
     <section
       id="skills"
-      className={
-        embedded
-          ? "pb-6"
-          : "pt-[88px] md:pt-[96px] pb-6"
-      }
+      className="pt-[88px] md:pt-[96px] pb-6"
     >
       {/* ROUND 21 (4 Dec 2026 · user: one shared PageShell for ALL
           pages — the 1026px left-aligned column left ±570px empty
-          on the right of a 1920 screen): the standalone branch
-          renders inside <PageShell> (max-w 1280px, centred in the
-          content area); the embedded branch renders in a plain
-          w-full div (AboutSection's PageShell provides the
-          wrapper) — no double PageShell, no double padding. The
-          old max-w-[1026px] wrapper is GONE in both branches.
-          The slot grid now gets 8 columns per row at 1280px
-          (repeat(auto-fill, 132px), no grid change needed). */}
-      <SkillsShell embedded={embedded}>
+          on the right of a 1920 screen): the page renders inside
+          <PageShell> (max-w 1360px, left-aligned). The old
+          max-w-[1026px] wrapper is GONE. The slot grid now gets
+          10 columns per row at 1360px (repeat(auto-fill,
+          minmax(120px, 1fr)), round 23) — 13 skills = 10 + 3. */}
+      <PageShell>
         {/* Section Header — ROUND 13/14 (slim heading + one-line
-            intro, hidden when embedded as an About tab). ROUND 15
-            adds the ornamental title divider above it (shared
-            game-UI element: hairline — ✦ — hairline). */}
-        {!embedded && (
-          <div className="mb-5">
-            <div className="reveal reveal--slide">
-              {/* Ornamental title divider */}
-              <div className="flex items-center gap-3 max-w-2xl" aria-hidden="true">
-                <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
-                <span className="text-[#B59E72] text-xs leading-none">✦</span>
-                <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
-              </div>
-
-              <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3">
-                <ContourMark className="w-5 h-5" />
-                Expertise
-              </span>
-
-              <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
-                Skills &amp; Competencies
-              </h2>
+            intro). ROUND 15 adds the ornamental title divider
+            above it (shared game-UI element: hairline — ✦ —
+            hairline). */}
+        <div className="mb-4">
+          <div className="reveal reveal--slide">
+            {/* Ornamental title divider */}
+            <div className="flex items-center gap-3 max-w-2xl" aria-hidden="true">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
+              <span className="text-[#B59E72] text-xs leading-none">✦</span>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
             </div>
-            <p className="text-sm text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-              AI, data, computer systems, software, and collaborative problem-solving.
-            </p>
+
+            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3">
+              <ContourMark className="w-5 h-5" />
+              Expertise
+            </span>
+
+            <h2 className="text-[27px] sm:text-[32px] font-semibold text-[#F2EBDD] tracking-tight mt-2">
+              Skills &amp; Competencies
+            </h2>
           </div>
-        )}
+          <p className="text-[13px] text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+            AI, data, computer systems, software, and collaborative problem-solving.
+          </p>
+        </div>
 
         {/* INVENTORY PANEL (round 15, 4 Dec 2026 · user: Skills =
             game Inventory — slot grid per skill, category tabs,
@@ -339,16 +320,17 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
             max-w-[1026px] container (round 19), LEFT-ALIGNED at the
             same x as the section header. ROUND 21: that container is
             GONE — the panel now fills the shared PageShell column
-            (max-w 1280px, centred in the content area). The slot
-            grid uses square 132px slots on repeat(auto-fill, 132px)
-            — 8 per row at 1280px — so the second row no longer
-            leaves a big empty space.
+            (max-w 1360px, left-aligned). ROUND 23: all sizes ×0.9 —
+            the slot grid uses square 120px slots on
+            repeat(auto-fill, minmax(120px, 1fr)) — 10 per row at
+            1360px — so the second row no longer leaves a big empty
+            space.
             The 5 category tabs fit ONE row inside the panel
             (round 18 short labels, see TAB_SHORT above) — they
             never overflow the panel or stretch it wider.
             Theme: the new game-UI theme (brown-black + gold,
             serif titles, sans body); compass + GameMenu untouched. */}
-        <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-4 py-4 sm:px-5">
+        <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-3.5 py-3.5 sm:px-4">
           {/* Ornamental corners */}
           <span aria-hidden="true" className="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2 border-[#B59E72] rounded-tl-lg" />
           <span aria-hidden="true" className="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2 border-[#B59E72] rounded-tr-lg" />
@@ -357,9 +339,9 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
 
           {/* Panel header — the screen label, like the reference
               strip's "✦ INVENTORY ✦" divider */}
-          <div className="flex items-center gap-3 mb-4" aria-hidden="true">
+          <div className="flex items-center gap-3 mb-3.5" aria-hidden="true">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/60" />
-            <span className="font-display text-xs sm:text-sm font-bold tracking-[0.3em] text-[#B59E72] whitespace-nowrap">
+            <span className="font-display text-[11px] sm:text-[13px] font-bold tracking-[0.3em] text-[#B59E72] whitespace-nowrap">
               ✦&nbsp; INVENTORY &nbsp;✦
             </span>
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#B59E72]/60" />
@@ -367,7 +349,7 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
 
           {/* Category tabs — one per skill category (inventory tabs) */}
           <div
-            className="flex flex-wrap gap-2 mb-4"
+            className="flex flex-wrap gap-2 mb-3.5"
             role="tablist"
             aria-label="Skill categories"
           >
@@ -386,16 +368,16 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
                     setActiveCat(idx);
                     setSelectedIdx(0);
                   }}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-md font-display text-xs font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
+                  className={`min-h-[40px] px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
                     isActive
                       ? "bg-[#B59E72] text-[#1a1510] border border-[#B59E72]"
                       : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5 hover:border-[#B59E72]/60"
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5" />
                   {(TAB_SHORT[category.title] ?? category.title).toUpperCase()}
                   <span
-                    className={`text-[11px] font-sans font-semibold ${
+                    className={`text-[10px] font-sans font-semibold ${
                       isActive ? "text-[#1a1510]/70" : "text-[#B59E72]"
                     }`}
                   >
@@ -410,20 +392,20 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
               ROUND 16: the grid is NOT centred anymore (the old
               max-w-[1120px] mx-auto pushed it right of the tabs) —
               it spans the panel's full width, so its left edge
-              coincides with the tab row's left edge. ROUND 17
-              (user's exact spec): repeat(auto-fill, 132px),
-              justify-start — SQUARE 132px slots, 8 per row at
-              1280px (8×132 + 7×10 gap = 1126px + panel padding),
-              so the second row no longer leaves a big empty space. On mobile the tracks switch to
-              minmax(88px, 1fr) — one responsive class, no extra
-              media queries — giving 3–4 full columns; the slots
-              are w-full there (sm:w-[132px] from sm up). Slot:
-              real icon (brand logo in its official colour, or a
-              lucide icon in the tier colour) + skill name below
-              (max 2 lines). Border colour = rarity tier by skill
-              type. */}
+              coincides with the tab row's left edge. ROUND 23
+              (user's spec): repeat(auto-fill, minmax(120px, 1fr)),
+              justify-start — SQUARE 120px slots, 10 per row at
+              1360px (10×120 + 9×10 gap = 1290px + panel padding),
+              so the second row no longer leaves a big empty space.
+              On mobile the tracks switch to minmax(80px, 1fr) —
+              one responsive class, no extra media queries — giving
+              3 full columns; the slots are w-full there
+              (sm:w-[120px] from sm up). Slot: real icon (brand
+              logo in its official colour, or a lucide icon in the
+              tier colour) + skill name below (max 2 lines). Border
+              colour = rarity tier by skill type. */}
           <div
-            className="grid gap-2.5 justify-start grid-cols-[repeat(auto-fill,minmax(88px,1fr))] sm:grid-cols-[repeat(auto-fill,132px)]"
+            className="grid gap-2.5 justify-start grid-cols-[repeat(auto-fill,minmax(80px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))]"
           >
             {active.skills.map((skill, skillIdx) => {
               const rarity = tierFor(skill, skillIdx);
@@ -442,7 +424,7 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
                   onMouseEnter={() => setSelectedIdx(skillIdx)}
                   onFocus={() => setSelectedIdx(skillIdx)}
                   onClick={() => setSelectedIdx(skillIdx)}
-                  className={`relative aspect-square w-full sm:w-[132px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 px-2 py-2 cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
+                  className={`relative aspect-square w-full sm:w-[120px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 px-2 py-[7px] cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
                     isSelected
                       ? "shadow-[0_0_18px_rgba(181,158,114,0.45)] -translate-y-0.5"
                       : ""
@@ -460,10 +442,10 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
                       lucide icon (tier colour). No letter glyphs. */}
                   <Icon
                     aria-hidden="true"
-                    className={`w-7 h-7 ${style.glyph}`}
+                    className={`w-6 h-6 ${style.glyph}`}
                   />
 
-                  <span className="text-[11px] leading-tight font-medium font-sans text-[#F2EBDD] text-center line-clamp-2">
+                  <span className="text-[10px] leading-tight font-medium font-sans text-[#F2EBDD] text-center line-clamp-2">
                     {skill}
                   </span>
 
@@ -490,24 +472,24 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
           <div
             id="skill-info"
             aria-live="polite"
-            className={`mt-4 rounded-md border-2 ${selectedStyle.border} ${selectedStyle.bg} px-4 py-3 flex items-center gap-3`}
+            className={`mt-3.5 rounded-md border-2 ${selectedStyle.border} ${selectedStyle.bg} px-3.5 py-2.5 flex items-center gap-3`}
           >
             <SelectedIcon
               aria-hidden="true"
-              className={`w-8 h-8 shrink-0 ${selectedStyle.glyph}`}
+              className={`w-7 h-7 shrink-0 ${selectedStyle.glyph}`}
             />
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-bold font-sans text-[#F2EBDD] leading-tight">
+                <span className="text-[13px] font-bold font-sans text-[#F2EBDD] leading-tight">
                   {selectedSkill}
                 </span>
                 {selectedIsCore && (
-                  <span className="text-[11px] font-sans font-semibold text-[#E8C97A] border border-[#E8C97A]/60 rounded px-1.5 py-0.5 leading-tight">
+                  <span className="text-[10px] font-sans font-semibold text-[#E8C97A] border border-[#E8C97A]/60 rounded px-1.5 py-0.5 leading-tight">
                     Core skill
                   </span>
                 )}
               </div>
-              <span className="block text-[11px] font-sans text-[#CFC6B4] mt-0.5">
+              <span className="block text-[10px] font-sans text-[#CFC6B4] mt-0.5">
                 {active.title} · {selectedStyle.tier}
               </span>
             </div>
@@ -516,7 +498,7 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
           {/* Rarity legend — the tiers, stated by MEANING (round 16:
               never "order in the list"). Gold names the 5 flagship
               skills so the colour is concrete, not abstract. */}
-          <p className="text-[11px] font-sans text-[#CFC6B4]/80 text-center mt-4">
+          <p className="text-[10px] font-sans text-[#CFC6B4]/80 text-center mt-3.5">
             <span className="text-[#E8C97A] font-semibold">Gold</span> = Flagship (Python, PyTorch, YOLOv11-seg, SAM 2, SAM 3)
             {" · "}
             <span className="text-[#A78BFA] font-semibold">Purple</span> = Core
@@ -527,7 +509,7 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
             {" — "}tiers describe the skill type, not a proficiency rating.
           </p>
         </div>
-      </SkillsShell>
+      </PageShell>
     </section>
   );
 };

@@ -132,10 +132,10 @@ export default function App() {
           their own backgrounds where they have them. If a future
           page ever struggles for contrast, add background to that
           page's own panel — never a full-screen layer again. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-transparent"
-      />
+      {/* ROUND 23 (4 Dec 2026 · seam fix): the bg-transparent
+          placeholder div that used to sit here is gone too — no
+          full-screen layer of any kind between .parchment-bg and
+          the content. */}
       {/* SOFT ARMILLARY SPHERE BACKGROUND (3 Dec 2026 · the user
           asked the thing that used to spin in the menu to become
           the background of the whole webpage, but soft): the same

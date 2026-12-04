@@ -10,11 +10,22 @@ import {
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { PageShell } from "./PageShell";
+import { ContourMark } from "./ContourMark";
 
 interface ContactSectionProps {
   onOpenResume: () => void;
 }
 
+/**
+ * ROUND 23 (4 Dec 2026) — Contact = Select Faction.
+ * The old centred layout is gone: no centred header, no single
+ * generic card, no bg on the <section> (item 1 seam rule — only the
+ * global .parchment-bg paints the page), no dark footer block.
+ * Left-aligned header like Skills/Experience, three big faction
+ * cards (Email / LinkedIn / GitHub), and Download CV as the main
+ * full-width gold "Select" button below the cards.
+ * Shared wrapper: PageShell (max-w-[1360px], left-aligned).
+ */
 export const ContactSection: React.FC<ContactSectionProps> = ({
   onOpenResume,
 }) => {
@@ -43,110 +54,168 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
   };
 
+  // Gold glow shared by the three faction cards on hover and focus,
+  // same as the Skills inventory slots.
+  const factionGlow =
+    "hover:border-[#B59E72] hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:border-[#B59E72] focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)]";
+
+  // ROUND 23 fix: the old pb-32 (128px) bottom padding pushed the
+  // page 20px past 907px (scrollH 927). Same pt as the other pages
+  // now (clears the fixed navbar), pb-6 like About/Skills.
   return (
-    <section
-      id="contact"
-      className="pt-24 pb-16 md:pt-32 md:pb-32 bg-[#191410]/80"
-    >
-      {/* ROUND 21 (4 Dec 2026): PageShell — the shared wrapper for
-          all pages (max-w 1280px, centred). The old w-full px-5
-          sm:px-10 lg:px-16 xl:px-24 outer div is gone; the padding
-          now lives in PageShell. The text-center moves to an inner
-          div so the centred header stays centred. */}
+    <section id="contact" className="pt-[88px] md:pt-[96px] pb-6">
       <PageShell>
-        <div className="text-center">
-        {/* Section Header */}
-        <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono">
-          Connect
-        </span>
-        <h2 className="reveal text-5xl sm:text-6xl md:text-7xl font-semibold text-[#F2EBDD] tracking-tight mt-2 mb-4">
-          Get in Touch
-        </h2>
-
-        <p className="reveal text-base sm:text-lg text-[#CFC6B4] font-sans max-w-lg mx-auto mb-12 leading-relaxed" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-          Open for AI &amp; Computer Vision research, data analytics, and
-          software engineering opportunities.
-        </p>
-
-        {/* Action Center */}
-        <div className="reveal card-lift p-8 sm:p-10 rounded-3xl bg-[#1c1712] border border-white/10 max-w-lg mx-auto mb-16 space-y-5 shadow-2xl" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>
-          {/* Email row with Copy & Send */}
-          <div className="flex items-center justify-between gap-2 p-3 rounded-xl bg-[#1c1712] border border-white/10">
-            <span className="font-sans text-xs sm:text-sm text-[#F2EBDD] truncate px-1">
-              {contact.email}
-            </span>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                onClick={handleCopyEmail}
-                className="btn-lift min-h-[44px] px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-[#F2EBDD] text-xs font-sans font-medium flex items-center gap-1.5 transition-all cursor-pointer"
-                title="Copy email"
-              >
-                {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <Copy className="w-3.5 h-3.5 text-[#CFC6B4]" />
-                )}
-                <span>{copied ? "Copied" : "Copy"}</span>
-              </button>
-
-              <a
-                href={`mailto:${contact.email}`}
-                className="btn-lift min-h-[44px] px-4 py-2.5 rounded-lg bg-[#B59E72] hover:brightness-110 text-[#111111] text-xs font-sans font-semibold flex items-center gap-1 transition-all"
-              >
-                <span>Mail</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
+        {/* Header — same structure as Skills/Experience so the pages
+            line up: ornamental hairline divider, mono label with
+            ContourMark, title, description. */}
+        <div className="reveal reveal--slide">
+          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-transparent to-[#B59E72]/50" />
+            <span className="text-[10px] text-[#B59E72]">✦</span>
+            <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-[#B59E72]/50 to-transparent" />
           </div>
-
-          {/* Social Links */}
-          <div className="grid grid-cols-2 gap-3">
-            <a
-              href={contact.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="py-3 px-4 rounded-xl bg-[#1c1712] hover:bg-white/15 text-[#F2EBDD] hover:text-[#F2EBDD] font-sans text-xs font-medium flex items-center justify-center gap-2 transition-all"
-            >
-              <Linkedin className="w-4 h-4 text-[#B59E72]" />
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={contact.github}
-              target="_blank"
-              rel="noreferrer"
-              className="py-3 px-4 rounded-xl bg-[#1c1712] hover:bg-white/15 text-[#F2EBDD] hover:text-[#F2EBDD] font-sans text-xs font-medium flex items-center justify-center gap-2 transition-all"
-            >
-              <Github className="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
-          </div>
-
-          {/* Download CV lives here now (moved off Home 3 Dec 2026 at
-              the user's request: Home was too crowded, and the CV
-              belongs at the end of the site). Opens the same resume
-              modal as the old Home button did. */}
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="btn-lift w-full min-h-[44px] px-4 py-3 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#1a1510] text-xs font-sans font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
-          >
-            <Download className="w-4 h-4" />
-            <span>Download CV</span>
-          </button>
+          <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#B59E72]">
+            <ContourMark className="h-5 w-5" />
+            Connect
+          </span>
+          <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F2EBDD]">
+            Get in Touch
+          </h2>
+          <p className="mt-3 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4]">
+            Open for AI &amp; Computer Vision research, data analytics, and
+            software engineering opportunities.
+          </p>
         </div>
 
-        {/* Footer info */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-[#CFC6B4]">
+        {/* Faction cards — 3 cols on lg, stacked on mobile. */}
+        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {/* Email faction — the card copies the address. The copy
+              action is the card's main button (full-width, text-left);
+              the Mail mailto link sits below it as its own button, so
+              no interactive element is nested inside another. */}
+          <div
+            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all sm:p-8 ${factionGlow}`}
+            style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
+          >
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label={`Copy email address ${contact.email}`}
+              className="flex w-full min-h-[44px] cursor-pointer flex-col items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72]"
+            >
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#B59E72]/60 bg-[#B59E72]/10">
+                <Mail className="h-7 w-7 text-[#B59E72]" />
+              </span>
+              <span className="mt-4 font-display text-xl font-semibold tracking-wide text-[#F2EBDD]">
+                Email
+              </span>
+              <span className="mt-1 break-all font-sans text-sm text-[#B59E72]">
+                {contact.email}
+              </span>
+              <span className="mt-2 font-sans text-sm leading-relaxed text-[#CFC6B4]">
+                Send a message directly to my inbox.
+              </span>
+              <span className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white/10 px-4 py-2.5 font-sans text-xs font-medium text-[#F2EBDD]">
+                {copied ? (
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 text-[#CFC6B4]" />
+                )}
+                {copied ? "Copied" : "Copy email"}
+              </span>
+            </button>
+            <a
+              href={`mailto:${contact.email}`}
+              aria-label={`Send an email to ${contact.email}`}
+              className="btn-lift mt-3 inline-flex min-h-[44px] items-center gap-1 rounded-lg bg-[#B59E72] px-4 py-2.5 font-sans text-xs font-semibold text-[#111111] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2EBDD]"
+            >
+              <span>Mail</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          {/* LinkedIn faction */}
+          <a
+            href={contact.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open LinkedIn profile in a new tab"
+            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all sm:p-8 ${factionGlow}`}
+            style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
+          >
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#B59E72]/60 bg-[#B59E72]/10">
+              <Linkedin className="h-7 w-7 text-[#B59E72]" />
+            </span>
+            <span className="mt-4 font-display text-xl font-semibold tracking-wide text-[#F2EBDD]">
+              LinkedIn
+            </span>
+            <span className="mt-1 break-all font-sans text-sm text-[#B59E72]">
+              in/syafaat-muhammad
+            </span>
+            <span className="mt-2 font-sans text-sm leading-relaxed text-[#CFC6B4]">
+              Connect and view my professional profile.
+            </span>
+            <span className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white/10 px-4 py-2.5 font-sans text-xs font-medium text-[#F2EBDD]">
+              Visit profile
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#CFC6B4]" />
+            </span>
+          </a>
+
+          {/* GitHub faction */}
+          <a
+            href={contact.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open GitHub profile in a new tab"
+            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all sm:p-8 ${factionGlow}`}
+            style={{ "--reveal-delay": "240ms" } as React.CSSProperties}
+          >
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#B59E72]/60 bg-[#B59E72]/10">
+              <Github className="h-7 w-7 text-[#B59E72]" />
+            </span>
+            <span className="mt-4 font-display text-xl font-semibold tracking-wide text-[#F2EBDD]">
+              GitHub
+            </span>
+            <span className="mt-1 break-all font-sans text-sm text-[#B59E72]">
+              Syafaat03
+            </span>
+            <span className="mt-2 font-sans text-sm leading-relaxed text-[#CFC6B4]">
+              Explore my code and projects.
+            </span>
+            <span className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-white/10 px-4 py-2.5 font-sans text-xs font-medium text-[#F2EBDD]">
+              Visit profile
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#CFC6B4]" />
+            </span>
+          </a>
+        </div>
+
+        {/* Download CV — the main button, like a game's "Select"
+            button. Moved off Home 3 Dec 2026 at the user's request:
+            Home was too crowded, and the CV belongs at the end of
+            the site. Opens the same resume modal as the old Home
+            button did. */}
+        <button
+          type="button"
+          onClick={onOpenResume}
+          className="btn-lift mt-6 flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#B59E72] px-4 py-4 font-sans text-sm font-semibold text-[#1a1510] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2EBDD]"
+        >
+          <Download className="h-4 w-4" />
+          <span>Download CV</span>
+        </button>
+
+        {/* Footer — one line, no own dark block, no border-t
+            separator, no background. */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 font-sans text-xs text-[#CFC6B4] sm:flex-row">
           <span>
             © {new Date().getFullYear()} Syafaat Muhammad Bahril Huda, S.Kom.
             All rights reserved.
           </span>
-          <a href="#hero" className="hover:text-[#B59E72] transition-colors">
+          <a
+            href="#hero"
+            className="transition-colors hover:text-[#B59E72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72]"
+          >
             Back to Top ↑
           </a>
-        </div>
         </div>
       </PageShell>
     </section>

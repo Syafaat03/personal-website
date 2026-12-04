@@ -4,23 +4,7 @@ import { portfolioData } from "../data/portfolioData";
 import { ContourMark } from "./ContourMark";
 import { PageShell } from "./PageShell";
 
-/* ROUND 21 — PageShell (4 Dec 2026): same pattern as Skills —
-   standalone renders inside the shared <PageShell> (max-w 1280px,
-   centred); the embedded About-tab branch renders in a plain
-   w-full div so the wrapper is not doubled. */
-const EducationShell: React.FC<{
-  embedded: boolean;
-  children: React.ReactNode;
-}> = ({ embedded, children }) =>
-  embedded ? (
-    <div className="w-full">{children}</div>
-  ) : (
-    <PageShell>{children}</PageShell>
-  );
-
-export const EducationSection: React.FC<{ embedded?: boolean }> = ({
-  embedded = false,
-}) => {
+export const EducationSection: React.FC = () => {
   const { educationAndCertifications } = portfolioData;
 
   const iconMap = {
@@ -33,19 +17,19 @@ export const EducationSection: React.FC<{ embedded?: boolean }> = ({
   return (
     <section
       id="education"
-      className={
-        embedded
-          ? "pb-4"
-          : "pt-[88px] md:pt-[96px] pb-6 bg-[#16120c]/80"
-      }
+      className="pt-[88px] md:pt-[96px] pb-6"
     >
-      <EducationShell embedded={embedded}>
+      {/* ROUND 23 (4 Dec 2026 · seam fix): NO background on this
+          section — only the global .parchment-bg paints the page.
+          The old bg-[#16120c]/80 was the pasted dark block.
+          The embedded About-tab branch is GONE (round 23: About
+          no longer has tabs), so this is standalone-only inside
+          the shared <PageShell> (max-w 1360px, left-aligned). */}
+      <PageShell>
         {/* Section Header — ROUND 13 (4 Dec 2026 · user: make About
             as simple as possible, like items, no scrolling): slimmed
-            heading + one-line intro. Hidden when embedded as an
-            About tab — the tab label already says "Education". */}
-        {!embedded && (
-          <div className="mb-5">
+            heading + one-line intro. */}
+        <div className="mb-5">
             <div className="reveal reveal--slide">
               <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2">
                 <ContourMark className="w-5 h-5" />
@@ -59,8 +43,7 @@ export const EducationSection: React.FC<{ embedded?: boolean }> = ({
             <p className="text-sm text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
               Academic degree, professional certifications, AI training, and publications.
             </p>
-          </div>
-        )}
+        </div>
 
         {/* Credential BOXES (round 14, 4 Dec 2026 · user: "kok
             manjang gituu sih, buat kotak2 ajaa gapapa tapi
@@ -108,7 +91,7 @@ export const EducationSection: React.FC<{ embedded?: boolean }> = ({
             );
           })}
         </div>
-      </EducationShell>
+      </PageShell>
     </section>
   );
 };
