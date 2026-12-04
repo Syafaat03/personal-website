@@ -143,9 +143,9 @@ export const ProjectsSection: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedId(null)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-transparent bg-transparent px-1 py-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#B59E72] transition-colors hover:text-[#E8C97A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72]"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[#B59E72]/60 bg-[#B59E72]/12 px-4 py-2.5 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-[#E3D6BA] transition-all hover:border-[#B59E72] hover:bg-[#B59E72]/20 hover:text-[#F2EBDD] hover:shadow-[0_0_18px_rgba(181,158,114,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1712]"
               >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
                 Back to projects
               </button>
 
