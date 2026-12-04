@@ -237,8 +237,13 @@ const TAB_SHORT: Record<string, string> = {
    component is STANDALONE-ONLY: the `embedded` prop and the
    SkillsShell helper are GONE (round 23) — About no longer
    renders SkillsSection as a tab, so the page always renders
-   inside the shared <PageShell> (max-w 1360px, left-aligned). */
-export const SkillsSection: React.FC = () => {
+   inside the shared <PageShell> (max-w 1360px, left-aligned).
+   ROUND 24 (4 Dec 2026): the inventory panel is its own exported
+   component (SkillsInventoryPanel) so the combined Credentials
+   page can render the exact same panel inside its Skills tab —
+   no duplicated grid logic. SkillsSection below is the thin
+   standalone page wrapper (section + PageShell + header). */
+export const SkillsInventoryPanel: React.FC = () => {
   const { skills } = portfolioData;
   const [activeCat, setActiveCat] = useState(0);
   const active = skills[activeCat];
@@ -262,46 +267,8 @@ export const SkillsSection: React.FC = () => {
   ];
 
   return (
-    <section
-      id="skills"
-      className="pt-[88px] md:pt-[96px] pb-6"
-    >
-      {/* ROUND 21 (4 Dec 2026 · user: one shared PageShell for ALL
-          pages — the 1026px left-aligned column left ±570px empty
-          on the right of a 1920 screen): the page renders inside
-          <PageShell> (max-w 1360px, left-aligned). The old
-          max-w-[1026px] wrapper is GONE. The slot grid now gets
-          10 columns per row at 1360px (repeat(auto-fill,
-          minmax(120px, 1fr)), round 23) — 13 skills = 10 + 3. */}
-      <PageShell>
-        {/* Section Header — ROUND 13/14 (slim heading + one-line
-            intro). ROUND 15 adds the ornamental title divider
-            above it (shared game-UI element: hairline — ✦ —
-            hairline). */}
-        <div className="mb-4">
-          <div className="reveal reveal--slide">
-            {/* Ornamental title divider */}
-            <div className="flex items-center gap-3 max-w-2xl" aria-hidden="true">
-              <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
-              <span className="text-[#B59E72] text-xs leading-none">✦</span>
-              <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
-            </div>
-
-            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3">
-              <ContourMark className="w-5 h-5" />
-              Expertise
-            </span>
-
-            <h2 className="text-[27px] sm:text-[32px] font-semibold text-[#F2EBDD] tracking-tight mt-2">
-              Skills &amp; Competencies
-            </h2>
-          </div>
-          <p className="text-[13px] text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-            AI, data, computer systems, software, and collaborative problem-solving.
-          </p>
-        </div>
-
-        {/* INVENTORY PANEL (round 15, 4 Dec 2026 · user: Skills =
+    <>
+      {/* INVENTORY PANEL (round 15, 4 Dec 2026 · user: Skills =
             game Inventory — slot grid per skill, category tabs,
             rarity borders green/blue/purple/gold, fixed info panel
             below the grid (round 18).
@@ -509,7 +476,52 @@ export const SkillsSection: React.FC = () => {
             {" — "}tiers describe the skill type, not a proficiency rating.
           </p>
         </div>
-      </PageShell>
-    </section>
+    </>
   );
 };
+
+/* Standalone Skills page (#/skills): the thin wrapper — section +
+   PageShell + header — around the shared inventory panel above.
+   The panel is also rendered inside the combined Credentials page
+   (#/credentials) as its Skills tab. */
+export const SkillsSection: React.FC = () => (
+  <section id="skills" className="pt-[88px] md:pt-[96px] pb-6">
+    {/* ROUND 21 (4 Dec 2026 · user: one shared PageShell for ALL
+        pages — the 1026px left-aligned column left ±570px empty
+        on the right of a 1920 screen): the page renders inside
+        <PageShell> (max-w 1360px, left-aligned). The old
+        max-w-[1026px] wrapper is GONE. The slot grid now gets
+        10 columns per row at 1360px (repeat(auto-fill,
+        minmax(120px, 1fr)), round 23) — 13 skills = 10 + 3. */}
+    <PageShell>
+      {/* Section Header — ROUND 13/14 (slim heading + one-line
+          intro). ROUND 15 adds the ornamental title divider
+          above it (shared game-UI element: hairline — ✦ —
+          hairline). */}
+      <div className="mb-4">
+        <div className="reveal reveal--slide">
+          {/* Ornamental title divider */}
+          <div className="flex items-center gap-3 max-w-2xl" aria-hidden="true">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
+            <span className="text-[#B59E72] text-xs leading-none">✦</span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
+          </div>
+
+          <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3">
+            <ContourMark className="w-5 h-5" />
+            Expertise
+          </span>
+
+          <h2 className="text-[27px] sm:text-[32px] font-semibold text-[#F2EBDD] tracking-tight mt-2">
+            Skills &amp; Competencies
+          </h2>
+        </div>
+        <p className="text-[13px] text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+          AI, data, computer systems, software, and collaborative problem-solving.
+        </p>
+      </div>
+
+      <SkillsInventoryPanel />
+    </PageShell>
+  </section>
+);

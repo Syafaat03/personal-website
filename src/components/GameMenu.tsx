@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {
+  Award,
   Briefcase,
   Crown,
   FolderKanban,
@@ -35,7 +36,7 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * the SOFT FULL-PAGE BACKGROUND (App.tsx). Pure SVG/CSS for the
  * sphere, no Three.js.
  *
- * The orbit geometry: 5 items, STEP degrees apart, item radius
+ * The orbit geometry: 6 items, STEP degrees apart, item radius
  * 185px from a centre at (+40, hero centre), so only the
  * compass's right half is visible and its right edge stops at
  * x=260 — clear of the name and the logo. The disc is 440px
@@ -53,11 +54,14 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * hud-frame). Menu labels appear ONLY on hover or focus, never
  * permanently visible.
  *
- * 5 MAIN MENUS ONLY (3 Dec 2026 slimming): Home, About, Projects,
- * Experience, Contact. Skills and Education are NOT in the orbit:
- * they live as sub-tabs on the About page (AboutSection), and the
- * #/skills and #/education hash routes still work — those pages
- * were not deleted, only taken out of the main orbit.
+ * 6 MAIN MENUS (round 24, 4 Dec 2026): Home, About,
+ * Credentials, Projects, Experience, Contact. Credentials is
+ * the ONE combined page for education + skills + certification
+ * (Skills inventory + Education/Certification/Training tabs) —
+ * added because round 23 removed the About tabs, which were the
+ * only way into #/skills and #/education. The user vetoed
+ * buttons in About and chose one combined page over a submenu.
+ * #/skills and #/education still work as deep links.
  *
  * MOBILE (below lg): the fixed bottom arc bar from the game home
  * screen reference (Home raised in the middle). Tapping an icon
@@ -69,9 +73,11 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * page swaps instantly.
  */
 
-const STEP = 22; // degrees between neighbouring items on the wheel:
-  // widened 3 Dec 2026 (was 14 with 7 items) so the 5 main icons
-  // are not crowded on the orbit arc
+const STEP = 18; // degrees between neighbouring items on the wheel:
+  // 18° x 5 gaps = 90° span for 6 items (round 24, 4 Dec 2026),
+  // the same arc as the old 22° x 4 = 88° for 5 items — widened
+  // 3 Dec 2026 (was 14 with 7 items) so the 5 main icons were
+  // not crowded on the orbit arc
 const RADIUS = 185; // px from the wheel centre to each menu button
   // (was 265; shrunk in round 7, 4 Dec 2026, with the 440px disc
   // so the orbit stays on the brass near the rim)
@@ -84,6 +90,7 @@ interface MenuItem {
 const MENU_ITEMS: MenuItem[] = [
   { id: "home", icon: Home },
   { id: "about", icon: User },
+  { id: "credentials", icon: Award },
   { id: "projects", icon: FolderKanban },
   { id: "experience", icon: Briefcase },
   { id: "contact", icon: Mail },
@@ -95,16 +102,18 @@ const MENU_ITEMS: MenuItem[] = [
 const MOBILE_ITEMS: (MenuItem & { arcY: number })[] = [
   // arcY is only ever 0 or negative (lifted up): a positive lift
   // pushed the side items' labels below the viewport, clipping them.
-  // 5 items only, like the desktop orbit: Skills and Education live
-  // as sub-tabs on the About page.
+  // 6 items (round 24): Credentials joins after About, on the
+  // left of Home — the arc steps up toward Home (0, -6, -12, -20)
+  // and back down on the right (-6, 0).
   { id: "about", icon: User, arcY: 0 },
-  { id: "projects", icon: FolderKanban, arcY: -6 },
+  { id: "credentials", icon: Award, arcY: -6 },
+  { id: "projects", icon: FolderKanban, arcY: -12 },
   { id: "home", icon: Home, arcY: -20 },
   { id: "experience", icon: Briefcase, arcY: -6 },
   { id: "contact", icon: Mail, arcY: 0 },
 ];
 
-const MID = (MENU_ITEMS.length - 1) / 2; // 2, the middle item index
+const MID = (MENU_ITEMS.length - 1) / 2; // 2.5, the middle of 6 items
 
 interface GameMenuProps {
   motionPaused: boolean;
@@ -310,7 +319,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
       )}
     </div>
 
-    {/* BUTTONS NAV — the 5 orbit menu buttons only, in the z-40 nav
+    {/* BUTTONS NAV — the 6 orbit menu buttons only, in the z-40 nav
         ABOVE the hero content (z-10), so they stay clickable and
         visible. The container has IDENTICAL geometry to the disc
         layer above (440px, left -180px, top-0), so the buttons'

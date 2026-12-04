@@ -8,6 +8,7 @@
 export type PageId =
   | "home"
   | "about"
+  | "credentials"
   | "projects"
   | "skills"
   | "experience"
@@ -17,6 +18,7 @@ export type PageId =
 export const PAGE_IDS: PageId[] = [
   "home",
   "about",
+  "credentials",
   "projects",
   "skills",
   "experience",
@@ -27,6 +29,7 @@ export const PAGE_IDS: PageId[] = [
 export const PAGE_LABELS: Record<PageId, string> = {
   home: "Home",
   about: "About",
+  credentials: "Credentials",
   projects: "Projects",
   skills: "Skills",
   experience: "Experience",
@@ -38,6 +41,7 @@ const LEGACY_HASH: Record<string, PageId> = {
   hero: "home",
   home: "home",
   about: "about",
+  credentials: "credentials",
   projects: "projects",
   skills: "skills",
   experience: "experience",

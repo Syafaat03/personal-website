@@ -3,6 +3,7 @@ import { Navbar } from "./components/Navbar";
 import { GameMenu } from "./components/GameMenu";
 import { Hero } from "./components/Hero";
 import { AboutSection } from "./components/AboutSection";
+import { CredentialsSection } from "./components/CredentialsSection";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { SkillsSection } from "./components/SkillsSection";
 import { ExperienceSection } from "./components/ExperienceSection";
@@ -232,6 +233,7 @@ export default function App() {
               <Hero motionPaused={motionPaused} />
             )}
             {page === "about" && <AboutSection />}
+            {page === "credentials" && <CredentialsSection />}
             {page === "projects" && <ProjectsSection />}
             {page === "skills" && <SkillsSection />}
             {page === "experience" && <ExperienceSection />}
