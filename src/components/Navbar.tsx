@@ -69,8 +69,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               of the viewport, so its top-right rim passes behind the
               header strip — the logo is therefore pushed right on
               desktop (lg:pl-60 on the container below) to start
-              clear of the disc. */
-            "bg-[#16120c]/85 backdrop-blur-md lg:bg-transparent py-5"
+              clear of the disc. ROUND 8 (4 Dec 2026): NO backdrop
+              blur on desktop (lg:backdrop-blur-none) — after the
+              round-7 layer split the disc sits BELOW the header in
+              z-order (z-[5] vs z-40), so the header's backdrop-blur
+              was smearing the top ~84px of the corner-placed disc
+              into a brown blur band; in rounds 4-6 the disc lived
+              inside the z-40 nav above the header, so the blur never
+              touched it. Mobile keeps the blur (the full-screen
+              photo needs it for header readability). */
+            "bg-[#16120c]/85 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none py-5"
       }`}
     >
       <div className="w-full px-5 sm:px-10 lg:pl-60">

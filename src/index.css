@@ -112,8 +112,20 @@
   background-color: #0b0a09;
   background-image:
     /* Very dim warm centre glow (#1A1510) behind the 3D object on
-       the left, so the sphere sits in a pool of warm dark air. */
-    radial-gradient(ellipse 38% 55% at 10% 50%, #1a1510 0%, rgba(26, 21, 16, 0.55) 45%, transparent 70%),
+       the left, so the sphere sits in a pool of warm dark air.
+       ROUND 8 (4 Dec 2026 · user: "hitamnya ilangin, isi aja
+       background yang sama kek halaman utama"): the pool is made
+       a touch larger and warmer so it reaches above and below the
+       disc — the area around the compass reads as the same warm
+       background as the rest of the page, not flat black.
+       ROUND 9 (4 Dec 2026 · user: "masih ada itu hitam2nya" +
+       "pasang background penuh selayar, langsung taruh kompasnya
+       di atas background itu, jadi gabakal ad hitam2"): the round-8
+       fill was too subtle — the pool is now MUCH larger, warmer
+       and brighter (#2e241a core), and the 40% black readability
+       overlay in App.tsx is gone on Home, so this glow finally
+       shows at full strength behind and under the compass. */
+    radial-gradient(ellipse 55% 78% at 10% 55%, #2e241a 0%, rgba(46, 36, 26, 0.8) 40%, rgba(26, 21, 16, 0.45) 68%, transparent 85%),
     /* Sharp pale cold-gold light from the object's top-right,
        almost no ambient light: a tight pale glow, the rest dark. */
     radial-gradient(ellipse 26% 30% at 22% 16%, rgba(255, 240, 212, 0.07) 0%, transparent 60%),
@@ -122,19 +134,36 @@
     radial-gradient(ellipse 45% 55% at 72% 42%, rgba(181, 158, 114, 0.08) 0%, transparent 65%),
     radial-gradient(ellipse 90% 70% at 50% 30%, rgba(181, 158, 114, 0.06) 0%, transparent 60%),
     radial-gradient(ellipse 60% 45% at 82% 78%, rgba(181, 158, 114, 0.04) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 40% at 12% 85%, rgba(120, 90, 40, 0.05) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 12% 85%, rgba(120, 90, 40, 0.18) 0%, transparent 65%),
     /* Ancient topographic / fantasy-map contour rings at ~2-3%
        opacity (lowered 3 Dec 2026 declutter: the 4-6% rings were
        too loud and fought the main elements): several ring sets at
        different centres and spacings, so the obsidian reads as
-       an old map with real depth, not empty black. */
+       an old map with real depth, not empty black.
+       ROUND 9 (4 Dec 2026): the left-region rings are raised to
+       ~6% and a set is added right behind the compass (10% 55%),
+       so the map texture is CLEARLY visible under and around the
+       compass — the round-8 rings were nearly invisible there. */
     repeating-radial-gradient(circle at 78% 22%, transparent 0, transparent 56px, rgba(181, 158, 114, 0.025) 56px, rgba(181, 158, 114, 0.025) 57px, transparent 58px),
-    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(181, 158, 114, 0.02) 72px, rgba(181, 158, 114, 0.02) 73px, transparent 74px),
+    repeating-radial-gradient(circle at 15% 75%, transparent 0, transparent 72px, rgba(181, 158, 114, 0.06) 72px, rgba(181, 158, 114, 0.06) 73px, transparent 74px),
     repeating-radial-gradient(circle at 45% 55%, transparent 0, transparent 88px, rgba(181, 158, 114, 0.022) 88px, rgba(181, 158, 114, 0.022) 89px, transparent 90px),
     repeating-radial-gradient(circle at 90% 60%, transparent 0, transparent 44px, rgba(181, 158, 114, 0.028) 44px, rgba(181, 158, 114, 0.028) 45px, transparent 46px),
-    repeating-radial-gradient(circle at 8% 18%, transparent 0, transparent 64px, rgba(181, 158, 114, 0.02) 64px, rgba(181, 158, 114, 0.02) 65px, transparent 66px),
-    /* Warm ambient vignette: dim light at the edges, dark corners. */
-    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    repeating-radial-gradient(circle at 8% 18%, transparent 0, transparent 64px, rgba(181, 158, 114, 0.06) 64px, rgba(181, 158, 114, 0.06) 65px, transparent 66px),
+    repeating-radial-gradient(circle at 10% 55%, transparent 0, transparent 80px, rgba(181, 158, 114, 0.05) 80px, rgba(181, 158, 114, 0.05) 81px, transparent 82px);
+    /* Warm ambient vignette: dim light at the edges, dark corners.
+       ROUND 8 (4 Dec 2026): softened a lot (was 0.55 black at the
+       corners, fading in from 55%) — the vignette was blackening
+       the corners above and below the compass so they read as a
+       flat black void, unlike the rest of the page. The corners
+       now keep the same warm background as the centre, with only
+       a gentle darkening left for depth.
+       ROUND 9 (4 Dec 2026 · user: "pasang background penuh
+       selayar, langsung taruh kompasnya di atas background itu"):
+       the vignette is REMOVED entirely — it was a black layer
+       darkening the corners (including the top-left corner where
+       the compass sits), so the background behind the compass was
+       never the same warm background as the rest of the page.
+       The full-screen background is now uniform everywhere. */
 }
 .hud-frame {
   position: relative;

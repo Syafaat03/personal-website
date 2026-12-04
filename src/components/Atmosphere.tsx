@@ -64,12 +64,16 @@ export const Atmosphere: React.FC = () => (
     aria-hidden="true"
     className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
   >
-    {/* Slow-moving dark fog banks. */}
+    {/* Slow-moving dark fog banks. ROUND 9 (4 Dec 2026): the left
+        fog bank is raised (0.045 → 0.08) — it is a PALE warm
+        light, not dark, so it helps the left region under the
+        compass read as the same warm background as the rest of
+        the page instead of flat black. */}
     <div
       className="fog-blob absolute -left-[10vw] top-[8%] h-[42vh] w-[62vw] rounded-full"
       style={{
         background:
-          "radial-gradient(ellipse at center, rgba(207,198,180,0.045) 0%, transparent 70%)",
+          "radial-gradient(ellipse at center, rgba(207,198,180,0.08) 0%, transparent 70%)",
       }}
     />
     <div

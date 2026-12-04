@@ -111,13 +111,22 @@ export default function App() {
           div's bg) is the fallback. Faint antique-map contour rings
           (4-6% opacity) survive inside .parchment-bg in index.css. */}
       <div aria-hidden="true" className="parchment-bg pointer-events-none fixed inset-0 z-0" />
-      {/* Dark overlay for readability: lighter on Home (0.40) so the
-          map and warm ambient light show more, darker on
-          content pages (0.80) so text keeps WCAG AA contrast over
-          the texture. */}
+      {/* Dark overlay for readability: darker on content pages
+          (0.80) so text keeps WCAG AA contrast over the texture.
+          ROUND 9 (4 Dec 2026 · user: "pasang background penuh
+          selayar, langsung taruh kompasnya di atas background itu,
+          jadi gabakal ad hitam2"): there is NO overlay on Home
+          anymore. The old 0.40 black overlay was a black layer
+          sitting between the full-screen background and the
+          compass — it muted the warm glow and the map contours by
+          40%, which is why the round-8 fill barely showed. The
+          background now goes down full-screen at full strength
+          and the compass sits directly on it. Text contrast still
+          holds: the background stays dark warm (brightest ~#2e241a),
+          the text stays cream. */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-[#0b0a09]/40" : "bg-[#0b0a09]/80"}`}
+        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-transparent" : "bg-[#0b0a09]/80"}`}
       />
       {/* SOFT ARMILLARY SPHERE BACKGROUND (3 Dec 2026 · the user
           asked the thing that used to spin in the menu to become
@@ -159,6 +168,21 @@ export default function App() {
           rain/dew, slow dark fog (Atmosphere.tsx). Frozen when
           motion is paused or reduced. */}
       <Atmosphere />
+      {/* ROUND 12 (4 Dec 2026 · the user's diagnosis): GameMenu
+          used to live inside the relative z-10 content wrapper
+          below, which is a stacking context — so the compass
+          case's mix-blend-mode: lighten was isolated and never
+          reached the page background (that is why the black /
+          "small" compass survived rounds 9-11). It now sits here,
+          a direct child of the root div (sibling of Atmosphere),
+          so lighten blends straight into the z-0 page background
+          beneath it. The root div is `relative` with NO z-index,
+          so it creates no stacking context of its own. */}
+      <GameMenu
+        motionPaused={motionPaused}
+        currentPage={page}
+        onNavigate={navigate}
+      />
       {/* R-32: skip link for keyboard users */}
       <a
         href="#main"
@@ -179,11 +203,6 @@ export default function App() {
           onNavigate={navigate}
           motionPaused={motionPaused}
           onToggleMotion={() => setMotionPaused((v) => !v)}
-        />
-        <GameMenu
-          motionPaused={motionPaused}
-          currentPage={page}
-          onNavigate={navigate}
         />
 
         <main id="main" ref={mainRef} tabIndex={-1} className="outline-none">

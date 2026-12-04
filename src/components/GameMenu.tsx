@@ -18,27 +18,33 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * COMPASS photo (compass-3d.jpg) at the centre of the orbit
  * (3 Dec 2026: the user asked for a 3D version of his antique brass
  * compass photo to replace the spinning armillary sphere, like the
- * gear before it). The brass CASE stays STATIC, tilted slightly
- * (diagonal offset + -10deg); only the ROSE + NEEDLE inside turn,
+ * gear before it). The brass CASE stays STATIC and UPRIGHT (the
+ * -10deg tilt + diagonal offset from 3 Dec 2026 were removed in
+ * round 10, 4 Dec 2026 — user: "coba kalau kompasnya jangan
+ * dimiringkan"); only the ROSE + NEEDLE inside turn,
  * slowly at 120s per turn — felt but not distracting ("harus
  * terasa tapi tidak mengganggu dan dapat dinikmati"), like a real
  * compass — with the menu buttons FIXED in place, orbiting right
  * on the compass's outer edge. Buttons never move (the user decided this 3 Dec 2026:
  * moving buttons are hard to chase and click). The active button is
- * highlighted (champagne-gold ring + obsidian fill) and its label
- * sits anchored to the button itself. If compass-3d.jpg has not
+ * highlighted (champagne-gold ring + translucent gold tint) and its label
+ * sits anchored to the button itself; the buttons are transparent
+ * (round 7: no solid black fill, no shadow behind the icons). If compass-3d.jpg has not
  * been uploaded yet, the SVG armillary sphere (ArmillarySphere.tsx)
  * is the centrepiece instead. The armillary sphere now lives as
  * the SOFT FULL-PAGE BACKGROUND (App.tsx). Pure SVG/CSS for the
  * sphere, no Three.js.
  *
  * The orbit geometry: 5 items, STEP degrees apart, item radius
- * 230px from a centre on the left screen edge, so only the
- * compass's right half is visible. The orbit was shrunk 25%
- * (3 Dec 2026 final polish: was 600px wide / 280px radius) and
- * the content offset narrowed with it, so the outermost curve
- * sits 32-48px clear of the first letter of the name instead of
- * crowding it. Buttons sit at fixed screen angles; the compass
+ * 185px from a centre at (+40, hero centre), so only the
+ * compass's right half is visible and its right edge stops at
+ * x=260 — clear of the name and the logo. The disc is 440px
+ * (round 7, 4 Dec 2026: shrunk from 580px, vertically centred in
+ * the hero, opacity 0.85) and the content sits clear of it. The
+ * disc lives in its own fixed layer at z-[5], BELOW the hero
+ * content (z-10), so the title can never be cut off by it; the
+ * buttons stay in the z-40 nav in a container with identical
+ * geometry. Buttons sit at fixed screen angles; the compass
  * case stays still behind them and only its rose + needle turn.
  * The compass is a soft disc (circular mask + radial edge fade), a
  * subtle accent that never competes with the main content. There is NO divider line between the
@@ -66,9 +72,9 @@ import { ArmillarySphere } from "./ArmillarySphere";
 const STEP = 22; // degrees between neighbouring items on the wheel:
   // widened 3 Dec 2026 (was 14 with 7 items) so the 5 main icons
   // are not crowded on the orbit arc
-const RADIUS = 265; // px from the wheel centre to each menu button
-  // (was 230; enlarged again in round 6, 4 Dec 2026, with the
-  // 580px disc so the orbit stays on the brass near the rim)
+const RADIUS = 185; // px from the wheel centre to each menu button
+  // (was 265; shrunk in round 7, 4 Dec 2026, with the 440px disc
+  // so the orbit stays on the brass near the rim)
 
 interface MenuItem {
   id: PageId;
@@ -154,208 +160,191 @@ export const GameMenu: React.FC<GameMenuProps> = ({
         disc (same angles relative to the disc centre) — they are
         NOT moved relative to the compass. The compass turns slowly
         in place; the buttons below are placed at FIXED screen
-        positions on its outer edge and never move. */}
+        positions on its outer edge and never move.
+        ROUND 7 (4 Dec 2026 · user spec, 4 points — the live site at
+        his ~110% zoom / 981px viewport collided the name with the
+        buttons, and he wants the compass smaller and tidier):
+        (1) disc shrinks 580px → 440px, centred vertically in the
+        hero (top 50% + translateY(-50%)), centre x=+40 so its
+        right edge stops at x=260, opacity 0.85; (2) black removed:
+        no drop-shadow on the rose/needle layer, buttons are
+        transparent with only the gold ring (active: gold ring +
+        translucent gold tint, hover: translucent gold tint);
+        (3) LAYERS SPLIT — the disc lives in its own fixed layer
+        at z-[5], BELOW the hero content (z-10), so the title/logo
+        can never be cut off by it; the buttons stay in the z-40
+        nav in a separate container with IDENTICAL geometry to the
+        disc wrapper, so their orbit positions do not change;
+        (4) buttons 70px → 56px, icons 30px → 24px, orbit radius
+        265px → 185px, same 22° step and angles, uniform size and
+        even spacing, still on the brass near the rim.
+        ROUND 8 (4 Dec 2026 · user redirect, before the round-8
+        preview: "kompasnya buat di pojok kek tadi juga bagus" and
+        "menunya jangan transparan, supaya kelihatan"): the disc
+        goes BACK in the top-left corner (top-0, like rounds 4-6),
+        NOT vertically centred — 440px, centre x=+40, right edge
+        x=260, opacity 0.85. The round-8 background fill (index.css
+        .parchment-bg: softened corner vignette, larger warm glow
+        behind the compass, lifted bottom-left glow and left
+        contour rings) still applies, so the black void under the
+        corner-placed disc is filled with the same main-page
+        background. The menu buttons go back to SOLID fills
+        (active bg-[#0b0a09], inactive bg-[#14100b], with shadows)
+        so they are clearly visible against the brass — the round-7
+        transparent buttons were too faint. Same 56px size, 24px
+        icons, 185px radius, same angles. */}
+    {/* DISC LAYER — the 3D brass compass only, NO buttons. Two fixed
+        layers, both BELOW the hero content (z-10) and the navbar
+        (z-40), so the title, the logo and the name can never be
+        covered by it. Geometry (both layers): 440px square,
+        left -180px (centre x=+40, right edge x=260), top-0 so the
+        disc sits in the top-left corner (round 8, 4 Dec 2026).
+        ROUND 12 (4 Dec 2026 · the user's diagnosis, applied
+        verbatim): the black / "small" compass survived rounds
+        9-11 because GameMenu lived inside App.tsx's `relative
+        z-10` content wrapper — a stacking context that isolated
+        the case's mix-blend-mode: lighten from the page
+        background. GameMenu is now a direct child of App's root
+        div (sibling of Atmosphere), so lighten finally blends
+        into the z-0 background. Alignment re-measured by the
+        user: the case photo is off-centre (brass ring ~12px
+        low), so the case img is now translate(1.31%, -2.8%)
+        scale(1.4); the rose PNG ball sits ~58px above the dial
+        centre, so the inner layer is now pivot 51.05% / 49.8%
+        with the img at translate(1.23%, 2.05%) scale(1.26) —
+        and the PNG needle (~493px reach) no longer sweeps the
+        bezel past the dial glass (~460px). No contrast() filter
+        anywhere (checked — none existed, none added). The tilt
+        stays REMOVED (round 10): the case sits
+        straight/upright, centred exactly on the button orbit.
+        Engineering facts kept from earlier rounds: the case DOES
+        NOT turn — only the rose + needle turn, 120s/turn around
+        the rose's own centre. Both image layers are scaled
+        inside the mask so the brass (only ~84% of the square
+        photo) fills the whole disc and reaches past the buttons
+        (rounds 1-2). Rim fade is a hairline (#000 98% →
+        transparent 100%, ~4px, round 9) so bright brass reaches
+        the very rim. NO drop-shadow on the disc (round 3) or on
+        the rose/needle layer (round 7). FALLBACKS: the user
+        uploads both images himself to public/images/ (binaries
+        cannot be pushed by snapshot) — until compass-3d.jpg
+        exists, its img onError flips layer 1 to the SVG armillary
+        sphere (ArmillarySphere.tsx, idPrefix "menu"); the inner
+        PNG only renders with the photo, never over the fallback
+        sphere, and its onError hides just that layer. Full
+        round-by-round history: DESIGN.md. */}
+    {/* LAYER 1: case (JPG) — blend langsung ke background halaman */}
+    <div
+      aria-hidden="true"
+      className="hidden lg:block fixed z-[5] pointer-events-none"
+      style={{ left: -180, top: 0, width: 440, height: 440, mixBlendMode: "lighten" }}
+    >
+      {compassOk ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 overflow-hidden rounded-full"
+          style={{
+            maskImage: "radial-gradient(circle at 50% 50%, #000 98%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(circle at 50% 50%, #000 98%, transparent 100%)",
+          }}
+        >
+          <img
+            src="/images/compass-3d.jpg"
+            alt=""
+            draggable={false}
+            onError={() => setCompassOk(false)}
+            className="h-full w-full object-cover"
+            style={{ transform: "translate(1.31%, -2.8%) scale(1.4)", opacity: 0.85 }}
+          />
+        </div>
+      ) : (
+        <ArmillarySphere idPrefix="menu" />
+      )}
+    </div>
+
+    {/* LAYER 2: sheen + inner (PNG), tanpa blend */}
+    <div
+      aria-hidden="true"
+      className="hidden lg:block fixed z-[6] pointer-events-none"
+      style={{ left: -180, top: 0, width: 440, height: 440, opacity: 0.85 }}
+    >
+      {/* Sheen: the same pale cold-gold radial-gradient as before
+          (circle at 68% 26%, rgba(255,240,212,0.18) 0%,
+          rgba(255,240,212,0.05) 34%, transparent 62%). It used
+          to sit UNDER the opaque case image in the single layer,
+          so it was invisible; in layer 2 it finally lies ON TOP
+          of the case — a soft light sheen over the brass. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 rounded-full"
+        style={{
+          background:
+            "radial-gradient(circle at 68% 26%, rgba(255,240,212,0.18) 0%, rgba(255,240,212,0.05) 34%, transparent 62%)",
+        }}
+      />
+      {/* THE INNER LAYER: the 3D star rose + needle in ONE
+          transparent PNG (compass-inner-3d.png, 1600x1600 — the
+          same size as the case image, so it overlays exactly),
+          turning slowly (120s/turn) around the rose's own centre
+          (transform-origin 51.05% 49.8%, round 12). NO drop-shadow (round 7),
+          NO blend (round 11) — lighten would wash out the black
+          needle. Renders only with the photo, never over the
+          fallback sphere; if the PNG has not been uploaded yet,
+          onError hides just this layer and the plain-dial
+          compass shows on its own. */}
+      {compassOk && innerOk && (
+        <div
+          aria-hidden="true"
+          className="needle-spin absolute inset-0"
+          style={{ transformOrigin: "51.05% 49.8%" }}
+        >
+          <img
+            src="/images/compass-inner-3d.png"
+            alt=""
+            draggable={false}
+            onError={() => setInnerOk(false)}
+            className="h-full w-full object-cover"
+            style={{ transform: "translate(1.23%, 2.05%) scale(1.26)" }}
+          />
+        </div>
+      )}
+    </div>
+
+    {/* BUTTONS NAV — the 5 orbit menu buttons only, in the z-40 nav
+        ABOVE the hero content (z-10), so they stay clickable and
+        visible. The container has IDENTICAL geometry to the disc
+        layer above (440px, left -180px, top-0), so the buttons'
+        orbit positions do not change at all — the split is purely
+        a z-index split, not a move. */}
     <nav
       aria-label="Section menu"
       className="hidden lg:block fixed left-0 top-0 bottom-0 z-40 pointer-events-none"
     >
       <div
-        aria-hidden="true"
-        className="absolute left-[-290px] top-0 h-[580px] w-[580px]"
+        className="absolute"
+        style={{
+          left: -180,
+          top: 0,
+          width: 440,
+          height: 440,
+        }}
       >
-        {/* ROUND 3 (4 Dec 2026 · user, frustrated: "masih ADA GAP.
-            UDAH HAPUS AJA ITU HITAM-HITAM DI BAWAH KOMPAS BIAR
-            GAPERLU DI ISI"): the black UNDER the compass is deleted,
-            not filled. What read as a black patch pooling under the
-            disc was the disc's own drop-shadow (0 18px 32px black,
-            offset downward) plus the dark radial glow behind it.
-            BOTH are gone now: no drop-shadow on the disc, no dark
-            glow layer behind it. The compass sits cleanly on the
-            page background — the brass melts into the page at the
-            rim, nothing black pooling beneath it. The pale
-            cold-gold top-right light stays (it is light, not
-            black). The small drop-shadow on the rose/needle layer
-            stays too — it grounds the rose on the dial, it is not
-            under the compass. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle at 68% 26%, rgba(255,240,212,0.18) 0%, rgba(255,240,212,0.05) 34%, transparent 62%)",
-          }}
-        />
-        {/* THE CENTREPIECE: 3D BRASS COMPASS (3 Dec 2026 · replaces
-            the armillary sphere, like the gear before it): the
-            user's antique brass compass photo (compass-3d.jpg, a
-            clean render with no watermark, 1600x1600) — but the
-            CASE DOES NOT TURN. Correction 3 Dec 2026 (user:
-            "bukan berputar gitu, tapi isi kompasnya yang muter"):
-            like a real compass, the brass case stays STATIC and
-            only the NEEDLE inside turns, slowly at 120s per turn
-            (needle-spin in index.css; felt but not distracting,
-            per the user's "harus terasa tapi tidak mengganggu
-            dan dapat dinikmati"). The rotating part is the
-            multi-pointed STAR ROSE plus the needle, together in
-            ONE 3D image layer (compass-inner-3d.png, 1600x1600
-            transparent PNG: a 3D eight-pointed star rose with
-            metallic highlights, the 3D-rendered black needle
-            lying diagonally across it, and a brass centre pin —
-            background already removed), layered on top of the
-            static photo at exactly the same size and position
-            and turning with it — NOT a flat SVG drawing (the
-            user: "ga 3d dong"). The inner PNG is the same size
-            as the case image, so it overlays exactly: the rose
-            points reach the degree ring, the needle sits
-            diagonally across it, and the brass pin sits exactly
-            on the photo's own centre pin. A subtle CSS
-            drop-shadow grounds the rose and needle on the dial.
-            The photo itself is the NEW plain-dial render
-            (compass-3d-no-rose.jpg uploaded by the user as
-            compass-3d.jpg): brass case, plain dial with only
-            the degree ring and the centre brass pin — no rose,
-            no needle — so nothing is doubled. The photo is
-            square on a dark background, so it sits inside a
-            circular mask (rounded-full + overflow-hidden) with
-            a soft radial edge fade, and the disc reads as a
-            real brass object, not a pasted square. The menu
-            buttons below stay FIXED on the disc's outer edge and
-            never move. The warm glows above stay outside the
-            disc (a radial glow is rotation-invariant and must
-            not spin with the inner layer).
-            PIVOT (measured, not guessed): the rose is a
-            symmetric 8-pointed star, so its centre is its
-            alpha-bbox centre — (800, 776) in the 1600px frame,
-            i.e. 48.5% down the frame, not 50%: the dial centre
-            sits slightly above the image centre. The rotating
-            layer therefore uses transform-origin "50% 48.5%",
-            so the rose turns around its own centre instead of
-            wobbling around the image centre (verified by
-            compositing the two images: the rose reaches the
-            degree ring symmetrically on all four sides).
-            FALLBACKS: the user uploads both images himself to
-            public/images/ (binaries cannot be pushed by snapshot)
-            — compass-3d.jpg and compass-inner-3d.png. Until the
-            compass exists, the img's onError flips to the SVG
-            armillary sphere (ArmillarySphere.tsx, idPrefix "menu")
-            and the site never shows a broken image; the inner
-            layer only renders with the photo, never over the
-            fallback sphere. Until the inner PNG exists, its img's
-            onError hides just that layer and the plain-dial
-            compass shows on its own (it still looks fine).
-            The intermediate compass-rose-3d.png and
-            compass-needle-3d.png are NOT used on the site.
-            TILTED PLACEMENT (3 Dec 2026 · user: "buat dia agak
-            miring gitu penempatannya"): the whole disc wrapper is
-            shifted slightly diagonally (up-right) and rotated -10deg
-            — now that the case is static, the tilt is genuinely
-            visible on the case itself (its ring and crown sit at a
-            slant), not just a phase shift. The tilt lives on this
-            wrapper, NOT on the spinning needle inside, so the
-            needle still turns around the disc's own centre.
-            SCALE-UP, NOT A BIGGER DISC (4 Dec 2026 · user: "batalkan
-            semua perubahan tadi... kompasnya gedein aja biar menuhin
-            gap hitam itu, jadinya menu itu ada di atas kompas"):
-            the 650px-disc enlargement (commit f75ea97f) was REVERTED
-            — the disc stays 450px and the buttons stay at 210px
-            radius and DO NOT MOVE. Root cause of the black gap: the
-            compass photo is square and the brass circle only
-            occupies ~84% of its width, so inside the 450px circular
-            mask the visible brass ended at ~189px radius while the
-            buttons sit at 210px — a black ring of the photo's own
-            dark background between brass and buttons. Fix: BOTH
-            image layers (case photo and inner rose+needle PNG) are
-            scaled 1.35x inside the mask (transform scale on the imgs
-            themselves — the rotation animation owns the inner
-            layer's transform, so the scale must live on the img,
-            not the animated div). Brass radius becomes ~255px, so
-            the brass fills the whole disc and reaches well past the
-            buttons: the menu now sits ON TOP of bright brass.
-            ROUND 2 (4 Dec 2026 · user: "ada gap hitam itu" on the
-            preview): 1.2x was not enough — the buttons straddled
-            the rim, half on brass, half hanging off into the dark
-            halo, because the radial edge fade (#000 86% →
-            transparent 98%) was already dimming the brass exactly
-            where the buttons sit (210px = 93% of the 225px disc
-            radius). So the scale went 1.2x → 1.35x AND the fade
-            was pushed later and shortened (#000 94% → transparent
-            99.5%): the brass stays bright under the buttons and
-            only melts into the background at the very rim. The
-            scale is centred, so the rose/needle stay aligned with
-            the dial (pivot stays 50% / 48.5%, off by ~1px) and the
-            hero padding does not change.
-            ROUND 3 (4 Dec 2026 · user: "masih ADA GAP. UDAH HAPUS
-            AJA ITU HITAM-HITAM DI BAWAH KOMPAS BIAR GAPERLU DI
-            ISI"): the black under the compass is DELETED, not
-            filled. The drop-shadow on the disc (0 18px 32px black)
-            and the dark radial glow behind it are removed, so no
-            black shadow or halo pools under the disc. */}
-        <div
-          className="absolute inset-0"
-          style={{ transform: "translate(14px, -10px) rotate(-10deg)" }}
-        >
-          {compassOk ? (
-            <>
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 overflow-hidden rounded-full"
-                style={{
-                  maskImage:
-                    "radial-gradient(circle at 50% 50%, #000 94%, transparent 99.5%)",
-                  WebkitMaskImage:
-                    "radial-gradient(circle at 50% 50%, #000 94%, transparent 99.5%)",
-                }}
-              >
-                <img
-                  src="/images/compass-3d.jpg"
-                  alt=""
-                  draggable={false}
-                  onError={() => setCompassOk(false)}
-                  className="h-full w-full object-cover"
-                  style={{ transform: "scale(1.35)" }}
-                />
-              </div>
-              {/* THE INNER LAYER: the 3D star rose + needle in ONE
-                  transparent PNG (compass-inner-3d.png, 1600x1600
-                  — the same size as the case image, so it overlays
-                  exactly), turning slowly (120s/turn) around the
-                  rose's own centre (transform-origin 50% 48.5%:
-                  the dial centre sits slightly above the image
-                  centre, measured from the rose's alpha bbox).
-                  A subtle drop-shadow grounds the rose and needle
-                  on the dial. If the PNG has not been uploaded
-                  yet, onError hides just this layer and the
-                  plain-dial compass shows on its own. */}
-              {innerOk && (
-                <div
-                  aria-hidden="true"
-                  className="needle-spin absolute inset-0"
-                  style={{ transformOrigin: "50% 48.5%" }}
-                >
-                  <img
-                    src="/images/compass-inner-3d.png"
-                    alt=""
-                    draggable={false}
-                    onError={() => setInnerOk(false)}
-                    className="h-full w-full object-cover"
-                    style={{
-                      filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.55))",
-                      transform: "scale(1.35)",
-                    }}
-                  />
-                </div>
-              )}
-            </>
-          ) : (
-            <ArmillarySphere idPrefix="menu" />
-          )}
-        </div>
-
         {/* Menu buttons, FIXED in place, orbiting right on the
             compass's outer edge. Each button sits at its fixed
             orbit angle; unlike the old bring-to-centre wheel,
             nothing here rotates, so every button is always in the
-            same place and always clickable. */}
+            same place and always clickable. ROUND 8 (4 Dec 2026):
+            SOLID fills are back (the user: "menunya jangan
+            transparan, supaya kelihatan") — active bg-[#0b0a09],
+            inactive bg-[#14100b], with shadows, so the buttons
+            read clearly against the brass. The round-7 transparent
+            buttons were too faint on the bright dial.
+            ROUND 9 (4 Dec 2026 · user: "masih ada itu hitam2nya"):
+            the five SOLID BLACK circles on the brass were the most
+            prominent black on the compass itself — so the fills are
+            now dark BRONZE #3a2f1e (warm, clearly darker than the
+            bright brass dial so the icons stay readable, but NOT
+            black), gold ring kept, active keeps its gold ring. */}
         {MENU_ITEMS.map((item, i) => {
           const Icon = item.icon;
           const isActive = currentPage === item.id;
@@ -374,14 +363,14 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 aria-label={`Go to ${PAGE_LABELS[item.id]} page`}
                 aria-current={isActive ? "page" : undefined}
                 title={PAGE_LABELS[item.id]}
-                className={`pointer-events-auto flex h-[70px] w-[70px] items-center justify-center rounded-full border-2 transition-colors duration-300 ${
+                className={`pointer-events-auto flex h-[56px] w-[56px] items-center justify-center rounded-full border-2 transition-colors duration-300 ${
                   isActive
-                    ? "sphere-btn-active border-[#B59E72] bg-[#0b0a09] shadow-lg shadow-black/30"
-                    : "border-[#5c4928] bg-[#14100b] text-[#CFC6B4] shadow-md hover:border-[#B59E72]"
+                    ? "border-[#B59E72] bg-[#3a2f1e] text-[#B59E72]"
+                    : "border-[#5c4928] bg-[#3a2f1e] text-[#CFC6B4] hover:border-[#B59E72]"
                 }`}
               >
                 <Icon
-                  className={`h-[30px] w-[30px] ${isActive ? "text-[#B59E72]" : ""}`}
+                  className={`h-[24px] w-[24px] ${isActive ? "text-[#B59E72]" : ""}`}
                   aria-hidden="true"
                 />
               </button>
@@ -394,7 +383,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                   with the name. */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#0b0a09]/90 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#B59E72] shadow-lg opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
+                className="pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#0b0a09]/90 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#B59E72] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"
               >
                 {PAGE_LABELS[item.id]}
               </span>
