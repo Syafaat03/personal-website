@@ -184,7 +184,7 @@ export const Hero: React.FC<HeroProps> = ({
             <p className="text-[11px] leading-tight text-[#CFC6B4] mt-0.5">
               AI Engineer
             </p>
-            <p className="text-[11px] font-semibold leading-tight text-[#B59E72] mt-0.5">
+            <p className="text-[11px] font-sans font-semibold tabular-nums leading-tight text-[#B59E72] mt-0.5">
               GPA 3.81
             </p>
           </div>
@@ -295,10 +295,18 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Role subtitle, clearly larger and warmer than the
                   description below it (final polish, 3 Dec 2026):
                   text-xl semibold champagne vs text-sm muted grey,
-                  so the reading flow is name -> role -> tagline. */}
-              <h2 className="text-xl font-semibold tracking-wide text-[#B59E72] mt-3 font-sans">
-                AI &amp; Computer Vision | Computer Systems Graduate
-              </h2>
+                  so the reading flow is name -> role -> tagline.
+                  ROUND 30 (5 Dec 2026): all THREE job targets,
+                  ordered by proficiency — AI Engineer, Data
+                  Analyst, IT Support — separated by middots, so
+                  an HR hiring for Data Analyst or IT Support no
+                  longer skips him as "AI only". A <p>, not an
+                  <h2>: the global h1/h2 rule in index.css forces
+                  every h2 into Cinzel, and the role line must
+                  render in clean sans. */}
+              <p className="text-xl font-semibold tracking-wide text-[#B59E72] mt-3 font-sans">
+                AI Engineer · Data Analyst · IT Support
+              </p>
             </div>
             <p className="hero-anim text-sm text-[#CFC6B4] leading-relaxed max-w-xl font-sans" style={{ "--hero-delay": "240ms" } as React.CSSProperties}>
               Computer Systems graduate from{" "}
@@ -445,8 +453,11 @@ export const Hero: React.FC<HeroProps> = ({
                   ProjectsSection, where the thesis is explained).
                   Translucent dark glass with backdrop blur, so
                   the photo shows through faintly behind it; stat
-                  numbers are Cormorant Garamond (.font-stat)
-                  with tabular numerals. The panel is CENTRED on
+                  numbers are a clean sans (Montserrat, .font-stat)
+                  with tabular numerals — ROUND 30 (5 Dec 2026):
+                  Cormorant/Cinzel digits read ambiguously
+                  ("3.81" as "3.8I", "10" as "IO"), so the serif
+                  stat font is gone. The panel is CENTRED on
                   the photo's bottom edge (left-1/2,
                   -translate-x-1/2, 32px below the edge) with
                   equal margins on both sides — it hangs off no

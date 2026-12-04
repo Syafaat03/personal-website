@@ -33,6 +33,21 @@ import { EducationBoxes } from "./EducationSection";
  * keep working as deep links — the menu just points here instead.
  * AboutSection is NOT touched (no buttons, no links — the user
  * explicitly vetoed that).
+ * ROUND 30 (5 Dec 2026 · area 3): the page still scrolled a
+ * little on desktop, so the chrome is compacted — section top
+ * padding 96px → 88px (the fixed navbar is 84px tall: py-5 40px
+ * + 44px buttons, so 88px still clears it), header tightened
+ * (label mt-3 → mt-2, h2 leading 1.5 → 1.15, intro
+ * leading-relaxed → leading-snug + mt-1, header mb-4 → mb-3),
+ * tab buttons 40px → 36px on lg (40px kept below lg for touch)
+ * + tab row mb-4 → mb-3, credential panel py-3.5 → py-2.5.
+ * The Skills tab is compacted WITHOUT touching
+ * SkillsSection.tsx (SkillsInventoryPanel takes no props): the
+ * panel is wrapped in a div whose [&>div]:py-2.5 trims the
+ * panel's own py-3.5 to py-2.5. The standalone #/skills page
+ * is untouched — the wrapper lives only in this file. The
+ * description's em dash is also gone (round 30: no em dashes
+ * in rendered text).
  */
 
 type CredTabId = "skills" | "education" | "certifications" | "training";
@@ -104,12 +119,12 @@ export const CredentialsSection: React.FC = () => {
   };
 
   return (
-    <section id="credentials" className="pt-[88px] md:pt-[96px] pb-6">
+    <section id="credentials" className="pt-[88px] pb-6">
       <PageShell>
         {/* Section Header — same left-aligned style as the other
             pages: ornamental divider, small label, title,
             one-line description. */}
-        <div className="mb-4">
+        <div className="mb-3">
           <div className="reveal reveal--slide">
             {/* Ornamental title divider */}
             <div className="flex items-center gap-3 max-w-2xl" aria-hidden="true">
@@ -118,17 +133,17 @@ export const CredentialsSection: React.FC = () => {
               <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
             </div>
 
-            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3">
+            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-2">
               <ContourMark className="w-5 h-5" />
               Credentials
             </span>
 
-            <h2 className="text-[27px] sm:text-[32px] font-semibold text-[#F2EBDD] tracking-tight mt-2">
+            <h2 className="text-[27px] sm:text-[32px] font-semibold text-[#F2EBDD] tracking-tight leading-[1.15] mt-2">
               Education &amp; Skills
             </h2>
           </div>
-          <p className="text-[13px] text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-            Skills inventory, academic degree, certifications, and training — everything in one place.
+          <p className="text-[13px] text-[#CFC6B4] leading-snug font-sans max-w-2xl mt-1 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+            Skills inventory, academic degree, certifications, and training, all in one place.
           </p>
         </div>
 
@@ -136,7 +151,7 @@ export const CredentialsSection: React.FC = () => {
             Skills category tabs (active = solid gold). Counts
             computed from the data, like the inventory tabs. */}
         <div
-          className="flex flex-wrap gap-2 mb-4 reveal"
+          className="flex flex-wrap gap-2 mb-3 reveal"
           role="tablist"
           aria-label="Credentials"
         >
@@ -157,7 +172,7 @@ export const CredentialsSection: React.FC = () => {
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
                 onKeyDown={(e) => onKeyDown(e, idx)}
-                className={`min-h-[40px] px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
+                className={`min-h-[40px] lg:min-h-[36px] px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
                   isActive
                     ? "bg-[#B59E72] text-[#1a1510] border border-[#B59E72]"
                     : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5 hover:border-[#B59E72]/60"
@@ -188,9 +203,17 @@ export const CredentialsSection: React.FC = () => {
           className="[animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none]"
         >
           {activeTab === "skills" ? (
-            <SkillsInventoryPanel />
+            /* ROUND 30: SkillsInventoryPanel takes no props and
+               SkillsSection.tsx is off-limits, so the panel is
+               compacted from here with a wrapper class — the
+               [&>div] override trims the panel root's own
+               py-3.5 to py-2.5. Standalone #/skills is
+               untouched: this wrapper exists only on this page. */
+            <div className="[&>div]:py-2.5">
+              <SkillsInventoryPanel />
+            </div>
           ) : (
-            <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-3.5 py-3.5 sm:px-4">
+            <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-3.5 py-2.5 sm:px-4">
               {/* Ornamental corners */}
               <span aria-hidden="true" className="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2 border-[#B59E72] rounded-tl-lg" />
               <span aria-hidden="true" className="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2 border-[#B59E72] rounded-tr-lg" />

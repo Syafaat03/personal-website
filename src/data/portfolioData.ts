@@ -110,57 +110,6 @@ about: {
 
   featuredProjects: [
     {
-      id: "project-08",
-      number: "08",
-
-      title: "DigiTanah: Browser-Based Land Parcel Digitisation Tool",
-
-      subtitle: "Surat Ukur × GNSS Points to DXF, ATR/BPN Field Work",
-
-      badge: "Land Surveying & Web App",
-
-      summary:
-        "A browser-based tool that turns Surat Ukur scans and GNSS point files into DXF parcel drawings for land surveying work, with all processing done in the browser.",
-
-      problem:
-        "Digitising land parcels from paper Surat Ukur documents and GNSS field data by hand in CAD is slow, and surveyors need a fast way to turn scans and point files into usable DXF drawings.",
-
-      approach:
-        "Surat Ukur mode matches Excel or CSV parcel data with a scanned Surat Ukur PDF through OCR or row order, then digitises parcels to DXF with layers for boundaries, NIB, Surat Ukur numbers, rights, and roads at 1:2500 scale. Titik EGStar mode converts CSV or DXF GNSS points into DXF points and labels in TM-3 zone 48.1. Everything runs in the browser, and results download as DXF, CSV, or a ZIP with DXF, PDF, and an underlay script.",
-
-      technologies: [
-        "JavaScript",
-        "PDF.js",
-        "SheetJS",
-        "Tesseract.js",
-        "DXF",
-        "TM-3 Zone 48.1",
-        "GitHub Pages",
-      ],
-
-      result:
-        "Built for daily use in ATR/BPN field work, the tool is live on GitHub Pages and turns a scanned Surat Ukur and its parcel data into a layered DXF drawing without installing software or sending files to a server.",
-
-      keyMetrics: [
-        {
-          label: "Modes",
-          value: "2",
-        },
-        {
-          label: "Scale",
-          value: "1:2500",
-        },
-        {
-          label: "Processing",
-          value: "In-browser",
-        },
-      ],
-
-      type: "web_app",
-      link: "https://Syafaat03.github.io/digitasi-surat-ukur/",
-    },
-
-    {
       id: "project-01",
       number: "01",
 
@@ -213,8 +162,213 @@ about: {
     },
 
     {
-      id: "project-02",
+      id: "project-08",
       number: "02",
+
+      title: "DigiTanah: Browser-Based Land Parcel Digitisation Tool",
+
+      subtitle: "Surat Ukur × GNSS Points to DXF, ATR/BPN Field Work",
+
+      badge: "Land Surveying & Web App",
+
+      summary:
+        "A browser-based tool that turns Surat Ukur scans and GNSS point files into DXF parcel drawings for land surveying work, with all processing done in the browser.",
+
+      problem:
+        "Digitising land parcels from paper Surat Ukur documents and GNSS field data by hand in CAD is slow, and surveyors need a fast way to turn scans and point files into usable DXF drawings.",
+
+      approach:
+        "Surat Ukur mode matches Excel or CSV parcel data with a scanned Surat Ukur PDF through OCR or row order, then digitises parcels to DXF with layers for boundaries, NIB, Surat Ukur numbers, rights, and roads at 1:2500 scale. Titik EGStar mode converts CSV or DXF GNSS points into DXF points and labels in TM-3 zone 48.1. Everything runs in the browser, and results download as DXF, CSV, or a ZIP with DXF, PDF, and an underlay script.",
+
+      technologies: [
+        "JavaScript",
+        "PDF.js",
+        "SheetJS",
+        "Tesseract.js",
+        "DXF",
+        "TM-3 Zone 48.1",
+        "GitHub Pages",
+      ],
+
+      result:
+        "Built for daily use in ATR/BPN field work, the tool is live on GitHub Pages and turns a scanned Surat Ukur and its parcel data into a layered DXF drawing without installing software or sending files to a server.",
+
+      keyMetrics: [
+        {
+          label: "Modes",
+          value: "2",
+        },
+        {
+          label: "Scale",
+          value: "1:2500",
+        },
+        {
+          label: "Processing",
+          value: "In-browser",
+        },
+      ],
+
+      type: "web_app",
+      link: "https://Syafaat03.github.io/digitasi-surat-ukur/",
+    },
+
+    {
+      id: "project-07",
+      number: "03",
+
+      title:
+        "Poultry Disease Classification from Droppings Images Using CNN and ResNet50",
+
+      subtitle: "CNN vs ResNet50, Non-Invasive Poultry Health Screening",
+
+      badge: "AI & Computer Vision",
+
+      summary:
+        "A deep-learning image classification pipeline identifying poultry health conditions from droppings images using CNN and ResNet50.",
+
+      problem:
+        "Manual poultry health monitoring can be slow and inconsistent. Image-based screening provides a potential non-invasive alternative for preliminary disease classification.",
+
+      approach:
+        "Preprocessed 8,068 images across four classes and trained a custom CNN alongside ResNet50, comparing their learning curves, accuracy, loss, and confusion matrices.",
+
+      technologies: [
+        "Python",
+        "CNN",
+        "ResNet50",
+        "TensorFlow",
+        "OpenCV",
+        "Image Preprocessing",
+        "Confusion Matrix Analysis",
+      ],
+
+      result:
+        "The custom CNN outperformed ResNet50, achieving 90.09% test accuracy compared with 67.41% for ResNet50.",
+
+      keyMetrics: [
+        {
+          label: "CNN Accuracy",
+          value: "90.09%",
+        },
+        {
+          label: "ResNet50 Accuracy",
+          value: "67.41%",
+        },
+        {
+          label: "Dataset Size",
+          value: "8,068 images",
+        },
+      ],
+
+      type: "ml_classification",
+    },
+
+    {
+      id: "project-06",
+      number: "04",
+
+      title: "Predicting 30-Day Hospital Readmission for Diabetic Patients",
+
+      subtitle: "XGBoost × Random Forest, UCI Diabetes 130-US Hospitals Dataset",
+
+      badge: "Data & Machine Learning",
+
+      summary:
+        "A machine learning pipeline predicting 30-day hospital readmission for diabetic patients using structured electronic health record data.",
+
+      problem:
+        "Hospital readmission prediction is challenging because EHR datasets are high-dimensional, contain missing values, and often suffer from class imbalance.",
+
+      approach:
+        "Cleaned and encoded the UCI Diabetes 130-US Hospitals dataset, applied imputation and SMOTE, then trained and compared XGBoost and Random Forest classifiers using multiple evaluation metrics.",
+
+      technologies: [
+        "Python",
+        "XGBoost",
+        "Random Forest",
+        "Scikit-learn",
+        "SMOTE",
+        "KNN Imputation",
+        "Pandas",
+        "GridSearchCV",
+      ],
+
+      result:
+        "XGBoost achieved the best balance of accuracy and F1-score, while Random Forest achieved a near-perfect ROC-AUC but lower recall.",
+
+      keyMetrics: [
+        {
+          label: "Best Accuracy",
+          value: "64.7%",
+        },
+        {
+          label: "Best ROC-AUC",
+          value: "0.9999",
+        },
+        {
+          label: "Dataset Size",
+          value: "101,766 rows",
+        },
+      ],
+
+      type: "ml_classification",
+    },
+
+    {
+      id: "project-03",
+      number: "05",
+
+      title: "Water Level Automatic and Monitoring System",
+
+      subtitle: "ESP32 × HC-SR04 × ThingsBoard Cloud (IoT Capstone Project)",
+
+      badge: "IoT & Embedded Systems",
+
+      summary:
+        "An automated water tank monitoring and pump control system using ultrasonic sensing, ESP32, and cloud dashboarding.",
+
+      problem:
+        "Conventional tank monitoring using manual checks or float switches provides limited visibility and lacks remote monitoring, historical data, and early-warning mechanisms.",
+
+      approach:
+        "An HC-SR04 ultrasonic sensor measures water level while an ESP32 calculates tank percentage, controls a relay-driven pump, displays readings on an OLED, and sends data to ThingsBoard Cloud through WiFi.",
+
+      technologies: [
+        "ESP32",
+        "HC-SR04 Ultrasonic Sensor",
+        "OLED 128x64 (I2C)",
+        "Relay Module",
+        "Buzzer",
+        "ThingsBoard Cloud",
+        "Arduino IDE",
+        "MQTT/HTTP",
+        "IoT",
+      ],
+
+      result:
+        "The system automatically activates the pump and buzzer at low water levels and cuts the pump at high levels, with real-time monitoring and control through the ThingsBoard dashboard.",
+
+      keyMetrics: [
+        {
+          label: "Critical Low Threshold",
+          value: "≤ 5%",
+        },
+        {
+          label: "Overflow Cutoff",
+          value: "≥ 90%",
+        },
+        {
+          label: "Team Size",
+          value: "3",
+        },
+      ],
+
+      type: "iot_embedded",
+    },
+
+    {
+      id: "project-02",
+      number: "06",
 
       title:
         "Analysis and Prediction of Customer Count, Permanent Reconnection, and New Connections (Kerja Praktik)",
@@ -266,105 +420,8 @@ about: {
     },
 
     {
-      id: "project-03",
-      number: "03",
-
-      title: "Water Level Automatic and Monitoring System",
-
-      subtitle: "ESP32 × HC-SR04 × ThingsBoard Cloud (IoT Capstone Project)",
-
-      badge: "IoT & Embedded Systems",
-
-      summary:
-        "An automated water tank monitoring and pump control system using ultrasonic sensing, ESP32, and cloud dashboarding.",
-
-      problem:
-        "Conventional tank monitoring using manual checks or float switches provides limited visibility and lacks remote monitoring, historical data, and early-warning mechanisms.",
-
-      approach:
-        "An HC-SR04 ultrasonic sensor measures water level while an ESP32 calculates tank percentage, controls a relay-driven pump, displays readings on an OLED, and sends data to ThingsBoard Cloud through WiFi.",
-
-      technologies: [
-        "ESP32",
-        "HC-SR04 Ultrasonic Sensor",
-        "OLED 128x64 (I2C)",
-        "Relay Module",
-        "Buzzer",
-        "ThingsBoard Cloud",
-        "Arduino IDE",
-        "MQTT/HTTP",
-        "IoT",
-      ],
-
-      result:
-        "The system automatically activates the pump and buzzer at low water levels and cuts the pump at high levels, with real-time monitoring and control through the ThingsBoard dashboard.",
-
-      keyMetrics: [
-        {
-          label: "Critical Low Threshold",
-          value: "≤ 5%",
-        },
-        {
-          label: "Overflow Cutoff",
-          value: "≥ 90%",
-        },
-        {
-          label: "Team Size",
-          value: "3",
-        },
-      ],
-
-      type: "iot_embedded",
-    },
-
-    {
-      id: "project-04",
-      number: "04",
-
-      title: "TaskToDo: Student Task Management App",
-
-      subtitle: "Firebase Web App (Team Project)",
-
-      badge: "Web App",
-
-      summary:
-        "A task-management web app for students with progress tracking, task checklists, subtasks, and class-schedule import.",
-
-      problem:
-        "Students need one place to manage coursework deadlines, daily tasks, and class schedules without relying on multiple separate tools.",
-
-      approach:
-        "Built with Firebase. I handled the core application logic and deployment, including authentication, task and checklist state, undo functionality, and dashboard-to-task-list synchronization.",
-
-      technologies: [
-        "Firebase",
-        "Firebase Auth",
-        "JavaScript",
-        "Task Logic",
-        "Deployment",
-      ],
-
-      result:
-        "Delivered a live web app with authentication, an undoable task checklist, synchronized progress tracking, a 7-day task timeline, and schedule import from text or Excel.",
-
-      keyMetrics: [
-        {
-          label: "Team Size",
-          value: "4",
-        },
-        {
-          label: "My Role",
-          value: "Logic & Deployment",
-        },
-      ],
-
-      type: "web_app",
-      link: "https://taskto-19c5f.web.app/#task-1764660475036", // Ganti dengan link web sebenarnya
-    },
-
-    {
       id: "project-05",
-      number: "05",
+      number: "07",
 
       title:
         "Classification of Cervical Precancer Lesion Images Using LAB Color Features and CatBoost Classifier (Biomedical Imaging Project)",
@@ -415,105 +472,48 @@ about: {
     },
 
     {
-      id: "project-06",
-      number: "06",
+      id: "project-04",
+      number: "08",
 
-      title: "Predicting 30-Day Hospital Readmission for Diabetic Patients",
+      title: "TaskToDo: Student Task Management App",
 
-      subtitle: "XGBoost × Random Forest, UCI Diabetes 130-US Hospitals Dataset",
+      subtitle: "Firebase Web App (Team Project)",
 
-      badge: "Data & Machine Learning",
+      badge: "Web App",
 
       summary:
-        "A machine learning pipeline predicting 30-day hospital readmission for diabetic patients using structured electronic health record data.",
+        "A task-management web app for students with progress tracking, task checklists, subtasks, and class-schedule import.",
 
       problem:
-        "Hospital readmission prediction is challenging because EHR datasets are high-dimensional, contain missing values, and often suffer from class imbalance.",
+        "Students need one place to manage coursework deadlines, daily tasks, and class schedules without relying on multiple separate tools.",
 
       approach:
-        "Cleaned and encoded the UCI Diabetes 130-US Hospitals dataset, applied imputation and SMOTE, then trained and compared XGBoost and Random Forest classifiers using multiple evaluation metrics.",
+        "Built with Firebase. I handled the core application logic and deployment, including authentication, task and checklist state, undo functionality, and dashboard-to-task-list synchronization.",
 
       technologies: [
-        "Python",
-        "XGBoost",
-        "Random Forest",
-        "Scikit-learn",
-        "SMOTE",
-        "KNN Imputation",
-        "Pandas",
-        "GridSearchCV",
+        "Firebase",
+        "Firebase Auth",
+        "JavaScript",
+        "Task Logic",
+        "Deployment",
       ],
 
       result:
-        "XGBoost achieved the best balance of accuracy and F1-score, while Random Forest achieved a near-perfect ROC-AUC but lower recall.",
+        "Delivered a live web app with authentication, an undoable task checklist, synchronized progress tracking, a 7-day task timeline, and schedule import from text or Excel.",
 
       keyMetrics: [
         {
-          label: "Best Accuracy",
-          value: "64.7%",
+          label: "Team Size",
+          value: "4",
         },
         {
-          label: "Best ROC-AUC",
-          value: "0.9999",
-        },
-        {
-          label: "Dataset Size",
-          value: "101,766 rows",
+          label: "My Role",
+          value: "Logic & Deployment",
         },
       ],
 
-      type: "ml_classification",
-    },
-
-    {
-      id: "project-07",
-      number: "07",
-
-      title:
-        "Poultry Disease Classification from Droppings Images Using CNN and ResNet50",
-
-      subtitle: "CNN vs ResNet50, Non-Invasive Poultry Health Screening",
-
-      badge: "AI & Computer Vision",
-
-      summary:
-        "A deep-learning image classification pipeline identifying poultry health conditions from droppings images using CNN and ResNet50.",
-
-      problem:
-        "Manual poultry health monitoring can be slow and inconsistent. Image-based screening provides a potential non-invasive alternative for preliminary disease classification.",
-
-      approach:
-        "Preprocessed 8,068 images across four classes and trained a custom CNN alongside ResNet50, comparing their learning curves, accuracy, loss, and confusion matrices.",
-
-      technologies: [
-        "Python",
-        "CNN",
-        "ResNet50",
-        "TensorFlow",
-        "OpenCV",
-        "Image Preprocessing",
-        "Confusion Matrix Analysis",
-      ],
-
-      result:
-        "The custom CNN outperformed ResNet50, achieving 90.09% test accuracy compared with 67.41% for ResNet50.",
-
-      keyMetrics: [
-        {
-          label: "CNN Accuracy",
-          value: "90.09%",
-        },
-        {
-          label: "ResNet50 Accuracy",
-          value: "67.41%",
-        },
-        {
-          label: "Dataset Size",
-          value: "8,068 images",
-        },
-      ],
-
-      type: "ml_classification",
+      type: "web_app",
+      link: "https://taskto-19c5f.web.app/#task-1764660475036", // Ganti dengan link web sebenarnya
     },
   ] as ProjectDetail[],
 
@@ -608,9 +608,9 @@ about: {
     {
       id: "exp-3",
       period: "2026 – Present",
-      role: "Intern",
+      role: "Survey and Mapping Technician Intern",
       institution:
-        "Kementerian Agraria dan Tata Ruang / Badan Pertanahan Nasional (ATR/BPN)",
+        "Ministry of Agrarian Affairs and Spatial Planning / National Land Agency (ATR/BPN)",
       location: "Palembang, Indonesia",
 
       bullets: [
@@ -658,7 +658,7 @@ about: {
     {
       id: "exp-2",
       period: "2024 – 2025",
-      role: "Intern / Praktikan",
+      role: "Data Analyst & IT Support Intern",
       institution: "Perumda Tirta Musi Palembang",
       location: "Palembang, Indonesia",
 

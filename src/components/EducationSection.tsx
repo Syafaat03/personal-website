@@ -27,7 +27,26 @@ const iconMap = {
    training — with zero duplicated box logic. `types` omitted =
    all 10 boxes. Every box appears exactly once across the three
    credential tabs (types read from portfolioData, no invented
-   grouping). */
+   grouping).
+ * ROUND 30 (5 Dec 2026 · area 3): CENTRING RULE — when a tab
+ * holds THREE OR FEWER boxes, the boxes sit CENTRED in the
+ * panel (the 2-box Education / Certifications tabs read as lost
+ * in the wide panel); with MORE THAN THREE items the standard
+ * 2/3/5-column grid stays left-aligned (Training 6, standalone
+ * Education 10). It is a rule on the count, not a one-off for
+ * the current tabs. Mechanism: the centred template is
+ * repeat(N, minmax(0, 256px)) with justify-center — the tracks
+ * span only the N items, so the group centres; below the 256px
+ * cap the tracks share the panel like the normal grid, so sm/lg
+ * keep the same box widths as before, and mobile stays a
+ * full-width single column (base grid-cols-1, the sm: template
+ * only applies from sm up). 256px is the natural box width at
+ * the 1360px PageShell (xl 5-column: (1328 - 4*12) / 5). */
+const CENTRED_COLS: Record<number, string> = {
+  1: "sm:grid-cols-[repeat(1,minmax(0,256px))]",
+  2: "sm:grid-cols-[repeat(2,minmax(0,256px))]",
+  3: "sm:grid-cols-[repeat(3,minmax(0,256px))]",
+};
 export const EducationBoxes: React.FC<{ types?: string[] }> = ({
   types,
 }) => {
@@ -35,9 +54,16 @@ export const EducationBoxes: React.FC<{ types?: string[] }> = ({
   const items = types
     ? educationAndCertifications.filter((item) => types.includes(item.type))
     : educationAndCertifications;
+  const centred = items.length > 0 && items.length <= 3;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+    <div
+      className={
+        centred
+          ? `grid grid-cols-1 gap-3 justify-center ${CENTRED_COLS[items.length] ?? ""}`
+          : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3"
+      }
+    >
       {items.map((item, idx) => {
         const Icon = iconMap[item.type] || Award;
 

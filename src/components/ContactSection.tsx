@@ -25,6 +25,12 @@ interface ContactSectionProps {
  * cards (Email / LinkedIn / GitHub), and Download CV as the main
  * full-width gold "Select" button below the cards.
  * Shared wrapper: PageShell (max-w-[1360px], left-aligned).
+ * ROUND 30 (5 Dec 2026 · area 5): the footer credit moved to
+ * App.tsx (site-wide footer, every page) — nothing footer-like
+ * lives here anymore. Compacted so Contact fits one screen at
+ * 1920x900 and 1920x1080: divider mb-6 to mb-4, description
+ * mt-3 to mt-2, cards mt-8 to mt-6, card padding sm:p-8 to p-6,
+ * Download CV mt-6 to mt-5, section pb-6 to pb-4.
  */
 export const ContactSection: React.FC<ContactSectionProps> = ({
   onOpenResume,
@@ -62,14 +68,17 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   // ROUND 23 fix: the old pb-32 (128px) bottom padding pushed the
   // page 20px past 907px (scrollH 927). Same pt as the other pages
   // now (clears the fixed navbar), pb-6 like About/Skills.
+  // ROUND 30 (5 Dec 2026 · area 5): pb-6 to pb-4 — the site-wide
+  // footer now lives in App.tsx below the section, so the section
+  // keeps only a small bottom gap of its own.
   return (
-    <section id="contact" className="pt-[88px] md:pt-[96px] pb-6">
+    <section id="contact" className="pt-[88px] md:pt-[96px] pb-4">
       <PageShell>
         {/* Header — same structure as Skills/Experience so the pages
             line up: ornamental hairline divider, mono label with
             ContourMark, title, description. */}
         <div className="reveal reveal--slide">
-          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+          <div className="mb-4 flex items-center gap-4" aria-hidden="true">
             <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-transparent to-[#B59E72]/50" />
             <span className="text-[10px] text-[#B59E72]">✦</span>
             <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-[#B59E72]/50 to-transparent" />
@@ -81,20 +90,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F2EBDD]">
             Get in Touch
           </h2>
-          <p className="mt-3 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4]">
+          <p className="mt-2 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4]">
             Open for AI &amp; Computer Vision research, data analytics, and
             software engineering opportunities.
           </p>
         </div>
 
         {/* Faction cards — 3 cols on lg, stacked on mobile. */}
-        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
           {/* Email faction — the card copies the address. The copy
               action is the card's main button (full-width, text-left);
               the Mail mailto link sits below it as its own button, so
               no interactive element is nested inside another. */}
           <div
-            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all sm:p-8 ${factionGlow}`}
+            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all ${factionGlow}`}
             style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
           >
             <button
@@ -140,7 +149,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             target="_blank"
             rel="noreferrer"
             aria-label="Open LinkedIn profile in a new tab"
-            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all sm:p-8 ${factionGlow}`}
+            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all ${factionGlow}`}
             style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
           >
             <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#B59E72]/60 bg-[#B59E72]/10">
@@ -167,7 +176,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             target="_blank"
             rel="noreferrer"
             aria-label="Open GitHub profile in a new tab"
-            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all sm:p-8 ${factionGlow}`}
+            className={`reveal card-lift flex flex-col items-center rounded-xl border border-[#5c4928] bg-[#1c1712]/70 p-6 text-center transition-all ${factionGlow}`}
             style={{ "--reveal-delay": "240ms" } as React.CSSProperties}
           >
             <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#B59E72]/60 bg-[#B59E72]/10">
@@ -197,26 +206,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         <button
           type="button"
           onClick={onOpenResume}
-          className="btn-lift mt-6 flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#B59E72] px-4 py-4 font-sans text-sm font-semibold text-[#1a1510] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2EBDD]"
+          className="btn-lift mt-5 flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#B59E72] px-4 py-4 font-sans text-sm font-semibold text-[#1a1510] transition-all hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2EBDD]"
         >
           <Download className="h-4 w-4" />
           <span>Download CV</span>
         </button>
 
-        {/* Footer — one line, no own dark block, no border-t
-            separator, no background. */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 font-sans text-xs text-[#CFC6B4] sm:flex-row">
-          <span>
-            © {new Date().getFullYear()} Syafaat Muhammad Bahril Huda, S.Kom.
-            All rights reserved.
-          </span>
-          <a
-            href="#hero"
-            className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#B59E72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] sm:min-h-0"
-          >
-            Back to Top ↑
-          </a>
-        </div>
+        {/* ROUND 30 (5 Dec 2026 · area 5): the footer lived here
+            (credit + Back to Top) — it moved to App.tsx as the
+            site-wide footer, so it renders once on every page. */}
       </PageShell>
     </section>
   );

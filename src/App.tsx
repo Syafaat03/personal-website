@@ -292,12 +292,84 @@ export default function App() {
             {page === "contact" && <ContactSection onOpenResume={() => setResumeOpen(true)} />}
           </div>
         </main>
+      </div>
+
+        {/* ROUND 30 (5 Dec 2026 · area 5): site-wide footer — the
+            credit used to live only in ContactSection, so it showed
+            on the Contact page alone; it now renders on EVERY page.
+            ROUND 31 (5 Dec 2026): the credit is detached from the
+            PageShell content column entirely — it sits at the
+            viewport's bottom-left (px-4) and Back to Top at the
+            viewport's bottom-right, so the footer reads as a
+            full-width bottom bar on every page instead of starting
+            at x=320. Second pass, same day: the footer is a direct
+            child of the root now, OUTSIDE the lg:pl-56 wrapper —
+            removing lg:pl-56 from the footer alone had only moved
+            it to x=224. The credit starts at x=16 on every page.
+            ROUND 31b (5 Dec 2026): the footer was flush against
+            the viewport bottom edge ("mentok"), so it is raised —
+            Home bottom offset 2px to 20px, content pages pb-3 to
+            pb-5 with pt-2 dropped, keeping the inner div's total
+            vertical padding at 20px so the exact one-screen fits
+            (900=900 etc.) do not gain height.
+            On Home it is absolutely positioned over the
+            hero's bottom strip so the 100dvh / 100svh one-screen
+            fit is untouched (it adds no height); on every other
+            page it flows below the page content. The bottom offset
+            adds env(safe-area-inset-bottom) because on mobile the
+            <main> carries that much bottom padding (index.css,
+            max-width 1023px), which would otherwise push the
+            footer below the fold on notched phones. Back to Top
+            moved with the credit: it is a button that scrolls to
+            the top instead of the old #hero anchor, so it no
+            longer navigates to Home from other pages. */}
+        <footer
+          className={
+            page === "home"
+              ? "pointer-events-none absolute inset-x-0 bottom-[calc(20px+env(safe-area-inset-bottom))] z-10"
+              : "relative"
+          }
+        >
+          <div className="px-4">
+            <div
+              className={
+                page === "home"
+                  ? "flex items-center justify-between gap-4"
+                  : "flex items-center justify-between gap-4 pb-5"
+              }
+            >
+              <span
+                className={`font-sans text-[10px] text-[#CFC6B4]/80 sm:text-xs ${
+                  page === "home" ? "whitespace-nowrap leading-none" : "leading-snug"
+                }`}
+              >
+                © {new Date().getFullYear()} Syafaat Muhammad Bahril Huda, S.Kom.
+                All rights reserved.
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  window.scrollTo({
+                    top: 0,
+                    behavior: motionPaused ? "auto" : "smooth",
+                  })
+                }
+                className={`pointer-events-auto shrink-0 font-sans text-[10px] text-[#CFC6B4] transition-colors hover:text-[#B59E72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] sm:text-xs ${
+                  page === "home"
+                    ? "hidden leading-none sm:inline-flex sm:items-center"
+                    : "leading-snug"
+                }`}
+              >
+                Back to Top ↑
+              </button>
+            </div>
+          </div>
+        </footer>
 
         {/* ROUND 27 (4 Dec 2026): the h-32 spacer is gone entirely —
             the fixed mobile arc bar it protected was removed with
             it this round; inner pages use a small header and no
             fixed bottom element, so nothing needs clearing. */}
-      </div>
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
 

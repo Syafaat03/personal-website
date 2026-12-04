@@ -69,7 +69,62 @@ import { PageShell } from "./PageShell";
    texture). The detail title is serif 22px leading-snug,
    normal case like the other page titles — the old all-caps
    came from the stored title string itself, corrected to
-   normal case in portfolioData.ts (wording unchanged). */
+   normal case in portfolioData.ts (wording unchanged).
+   ROUND 29 (4 Dec 2026): desktop open/back SCROLL. The old
+   effect did window.scrollTo(top: 0) on open, which lands on
+   the page HEADER ("Selected Engineering Work"), not on the
+   detail panel below it — the user had to scroll down to the
+   detail by hand. Desktop now scrollIntoView's the detail
+   panel top (Back button + title visible immediately) and, on
+   Back, the WORLD MAP panel top. scroll-mt-24 on both targets
+   clears the fixed navbar. Mobile is unchanged: the overlay
+   already fills the screen, so no viewport scrolling is added
+   there (the old scrollTo(top: 0) on mobile open is gone too —
+   it was invisible under the overlay, and dropping it means
+   closing returns the user to the card they tapped instead of
+   the page top).
+   ROUND 30 (5 Dec 2026) — LIST FITS ONE SCREEN + DETAIL LOWERED.
+   (a) The 8-card list overflowed at 1920x900: header + panel +
+   two card rows ran about 70px past the viewport. Compacted at
+   lg+ ONLY (mobile one-column cards untouched): card padding
+   p-5 to lg:p-4, card gaps gap-3 to lg:gap-2, type icon 36px to
+   lg:h-8/w-8, title 15px to lg:text-sm, subtitle
+   leading-relaxed to lg:leading-snug, CTA mt-1 to lg:mt-0;
+   grid gap 16px to lg:gap-3; panel padding 21px to lg:p-4,
+   panel mt-8 to lg:mt-6, panel divider mb-5 to lg:mb-4;
+   header divider mb-6 to lg:mb-4, title mt-2 to lg:mt-1,
+   description mt-3 to lg:mt-2, text-[15px] to lg:text-sm and
+   max-w-[60ch] to lg:max-w-[90ch] (description drops from
+   4 lines to 3). Tallest card (4-line title) about 240px;
+   two rows + 12px gap = about 471px; whole section about
+   844px at a 900px viewport (about 55px spare) and about
+   235px spare at 1080px. Layout math only, no browser
+   measurement in this pass (no build runs here).
+   CORRECTION (coordinator, browser-measured 5 Dec 2026):
+   the estimate missed the section's pb-32 (128px) bottom
+   padding — the real page was 1011px at a 900px viewport
+   (section 974px: panel ends 846 + 128 bottom padding).
+   Second pass, lg+ only: section pt-28 to lg:pt-24 (-16),
+   pb-32 to lg:pb-8 (-96), panel lg:mt-6 to lg:mt-4 (-8),
+   grid lg:gap-3 to lg:gap-2 (-4), card lg:p-4 to lg:p-3
+   (-16 over two rows) = -140px, page about 871px at 900px
+   (about 29px spare). Verified in the round-30 preview run.
+   (b) Detail scroll offset raised from scroll-mt-24 (96px) to
+   scroll-mt-32 (128px) so the detail clears the top header
+   area. Detail height is about 693px, so 128 + 693 = 821px
+   still fits inside a 900px viewport with Back + title +
+   slots visible on open. The list panel stays scroll-mt-24.
+   (c) Difficulty order is NOT reordered here — proposed in
+   the round-30 report only; portfolioData.ts untouched.
+
+   ROUND 31 (5 Dec 2026) — DETAIL HIDES LIST HEADER. While a
+   detail is open the list page header (eyebrow + "Selected
+   Engineering Work" + description) is hidden with a `hidden`
+   class toggle, so the desktop detail reads as its own page.
+   Back scrolls to the header top (not the panel top as in
+   round 29) so the returned header is actually in view; the
+   open scroll is unchanged (detail scroll-mt-32, measured
+   post-hide). Mobile overlay untouched. */
 
 type TypeIcon = React.ComponentType<{ className?: string }>;
 
@@ -108,7 +163,7 @@ const ProjectDetailView: React.FC<{
     role="region"
     aria-label={`${project.title} details`}
     tabIndex={-1}
-    className="rounded-md border border-white/10 bg-black/15 p-5 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] focus-visible:outline-none sm:p-6"
+    className="scroll-mt-32 rounded-md border border-white/10 bg-black/15 p-5 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] focus-visible:outline-none sm:p-6"
   >
     <button
       type="button"
@@ -267,54 +322,113 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   // can only point at one element, so each branch has its own.
   const detailRef = useRef<HTMLDivElement | null>(null);
   const mobileDetailRef = useRef<HTMLDivElement | null>(null);
+  // ROUND 31 — the list page HEADER (eyebrow + H1 + description):
+  // the scroll target for "Back to Projects" on desktop. The
+  // header is hidden while a detail is open (round 31), so Back
+  // must land on the header itself — scrolling to the panel top
+  // (round 29) would leave the returned header above the
+  // viewport. scroll-mt-24 on the header clears the fixed navbar.
+  const headerRef = useRef<HTMLDivElement | null>(null);
   const prevSelectedRef = useRef<string | null>(null);
 
-  // Focus mode: when the detail opens, move focus into it and
-  // return to the top of the page; when it closes, return focus
-  // to the card that opened it. The list is replaced by the detail
-  // while it is open, so the detail is the only project content
-  // on screen. ROUND 23 fix: scrollIntoView used to slide the
-  // header description under the FIXED transparent navbar, so the
-  // text overlapped the brand. The detail is a new screen, so it
-  // starts at the top like every page change.
-  // ROUND 27: focus the branch that is actually visible (mobile
-  // overlay below lg, in-flow detail at lg+), and lock body scroll
-  // while the mobile overlay is open so the page cannot scroll
-  // away underneath it.
+  // ROUND 29 — the browser's automatic scroll restoration would
+  // fight the Back scroll: on history.back() from a detail it
+  // restores the list entry's saved scroll position (usually 0,
+  // the page top) AFTER the hashchange, cancelling the smooth
+  // scroll to the list top (measured: Back settled at scrollY 0
+  // instead of 261). While this page is mounted the app manages
+  // scrolling itself — App scrolls to 0 on every page change —
+  // so restoration is manual here, and the previous value is
+  // restored on unmount.
   useEffect(() => {
+    const prev = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = prev;
+    };
+  }, []);
+
+  // Focus + scroll mode. ROUND 29 (4 Dec 2026 · user: clicking
+  // "View enhancement" did NOT jump to the detail — he had to
+  // scroll down to it by hand): the old code did
+  // window.scrollTo(top: 0) on open, which lands on the page
+  // HEADER ("Selected Engineering Work"), NOT on the detail panel
+  // below it. Desktop now scrolls the viewport to the DETAIL
+  // panel top (Back button + title visible immediately); "Back to
+  // Projects" scrolls back to the page HEADER (ROUND 31: the
+  // header is hidden while the detail is open, so the Back
+  // target moved from the panel top to the header top — the
+  // header must be visible again when it returns, not scrolled
+  // off above the viewport).
+  // scroll-mt-32 on the detail (ROUND 30: raised from 24 so the
+  // detail clears the top header area) and scroll-mt-24 on the
+  // header clear the fixed navbar (the round-23 overlap
+  // problem: a bare scrollIntoView used to slide the header text
+  // under it). Focus uses preventScroll so the
+  // focus call never fights the scroll. ROUND 27: focus the
+  // branch that is actually visible (mobile overlay below lg,
+  // in-flow detail at lg+), and lock body scroll while the mobile
+  // overlay is open so the page cannot scroll away underneath it.
+  // Mobile is UNCHANGED in round 29 — the overlay already fills
+  // the screen, so no viewport scrolling is added there.
+  // ROUND 31 (5 Dec 2026): desktop detail hides the list page
+  // header (see the header div below). The open scroll is
+  // unaffected: the effect runs after the render that hides the
+  // header, so detailRef.scrollIntoView measures the post-hide
+  // geometry — the panel has moved up by the header's height,
+  // but the detail's own scroll-mt-32 (128px) still lands its
+  // top (Back button) clear of the fixed navbar; no offset
+  // change needed. The mobile overlay is untouched: it is
+  // portalled and full-screen, so the in-flow header behind it
+  // is invisible either way.
+  useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const behavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
     if (selectedId) {
       const isMobile = window.matchMedia("(max-width: 1023px)").matches;
-      (isMobile ? mobileDetailRef.current : detailRef.current)?.focus();
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      window.scrollTo({
-        top: 0,
-        behavior: reduceMotion ? "auto" : "smooth",
-      });
-      prevSelectedRef.current = selectedId;
       if (isMobile) {
+        mobileDetailRef.current?.focus();
         document.body.style.overflow = "hidden";
+        prevSelectedRef.current = selectedId;
         return () => {
           document.body.style.overflow = "";
         };
       }
+      detailRef.current?.focus({ preventScroll: true });
+      detailRef.current?.scrollIntoView({ behavior, block: "start" });
+      prevSelectedRef.current = selectedId;
       return;
     }
     if (prevSelectedRef.current) {
-      cardRefs.current[prevSelectedRef.current]?.focus();
+      headerRef.current?.scrollIntoView({ behavior, block: "start" });
+      cardRefs.current[prevSelectedRef.current]?.focus({
+        preventScroll: true,
+      });
     }
     prevSelectedRef.current = selectedId;
   }, [selectedId]);
 
   return (
-    <section id="projects" className="pt-24 md:pt-28 pb-16 md:pb-32">
+    <section id="projects" className="pt-24 md:pt-28 lg:pt-24 pb-16 md:pb-32 lg:pb-8">
       <PageShell>
         {/* Header: same left-aligned structure as Skills /
             Experience — ornamental divider, mono label, title,
-            description. NOT centred. */}
-        <div className="reveal reveal--slide">
-          <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+            description. NOT centred.
+            ROUND 31 (5 Dec 2026): hidden while a detail is open
+            (desktop AND mobile — on mobile the portalled overlay
+            covers it anyway), so the detail view shows ONLY the
+            selected project's own title and content, like a new
+            page. A class toggle (not conditional render) keeps
+            the .reveal/.is-visible state, so the header does not
+            replay its entrance animation when Back returns it.
+            scroll-mt-24 makes it the Back scroll target. */}
+        <div
+          ref={headerRef}
+          className={`reveal reveal--slide scroll-mt-24${selected ? " hidden" : ""}`}
+        >
+          <div className="mb-6 flex items-center gap-4 lg:mb-4" aria-hidden="true">
             <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-transparent to-[#B59E72]/50" />
             <span className="text-[10px] text-[#B59E72]">✦</span>
             <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-[#B59E72]/50 to-transparent" />
@@ -323,10 +437,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <ContourMark className="h-5 w-5" />
             Featured Projects
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F2EBDD]">
+          <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F2EBDD] lg:mt-1">
             Selected Engineering Work
           </h2>
-          <p className="mt-3 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4]">
+          <p className="mt-3 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4] lg:mt-2 lg:max-w-[90ch] lg:text-sm">
             Applied technical research and engineering projects specializing in
             biomedical computer vision, statistical time-series forecasting,
             healthcare &amp; applied machine learning, embedded IoT systems,
@@ -336,8 +450,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
         {/* World Map / Enhancement panel — one hud-frame panel for
             both stages; the list is replaced by the detail. */}
-        <div className="hud-frame reveal reveal--fade mt-8 bg-[#1c1712]/70 p-5 sm:p-[21px]">
-          <div className="mb-5 flex items-center gap-4" aria-hidden="true">
+        <div
+          className="hud-frame reveal reveal--fade mt-8 scroll-mt-24 bg-[#1c1712]/70 p-5 sm:p-[21px] lg:mt-4 lg:p-4"
+        >
+          <div className="mb-5 flex items-center gap-4 lg:mb-4" aria-hidden="true">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/40" />
             <span className="font-display text-[13px] tracking-[0.32em] text-[#B59E72]">
               {selected ? "✦ ENHANCEMENT ✦" : "✦ WORLD MAP ✦"}
@@ -361,7 +477,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </div>
           ) : (
             /* ============ STAGE 1 — World Map list ============ */
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2 xl:grid-cols-4">
               {featuredProjects.map((project) => {
                 const isLegendary = project.id === LEGENDARY_ID;
                 const TypeIcon = TYPE_ICONS[project.type];
@@ -375,7 +491,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     aria-expanded={selectedId === project.id}
                     aria-controls={detailAriaId}
                     onClick={() => handleCardClick(project.id)}
-                    className={`group flex min-h-[44px] cursor-pointer flex-col gap-3 rounded-lg border bg-[#1c1712] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
+                    className={`group flex min-h-[44px] cursor-pointer flex-col gap-3 rounded-lg border bg-[#1c1712] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] lg:gap-2 lg:p-3 ${
                       isLegendary
                         ? "border-2 border-[#D4AF6A] bg-[#D4AF6A]/[0.08]"
                         : "border-white/10 hover:border-[#B59E72]/60"
@@ -386,7 +502,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         {project.number}
                       </span>
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border ${
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border lg:h-8 lg:w-8 ${
                           isLegendary
                             ? "border-[#D4AF6A] bg-[#D4AF6A]/15 text-[#E8C97A]"
                             : "border-white/15 text-[#CFC6B4] group-hover:border-[#B59E72]/60 group-hover:text-[#B59E72]"
@@ -407,14 +523,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       )}
                     </span>
 
-                    <span className="text-[15px] font-semibold leading-snug text-[#F2EBDD]">
+                    <span className="text-[15px] font-semibold leading-snug text-[#F2EBDD] lg:text-sm">
                       {project.title}
                     </span>
-                    <span className="flex-1 text-xs leading-relaxed text-[#CFC6B4]">
+                    <span className="flex-1 text-xs leading-relaxed text-[#CFC6B4] lg:leading-snug">
                       {project.subtitle}
                     </span>
 
-                    <span className="mt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B59E72] transition-colors group-hover:text-[#E8C97A]">
+                    <span className="mt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B59E72] transition-colors group-hover:text-[#E8C97A] lg:mt-0">
                       View enhancement →
                     </span>
                   </button>

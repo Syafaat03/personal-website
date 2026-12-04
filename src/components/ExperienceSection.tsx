@@ -123,7 +123,7 @@ export const ExperienceSection: React.FC = () => {
                         <Briefcase className="h-4 w-4" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block whitespace-nowrap text-[13.5px] font-semibold leading-snug text-[#F2EBDD]">
+                        <span className="block text-[13.5px] font-semibold leading-snug text-[#F2EBDD] max-lg:whitespace-nowrap">
                           {exp.role}
                         </span>
                         <span className="mt-0.5 line-clamp-3 block text-[11px] leading-snug text-[#B59E72] max-lg:hidden">

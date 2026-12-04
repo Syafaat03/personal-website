@@ -485,7 +485,7 @@ export const SkillsInventoryPanel: React.FC = () => {
             <span className="text-[#60A5FA] font-semibold">Blue</span> = Tool
             {" · "}
             <span className="text-[#4ADE80] font-semibold">Green</span> = Concept
-            {" — "}skill type, not proficiency.
+            {", "}skill type, not proficiency.
           </p>
         </div>
     </>
