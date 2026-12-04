@@ -1,87 +1,215 @@
-import React from "react";
-import { Briefcase, Calendar } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { Briefcase, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { ContourMark } from "./ContourMark";
+import { PageShell } from "./PageShell";
+
+const isCurrent = (period: string) => /present/i.test(period);
+
+const StatusPill: React.FC<{ current: boolean }> = ({ current }) =>
+  current ? (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B59E72]/60 bg-[#B59E72]/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E3D6BA]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#B59E72]" />
+      Active
+    </span>
+  ) : (
+    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#CFC6B4]/80">
+      <CheckCircle2 className="h-3.5 w-3.5" />
+      Completed
+    </span>
+  );
 
 export const ExperienceSection: React.FC = () => {
   const { experiences } = portfolioData;
+  const [activeId, setActiveId] = useState(experiences[0].id);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const active = experiences.find((e) => e.id === activeId) ?? experiences[0];
+
+  const onKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    const dir =
+      e.key === "ArrowDown" || e.key === "ArrowRight"
+        ? 1
+        : e.key === "ArrowUp" || e.key === "ArrowLeft"
+          ? -1
+          : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const next = experiences[(idx + dir + experiences.length) % experiences.length];
+    setActiveId(next.id);
+    tabRefs.current[next.id]?.focus();
+  };
 
   return (
-    <section
-      id="experience"
-      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#1c1712]/80"
-    >
-      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
-        {/* Section Header, heading left, intro as a bordered side note (R-05). */}
-        <div className="flex flex-col md:flex-row md:items-end gap-6 mb-10 md:mb-14">
-          <div className="flex-1 reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2">
-              <ContourMark className="w-5 h-5" />
+    <section id="experience" className="pt-24 md:pt-28 pb-16 md:pb-32">
+      <PageShell>
+        <div>
+          {/* Header: same structure as Skills so both pages line up */}
+          <div className="reveal reveal--slide">
+            <div className="mb-6 flex items-center gap-4" aria-hidden="true">
+              <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-transparent to-[#B59E72]/50" />
+              <span className="text-[10px] text-[#B59E72]">✦</span>
+              <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-[#B59E72]/50 to-transparent" />
+            </div>
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#B59E72]">
+              <ContourMark className="h-5 w-5" />
               Experience
             </span>
-
-            <h2 className="text-4xl sm:text-5xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
-              Professional Experience &amp; Internships
+            <h2 className="mt-2 text-4xl font-semibold tracking-tight text-[#F2EBDD]">
+              Professional Experience
             </h2>
+            <p className="mt-3 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4]">
+              Internships in AI research, spatial data mapping, and utility analytics.
+            </p>
           </div>
-          <p className="text-base sm:text-lg text-[#CFC6B4] leading-relaxed font-sans md:max-w-sm md:border-l-2 md:border-[#B59E72] md:pl-5 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-            Practical domain experience across municipal utility data analytics,
-            enterprise IT support, hardware systems, and land surveying and mapping.
-          </p>
-        </div>
 
-        {/* Timeline */}
-        <div className="relative max-w-[800px]">
-          {/* Vertical Line */}
-          <div className="absolute left-[19px] top-3 bottom-8 w-[1px] bg-gradient-to-b from-slate-800 via-slate-800/50 to-transparent" />
+          {/* Quest log panel */}
+          <div className="hud-frame reveal reveal--fade mt-8 bg-[#1c1712]/70 p-5 sm:p-[21px]">
+            <div className="mb-5 flex items-center gap-4" aria-hidden="true">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/40" />
+              <span className="font-display text-[13px] tracking-[0.32em] text-[#B59E72]">
+                ✦ QUEST LOG ✦
+              </span>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#B59E72]/40" />
+            </div>
 
-          {experiences.map((exp, idx) => (
-            <div key={exp.id} className="reveal reveal--fade relative pl-14 mb-8 last:mb-0" style={{ "--offset": idx % 2 === 1 ? "16px" : "0px", "--reveal-delay": `${idx * 90}ms` } as React.CSSProperties}>
-              {/* Entry Dot */}
-              <div className="absolute left-[11px] top-[22px] w-[17px] h-[17px] rounded-full bg-[#1c1712] border border-white/20 flex items-center justify-center z-10 shadow-none">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#B59E72]" />
+            <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
+              {/* Quest list */}
+              <div
+                role="tablist"
+                aria-orientation="vertical"
+                aria-label="Experience"
+                className="flex flex-col gap-2.5"
+              >
+                {experiences.map((exp, idx) => {
+                  const selected = exp.id === active.id;
+                  return (
+                    <button
+                      key={exp.id}
+                      ref={(el) => {
+                        tabRefs.current[exp.id] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`exp-tab-${exp.id}`}
+                      aria-selected={selected}
+                      aria-controls="exp-panel"
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => setActiveId(exp.id)}
+                      onKeyDown={(e) => onKeyDown(e, idx)}
+                      className={`relative flex w-full gap-3 rounded-md border p-3.5 text-left transition-colors ${
+                        selected
+                          ? "border-[#B59E72] bg-[#B59E72]/12"
+                          : "border-white/10 bg-black/10 hover:border-[#B59E72]/50"
+                      }`}
+                    >
+                      {selected && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-[#B59E72]"
+                        />
+                      )}
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md border ${
+                          selected
+                            ? "border-[#B59E72] bg-[#B59E72]/15 text-[#B59E72]"
+                            : "border-white/15 text-[#CFC6B4]"
+                        }`}
+                      >
+                        <Briefcase className="h-[18px] w-[18px]" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[14.5px] font-semibold leading-snug text-[#F2EBDD]">
+                          {exp.role}
+                        </span>
+                        <span className="mt-0.5 line-clamp-3 block text-[12px] leading-snug text-[#B59E72]">
+                          {exp.institution}
+                        </span>
+                        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[#CFC6B4]">
+                          {exp.period}
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Split Card */}
-              <div className="card-lift border border-white/10 rounded-[20px] bg-[#1c1712] hover:border-white/20 transition-all flex flex-col md:flex-row overflow-hidden">
-                {/* Card Meta (Left) */}
-                <div className="p-5 md:p-[22px_20px] border-b md:border-b-0 md:border-r border-white/10 flex flex-row md:flex-col items-center md:items-start flex-wrap md:flex-nowrap gap-3 md:w-[220px] shrink-0 bg-[#1c1712]">
-                  <div className="w-[34px] h-[34px] rounded-lg bg-[#B59E72]/15 border border-white/10 flex items-center justify-center text-[#B59E72] shrink-0">
-                    <Briefcase className="w-[16px] h-[16px]" />
-                  </div>
-                  <div className="flex-1 min-w-[120px]">
-                    <h3 className="font-bold text-[15.5px] text-[#F2EBDD] leading-snug font-sans">
-                      {exp.role}
+              {/* Quest detail */}
+              <div
+                key={active.id}
+                role="tabpanel"
+                id="exp-panel"
+                aria-labelledby={`exp-tab-${active.id}`}
+                className="rounded-md border border-white/10 bg-black/15 p-5 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] sm:p-6"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="text-2xl font-semibold leading-tight text-[#F2EBDD]">
+                      {active.role}
                     </h3>
-                    <div className="text-[12.5px] text-[#B59E72] mt-1 font-sans">
-                      {exp.institution}
-                    </div>
+                    <p className="mt-1 text-sm text-[#B59E72]">{active.institution}</p>
                   </div>
-                  <div className="mt-auto md:mt-4 font-mono text-[11px] text-[#CFC6B4] flex items-center gap-1.5 px-2.5 py-1.5 border border-white/10 rounded-md ml-auto md:ml-0 bg-[#1c1712]">
-                    <Calendar className="w-3.5 h-3.5 text-[#CFC6B4]" />
-                    <span>{exp.period}</span>
-                  </div>
+                  <StatusPill current={isCurrent(active.period)} />
                 </div>
 
-                {/* Card Body (Right) */}
-                <div className="p-5 md:p-[22px_24px] flex-1">
-                  <ul className="flex flex-col gap-3 m-0 p-0 list-none">
-                    {exp.bullets.map((bullet, idx) => (
-                      <li
-                        key={idx}
-                        className="relative pl-4 text-[13.5px] text-[#CFC6B4] leading-relaxed max-w-[55ch] font-sans"
-                      >
-                        <div className="absolute left-0 top-2 w-1 h-1 rounded-full bg-slate-600" />
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[11.5px] text-[#CFC6B4]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5" />
+                    {active.period}
+                  </span>
+                  {active.location && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {active.location}
+                    </span>
+                  )}
+                </div>
+
+                <div className="hud-divider my-5" />
+
+                <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_230px]">
+                  <div>
+                    <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72]">
+                      Contributions
+                    </h4>
+                    <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                      {active.bullets.map((bullet, i) => (
+                        <li
+                          key={i}
+                          className="relative max-w-[72ch] pl-5 font-sans text-[14px] leading-relaxed text-[#CFC6B4]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-0 top-[9px] h-1.5 w-1.5 rotate-45 bg-[#B59E72]"
+                          />
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {active.technologies && active.technologies.length > 0 && (
+                    <aside className="xl:border-l xl:border-white/10 xl:pl-6">
+                      <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72]">
+                        Toolkit
+                      </h4>
+                      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                        {active.technologies.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded-md border border-[#B59E72]/35 bg-[#B59E72]/10 px-2.5 py-1 font-mono text-[11.5px] text-[#E3D6BA]"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </aside>
+                  )}
                 </div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
+      </PageShell>
     </section>
   );
 };

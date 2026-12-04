@@ -9,6 +9,7 @@ import {
   Download,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import { PageShell } from "./PageShell";
 
 interface ContactSectionProps {
   onOpenResume: () => void;
@@ -47,7 +48,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       id="contact"
       className="pt-24 pb-16 md:pt-32 md:pb-32 bg-[#191410]/80"
     >
-      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24 text-center">
+      {/* ROUND 21 (4 Dec 2026): PageShell — the shared wrapper for
+          all pages (max-w 1280px, centred). The old w-full px-5
+          sm:px-10 lg:px-16 xl:px-24 outer div is gone; the padding
+          now lives in PageShell. The text-center moves to an inner
+          div so the centred header stays centred. */}
+      <PageShell>
+        <div className="text-center">
         {/* Section Header */}
         <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono">
           Connect
@@ -140,7 +147,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             Back to Top ↑
           </a>
         </div>
-      </div>
+        </div>
+      </PageShell>
     </section>
   );
 };

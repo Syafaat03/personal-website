@@ -663,8 +663,8 @@ about: {
       location: "Palembang, Indonesia",
 
       bullets: [
-        "Analyzed operational water distribution and consumption time-series data to identify trends and demand fluctuations.",
-        "Developed predictive time-series models using ARIMA and Holt-Winters Exponential Smoothing to support capacity planning.",
+        "Forecasted monthly customer count, permanent reconnections, and new connections for a municipal water utility from 12 months of operational data (Jan–Dec 2024).",
+        "Compared ARIMA(1,1,1) and Holt-Winters on held-out data: ARIMA best for customer count (MAE 5.59) and reconnections (MAE 1.71); Holt-Winters best for new connections (MAE 8.91).",
         "Assisted internal IT teams with network troubleshooting, hardware maintenance, and workstation system integrity checks.",
       ],
 

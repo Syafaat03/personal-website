@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { portfolioData } from "../data/portfolioData";
 import { ExternalLink } from "lucide-react";
 import { ContourMark } from "./ContourMark";
+import { PageShell } from "./PageShell";
 
 export const ProjectsSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -51,7 +52,11 @@ export const ProjectsSection: React.FC = () => {
       id="projects"
       className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#1c1712]/80"
     >
-      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
+      {/* ROUND 21 (4 Dec 2026): PageShell — the shared wrapper for
+          all pages (max-w 1280px, centred). The old w-full px-5
+          sm:px-10 lg:px-16 xl:px-24 outer div is gone; the padding
+          now lives in PageShell. Inner content unchanged. */}
+      <PageShell>
         {/* Section Header, centred: the flagship section gets the centred
             composition, unlike the asymmetric headers elsewhere (R-05). */}
         <div className="text-center mb-10 md:mb-14">
@@ -1603,7 +1608,7 @@ export const ProjectsSection: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
+      </PageShell>
     </section>
   );
 };

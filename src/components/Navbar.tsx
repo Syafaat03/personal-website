@@ -58,7 +58,21 @@ export const Navbar: React.FC<NavbarProps> = ({
       id="main-nav"
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
         isScrolled
-          ? "bg-[#16120c]/95 backdrop-blur-md border-b border-white/10 py-3"
+          ? /* ROUND 13 (4 Dec 2026 · user: "header yang tetiba
+               muncul menutupi kompas"): when scrolled the header
+               used to switch to a solid bg-[#16120c]/95 bar with
+               blur + border + py-3, which suddenly appeared over
+               the top ~90px of the compass disc (disc z-[5],
+               header z-40). On DESKTOP the header now NEVER gets
+               a solid background, blur, or border — transparent
+               in both states, same lg:py-5, so nothing jumps or
+               covers the compass when scrolling. The logo and the
+               icon buttons already carry their own background
+               chips (bg-white/10, bg-[#16120c]/80), so they stay
+               readable over the brass. MOBILE is unchanged (no
+               compass there; the bar stays over the full-screen
+               photo). */
+            "bg-[#16120c]/95 backdrop-blur-md border-b border-white/10 py-3 lg:bg-transparent lg:backdrop-blur-none lg:border-b-0 lg:py-5"
           : /* Mobile Home is a full-screen photo, so the header needs a
               light bar over it to stay readable; on desktop it stays
               transparent over the dark hero. Full-width (3 Dec 2026):

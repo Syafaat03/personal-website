@@ -1,18 +1,267 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   BrainCircuit,
   BarChart3,
   Network,
   Code2,
   Users,
+  Brain,
+  Eye,
+  Crosshair,
+  MousePointerClick,
+  WandSparkles,
+  ScanSearch,
+  Slice,
+  Tags,
+  Image as ImageIcon,
+  Bot,
+  SlidersHorizontal,
+  Trees,
+  TreePine,
+  Cat,
+  ChartLine,
+  Waves,
+  Table,
+  TrendingUp,
+  FlaskConical,
+  Sheet,
+  Sigma,
+  Calculator,
+  ChartPie,
+  Route,
+  Split,
+  Wifi,
+  Wrench,
+  LifeBuoy,
+  CircuitBoard,
+  Cpu,
+  Radio,
+  LayoutDashboard,
+  Terminal,
+  Braces,
+  Flame,
+  KeyRound,
+  AppWindow,
+  Workflow,
+  Rocket,
+  Crown,
+  Handshake,
+  Microscope,
+  Beaker,
+  Lightbulb,
+  Presentation,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { ContourMark } from "./ContourMark";
+import {
+  PythonLogo,
+  PyTorchLogo,
+  TensorFlowLogo,
+  OpenCVLogo,
+} from "./BrandLogos";
+import { PageShell } from "./PageShell";
+
+/* REAL ICONS (round 16, 4 Dec 2026 · user: "Ikon huruf kurang
+   membedakan" — three slots showed "I", two showed "O"). The
+   first-letter Cinzel glyph is GONE. Every skill gets a distinct
+   icon: OFFICIAL BRAND LOGOS (Simple Icons path data, CC0, in the
+   official brand colours — see BrandLogos.tsx) for Python, PyTorch,
+   TensorFlow and OpenCV, and LUCIDE icons (lucide-react, already a
+   project dependency) for everything else. No two skills in the
+   SAME category share an icon — the three "I" skills are Slice /
+   Tags / Image and the two "O" skills are ScanSearch / the OpenCV
+   logo. Full per-skill mapping is documented in DESIGN.md. */
+type SkillIcon = React.ComponentType<{ className?: string }>;
+
+const SKILL_ICONS: Record<string, SkillIcon> = {
+  // AI & Computer Vision
+  Python: PythonLogo,
+  "Deep Learning": Brain,
+  "Computer Vision": Eye,
+  "YOLOv11-seg": Crosshair,
+  "SAM 2": MousePointerClick,
+  "SAM 3": WandSparkles,
+  "Object Detection": ScanSearch,
+  "Image Segmentation": Slice,
+  "Image Classification": Tags,
+  "Image Processing": ImageIcon,
+  PyTorch: PyTorchLogo,
+  TensorFlow: TensorFlowLogo,
+  OpenCV: OpenCVLogo,
+  // Machine Learning & Data
+  "Machine Learning": Bot,
+  "Feature Engineering": SlidersHorizontal,
+  XGBoost: Trees,
+  "Random Forest": TreePine,
+  CatBoost: Cat,
+  ARIMA: ChartLine,
+  "Holt-Winters": Waves,
+  "Data Analysis": Table,
+  "Time Series Forecasting": TrendingUp,
+  "Scikit-learn": FlaskConical,
+  Pandas: Sheet,
+  NumPy: Sigma,
+  Statsmodels: Calculator,
+  "Data Visualization": ChartPie,
+  // Systems, Networking & IoT
+  "Computer Networking": Network,
+  "Routing & Switching": Route,
+  VLAN: Split,
+  "Wireless Networking": Wifi,
+  "Network Troubleshooting": Wrench,
+  "IT Support": LifeBuoy,
+  "Hardware Troubleshooting": CircuitBoard,
+  ESP32: Cpu,
+  "MQTT / HTTP": Radio,
+  ThingsBoard: LayoutDashboard,
+  Linux: Terminal,
+  // Web & Software
+  JavaScript: Braces,
+  Firebase: Flame,
+  "Firebase Authentication": KeyRound,
+  "Web Application Development": AppWindow,
+  "Application Logic": Workflow,
+  Deployment: Rocket,
+  // Professional Skills
+  "Team Leadership": Crown,
+  "Team Collaboration": Handshake,
+  "Research Methodology": Microscope,
+  "Experimental Analysis": Beaker,
+  "Data-Driven Problem Solving": Lightbulb,
+  "Technical Presentation": Presentation,
+};
+
+/* RARITY TIERS — by skill TYPE (round 16, 4 Dec 2026 · user:
+   "Warna rarity belum bermakna" — the old legend said colour =
+   list order, so almost every slot was green and carried no
+   information). Gold now means FLAGSHIP: exactly the 5 core skills
+   the user named (Python, PyTorch, YOLOv11-seg, SAM 2, SAM 3).
+   Purple = Core (the existing first-3-per-category "core" flag,
+   excluding the gold ones). Blue = named tools & frameworks
+   (concrete technologies: TensorFlow, OpenCV, Scikit-learn,
+   Pandas, NumPy, ARIMA, Holt-Winters, ESP32, MQTT/HTTP,
+   ThingsBoard, Linux, Firebase is core, etc. — see TOOL_SKILLS).
+   Green = concepts, methods & practices (everything else, incl.
+   soft skills). The tiers describe the skill TYPE, verifiable
+   from the data — they are NOT a proficiency claim (no
+   proficiency data exists in portfolioData.ts). Full per-skill
+   tier mapping is documented in DESIGN.md. */
+type Rarity = "gold" | "purple" | "blue" | "green";
+
+const FLAGSHIP = new Set([
+  "Python",
+  "PyTorch",
+  "YOLOv11-seg",
+  "SAM 2",
+  "SAM 3",
+]);
+
+const TOOL_SKILLS = new Set([
+  "TensorFlow",
+  "OpenCV",
+  "Random Forest",
+  "CatBoost",
+  "ARIMA",
+  "Holt-Winters",
+  "Scikit-learn",
+  "Pandas",
+  "NumPy",
+  "Statsmodels",
+  "ESP32",
+  "MQTT / HTTP",
+  "ThingsBoard",
+  "Linux",
+]);
+
+const RARITY_STYLE: Record<
+  Rarity,
+  { border: string; bg: string; glyph: string; dot: string; tier: string }
+> = {
+  gold: {
+    border: "border-[#D4AF6A]",
+    bg: "bg-[#D4AF6A]/[0.13]",
+    glyph: "text-[#E8C97A]",
+    dot: "text-[#E8C97A]",
+    tier: "Flagship",
+  },
+  purple: {
+    border: "border-[#A78BFA]",
+    bg: "bg-[#A78BFA]/[0.11]",
+    glyph: "text-[#C4B5FD]",
+    dot: "text-[#A78BFA]",
+    tier: "Core",
+  },
+  blue: {
+    border: "border-[#60A5FA]",
+    bg: "bg-[#60A5FA]/[0.11]",
+    glyph: "text-[#93C5FD]",
+    dot: "text-[#60A5FA]",
+    tier: "Tool",
+  },
+  green: {
+    border: "border-[#4ADE80]",
+    bg: "bg-[#4ADE80]/[0.09]",
+    glyph: "text-[#86EFAC]",
+    dot: "text-[#4ADE80]",
+    tier: "Concept",
+  },
+};
+
+const tierFor = (skill: string, skillIdx: number): Rarity =>
+  FLAGSHIP.has(skill)
+    ? "gold"
+    : skillIdx < 3
+      ? "purple"
+      : TOOL_SKILLS.has(skill)
+        ? "blue"
+        : "green";
+
+/* SHORT TAB LABELS (round 18, 4 Dec 2026 · user: "Tab pecah jadi
+   dua baris" — after the panel narrowed to 1120px, "Web &
+   Software" and "Professional Skills" dropped to a second row).
+   Short labels + tracking-[0.12em] px-3.5 so all 5 tabs fit ONE
+   row inside the 1070px panel. The LONG category name stays in
+   each tab's aria-label for screen readers. */
+const TAB_SHORT: Record<string, string> = {
+  "AI & Computer Vision": "AI & Vision",
+  "Machine Learning & Data": "ML & Data",
+  "Systems, Networking & IoT": "Systems & IoT",
+  "Web & Software": "Web & Software",
+  "Professional Skills": "Professional",
+};
+
+/* ROUND 21 — PageShell (4 Dec 2026): the standalone page renders
+   inside the shared <PageShell> (max-w 1280px, centred in the
+   content area); the embedded About-tab branch renders in a plain
+   w-full div so the wrapper is not doubled (AboutSection's
+   PageShell already wraps it). Defined at module level so the
+   element type is stable across renders. */
+const SkillsShell: React.FC<{
+  embedded: boolean;
+  children: React.ReactNode;
+}> = ({ embedded, children }) =>
+  embedded ? (
+    <div className="w-full">{children}</div>
+  ) : (
+    <PageShell>{children}</PageShell>
+  );
 
 export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
   embedded = false,
 }) => {
   const { skills } = portfolioData;
+  const [activeCat, setActiveCat] = useState(0);
+  const active = skills[activeCat];
+  /* Selected skill for the FIXED INFO PANEL (round 18) — default is
+     the first skill of the active category, so the panel is never
+     empty; resets to 0 whenever the tab switches. Updated on hover,
+     keyboard focus, and click/tap. */
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const selectedSkill = active.skills[selectedIdx] ?? active.skills[0];
+  const selectedRarity = tierFor(selectedSkill, selectedIdx);
+  const selectedStyle = RARITY_STYLE[selectedRarity];
+  const selectedIsCore = selectedIdx < 3;
+  const SelectedIcon = SKILL_ICONS[selectedSkill] ?? ImageIcon;
 
   const categoryIcons = [
     BrainCircuit,
@@ -27,77 +276,258 @@ export const SkillsSection: React.FC<{ embedded?: boolean }> = ({
       id="skills"
       className={
         embedded
-          ? "pb-8"
-          : "pt-24 md:pt-28 pb-16 md:pb-32 bg-[#1c1712]/80"
+          ? "pb-6"
+          : "pt-[88px] md:pt-[96px] pb-6"
       }
     >
-      <div className={embedded ? "w-full" : "w-full px-5 sm:px-10 lg:px-16 xl:px-24"}>
-        {/* Section Header, stacked: heading first, intro underneath (R-05). */}
-        <div className="mb-10 md:mb-14">
-          <div className="reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2">
-              <ContourMark className="w-5 h-5" />
-              Expertise
-            </span>
+      {/* ROUND 21 (4 Dec 2026 · user: one shared PageShell for ALL
+          pages — the 1026px left-aligned column left ±570px empty
+          on the right of a 1920 screen): the standalone branch
+          renders inside <PageShell> (max-w 1280px, centred in the
+          content area); the embedded branch renders in a plain
+          w-full div (AboutSection's PageShell provides the
+          wrapper) — no double PageShell, no double padding. The
+          old max-w-[1026px] wrapper is GONE in both branches.
+          The slot grid now gets 8 columns per row at 1280px
+          (repeat(auto-fill, 132px), no grid change needed). */}
+      <SkillsShell embedded={embedded}>
+        {/* Section Header — ROUND 13/14 (slim heading + one-line
+            intro, hidden when embedded as an About tab). ROUND 15
+            adds the ornamental title divider above it (shared
+            game-UI element: hairline — ✦ — hairline). */}
+        {!embedded && (
+          <div className="mb-5">
+            <div className="reveal reveal--slide">
+              {/* Ornamental title divider */}
+              <div className="flex items-center gap-3 max-w-2xl" aria-hidden="true">
+                <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
+                <span className="text-[#B59E72] text-xs leading-none">✦</span>
+                <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
+              </div>
 
-            <h2 className="text-5xl sm:text-6xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
-              Skills &amp; Competencies
-            </h2>
+              <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3">
+                <ContourMark className="w-5 h-5" />
+                Expertise
+              </span>
+
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
+                Skills &amp; Competencies
+              </h2>
+            </div>
+            <p className="text-sm text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+              AI, data, computer systems, software, and collaborative problem-solving.
+            </p>
           </div>
-          <p className="text-base sm:text-lg text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-4 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-            A practical toolkit spanning artificial intelligence, data,
-            computer systems, software, and collaborative problem-solving.
+        )}
+
+        {/* INVENTORY PANEL (round 15, 4 Dec 2026 · user: Skills =
+            game Inventory — slot grid per skill, category tabs,
+            rarity borders green/blue/purple/gold, fixed info panel
+            below the grid (round 18).
+            Gold-bordered parchment panel with ornamental corners.
+            Only the ACTIVE category's slots show, so the page still
+            fits one screen with no scrolling. Every skill name is
+            kept. ROUND 16 (4 Dec 2026): real icons instead of
+            letter glyphs (see SKILL_ICONS above), rarity by skill
+            type (see tierFor above), grid left-aligned with the
+            tabs (no more max-w centring). ROUND 18 (4 Dec 2026):
+            the floating tooltip is REMOVED entirely (it covered
+            slots on hover) — a FIXED info panel below the grid
+            shows the hovered / focused / clicked skill instead.
+            ROUND 17 (4 Dec 2026 · user: "terlalu melebar kesamping
+            gasi"): the panel was NARROWER then — it filled a shared
+            max-w-[1026px] container (round 19), LEFT-ALIGNED at the
+            same x as the section header. ROUND 21: that container is
+            GONE — the panel now fills the shared PageShell column
+            (max-w 1280px, centred in the content area). The slot
+            grid uses square 132px slots on repeat(auto-fill, 132px)
+            — 8 per row at 1280px — so the second row no longer
+            leaves a big empty space.
+            The 5 category tabs fit ONE row inside the panel
+            (round 18 short labels, see TAB_SHORT above) — they
+            never overflow the panel or stretch it wider.
+            Theme: the new game-UI theme (brown-black + gold,
+            serif titles, sans body); compass + GameMenu untouched. */}
+        <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-4 py-4 sm:px-5">
+          {/* Ornamental corners */}
+          <span aria-hidden="true" className="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2 border-[#B59E72] rounded-tl-lg" />
+          <span aria-hidden="true" className="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2 border-[#B59E72] rounded-tr-lg" />
+          <span aria-hidden="true" className="absolute -bottom-px -left-px w-5 h-5 border-b-2 border-l-2 border-[#B59E72] rounded-bl-lg" />
+          <span aria-hidden="true" className="absolute -bottom-px -right-px w-5 h-5 border-b-2 border-r-2 border-[#B59E72] rounded-br-lg" />
+
+          {/* Panel header — the screen label, like the reference
+              strip's "✦ INVENTORY ✦" divider */}
+          <div className="flex items-center gap-3 mb-4" aria-hidden="true">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/60" />
+            <span className="font-display text-xs sm:text-sm font-bold tracking-[0.3em] text-[#B59E72] whitespace-nowrap">
+              ✦&nbsp; INVENTORY &nbsp;✦
+            </span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#B59E72]/60" />
+          </div>
+
+          {/* Category tabs — one per skill category (inventory tabs) */}
+          <div
+            className="flex flex-wrap gap-2 mb-4"
+            role="tablist"
+            aria-label="Skill categories"
+          >
+            {skills.map((category, idx) => {
+              const Icon = categoryIcons[idx % categoryIcons.length];
+              const isActive = idx === activeCat;
+
+              return (
+                <button
+                  key={category.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={category.title}
+                  onClick={() => {
+                    setActiveCat(idx);
+                    setSelectedIdx(0);
+                  }}
+                  className={`min-h-[44px] px-3.5 py-2 rounded-md font-display text-xs font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
+                    isActive
+                      ? "bg-[#B59E72] text-[#1a1510] border border-[#B59E72]"
+                      : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5 hover:border-[#B59E72]/60"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {(TAB_SHORT[category.title] ?? category.title).toUpperCase()}
+                  <span
+                    className={`text-[11px] font-sans font-semibold ${
+                      isActive ? "text-[#1a1510]/70" : "text-[#B59E72]"
+                    }`}
+                  >
+                    {category.skills.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Slot grid — one slot per skill of the ACTIVE category.
+              ROUND 16: the grid is NOT centred anymore (the old
+              max-w-[1120px] mx-auto pushed it right of the tabs) —
+              it spans the panel's full width, so its left edge
+              coincides with the tab row's left edge. ROUND 17
+              (user's exact spec): repeat(auto-fill, 132px),
+              justify-start — SQUARE 132px slots, 8 per row at
+              1280px (8×132 + 7×10 gap = 1126px + panel padding),
+              so the second row no longer leaves a big empty space. On mobile the tracks switch to
+              minmax(88px, 1fr) — one responsive class, no extra
+              media queries — giving 3–4 full columns; the slots
+              are w-full there (sm:w-[132px] from sm up). Slot:
+              real icon (brand logo in its official colour, or a
+              lucide icon in the tier colour) + skill name below
+              (max 2 lines). Border colour = rarity tier by skill
+              type. */}
+          <div
+            className="grid gap-2.5 justify-start grid-cols-[repeat(auto-fill,minmax(88px,1fr))] sm:grid-cols-[repeat(auto-fill,132px)]"
+          >
+            {active.skills.map((skill, skillIdx) => {
+              const rarity = tierFor(skill, skillIdx);
+              const style = RARITY_STYLE[rarity];
+              const isCore = skillIdx < 3;
+              const Icon = SKILL_ICONS[skill] ?? ImageIcon;
+              const isSelected = skillIdx === selectedIdx;
+
+              return (
+                <div
+                  key={skill}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`${skill}, ${active.title}, ${style.tier}${isCore ? ", core skill" : ""}`}
+                  aria-pressed={isSelected}
+                  onMouseEnter={() => setSelectedIdx(skillIdx)}
+                  onFocus={() => setSelectedIdx(skillIdx)}
+                  onClick={() => setSelectedIdx(skillIdx)}
+                  className={`relative aspect-square w-full sm:w-[132px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 px-2 py-2 cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
+                    isSelected
+                      ? "shadow-[0_0_18px_rgba(181,158,114,0.45)] -translate-y-0.5"
+                      : ""
+                  }`}
+                >
+                  {/* Rarity diamond, top-right corner of the slot */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute top-1.5 right-2 text-[9px] leading-none ${style.dot}`}
+                  >
+                    ◆
+                  </span>
+
+                  {/* Real icon — brand logo (official colour) or a
+                      lucide icon (tier colour). No letter glyphs. */}
+                  <Icon
+                    aria-hidden="true"
+                    className={`w-7 h-7 ${style.glyph}`}
+                  />
+
+                  <span className="text-[11px] leading-tight font-medium font-sans text-[#F2EBDD] text-center line-clamp-2">
+                    {skill}
+                  </span>
+
+                </div>
+              );
+            })}
+          </div>
+
+          {/* FIXED INFO PANEL (round 18, 4 Dec 2026 · user: "panel
+              info tetap di bawah grid belum kelihatan di screenshot.
+              Kalau memang belum dipasang, tooltip melayang akan
+              menutupi slot lagi saat hover"). It was NOT installed —
+              only the legend line was below the grid. This panel
+              sits directly below the slot grid, inside the
+              inventory panel, above the legend, and shows the
+              currently hovered / focused / clicked skill — icon,
+              name, category · tier name, and a "Core skill" badge
+              when it is a core skill. Default = the first skill of
+              the active category, so it is never empty; it resets
+              on tab switch. The floating tooltip is GONE entirely
+              (removed from the slots above) — nothing covers slots
+              on hover anymore. The selected slot keeps the gold
+              glow so the panel and the grid agree. */}
+          <div
+            id="skill-info"
+            aria-live="polite"
+            className={`mt-4 rounded-md border-2 ${selectedStyle.border} ${selectedStyle.bg} px-4 py-3 flex items-center gap-3`}
+          >
+            <SelectedIcon
+              aria-hidden="true"
+              className={`w-8 h-8 shrink-0 ${selectedStyle.glyph}`}
+            />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-sm font-bold font-sans text-[#F2EBDD] leading-tight">
+                  {selectedSkill}
+                </span>
+                {selectedIsCore && (
+                  <span className="text-[11px] font-sans font-semibold text-[#E8C97A] border border-[#E8C97A]/60 rounded px-1.5 py-0.5 leading-tight">
+                    Core skill
+                  </span>
+                )}
+              </div>
+              <span className="block text-[11px] font-sans text-[#CFC6B4] mt-0.5">
+                {active.title} · {selectedStyle.tier}
+              </span>
+            </div>
+          </div>
+
+          {/* Rarity legend — the tiers, stated by MEANING (round 16:
+              never "order in the list"). Gold names the 5 flagship
+              skills so the colour is concrete, not abstract. */}
+          <p className="text-[11px] font-sans text-[#CFC6B4]/80 text-center mt-4">
+            <span className="text-[#E8C97A] font-semibold">Gold</span> = Flagship (Python, PyTorch, YOLOv11-seg, SAM 2, SAM 3)
+            {" · "}
+            <span className="text-[#A78BFA] font-semibold">Purple</span> = Core
+            {" · "}
+            <span className="text-[#60A5FA] font-semibold">Blue</span> = Tool
+            {" · "}
+            <span className="text-[#4ADE80] font-semibold">Green</span> = Concept
+            {" — "}tiers describe the skill type, not a proficiency rating.
           </p>
         </div>
-
-        {/* Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skills.map((category, idx) => {
-            const Icon = categoryIcons[idx % categoryIcons.length];
-
-            return (
-              <div
-                key={category.title}
-                className={`reveal reveal--fade card-lift p-6 rounded-2xl bg-[#1c1712] border border-white/10 hover:border-white/20 transition-all flex flex-col ${
-                  idx === 3 ? "lg:col-span-1" : ""
-                }`}
-                style={{ "--offset": idx % 3 === 1 ? "20px" : idx % 3 === 2 ? "10px" : "0px", "--reveal-delay": `${idx * 80}ms` } as React.CSSProperties}
-              >
-                {/* Category Header */}
-                <div className="flex items-center gap-3 mb-6 pb-3 border-b border-white/10">
-                  <div className="p-2 rounded-lg border border-white/10 bg-[#B59E72]/15 text-[#B59E72]">
-                    <Icon className="w-4 h-4" />
-                  </div>
-
-                  <h3 className="text-sm font-bold text-[#F2EBDD] tracking-wide font-sans">
-                    {category.title}
-                  </h3>
-                </div>
-
-                {/* Skills Badges */}
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIdx) => {
-                    const isCore = skillIdx < 3;
-
-                    return (
-                      <span
-                        key={skill}
-                        className={`skill-badge px-3 py-1.5 rounded-lg text-xs font-medium font-sans border transition-colors ${
-                          isCore
-                            ? "bg-[#B59E72]/15 text-[#B59E72] border-white/10 shadow-none"
-                            : "bg-[#1c1712] text-[#CFC6B4] border-transparent hover:border-white/10"
-                        }`}
-                      >
-                        {skill}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      </SkillsShell>
     </section>
   );
 };

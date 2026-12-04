@@ -111,22 +111,30 @@ export default function App() {
           div's bg) is the fallback. Faint antique-map contour rings
           (4-6% opacity) survive inside .parchment-bg in index.css. */}
       <div aria-hidden="true" className="parchment-bg pointer-events-none fixed inset-0 z-0" />
-      {/* Dark overlay for readability: darker on content pages
-          (0.80) so text keeps WCAG AA contrast over the texture.
-          ROUND 9 (4 Dec 2026 · user: "pasang background penuh
-          selayar, langsung taruh kompasnya di atas background itu,
-          jadi gabakal ad hitam2"): there is NO overlay on Home
-          anymore. The old 0.40 black overlay was a black layer
-          sitting between the full-screen background and the
-          compass — it muted the warm glow and the map contours by
-          40%, which is why the round-8 fill barely showed. The
-          background now goes down full-screen at full strength
-          and the compass sits directly on it. Text contrast still
-          holds: the background stays dark warm (brightest ~#2e241a),
-          the text stays cream. */}
+      {/* Dark overlay for readability — REMOVED ENTIRELY in round 16
+          (4 Dec 2026 · user: "Ada seam di background ... Hapus
+          background di wrapper lg:pl-56"): it used to be transparent
+          on Home and bg-[#0b0a09]/80 on content pages (round 9).
+          That 80% black layer was doing two bad things at once.
+          (1) It dimmed the compass on every content page: the disc
+          is z-[5] and its case uses mix-blend-mode: lighten, so it
+          blends against the darkened backdrop — same dial patch
+          measured 65.1 on About vs 112.4 on Home (~58%). With the
+          overlay gone, content pages share Home's full-strength
+          background and the disc brightens toward Home's value.
+          (2) Together with the per-section backgrounds (e.g.
+          bg-[#1c1712]/80 on the Skills section, removed the same
+          round) it made the content area read as a lighter BOX
+          with visible edges at x≈224 (the wrapper's left edge)
+          and y≈720 (the section's bottom edge). Text contrast
+          still holds without it: cream #F2EBDD on the dark warm
+          background (brightest ~#2e241a), and the panels keep
+          their own backgrounds where they have them. If a future
+          page ever struggles for contrast, add background to that
+          page's own panel — never a full-screen layer again. */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-0 ${page === "home" ? "bg-transparent" : "bg-[#0b0a09]/80"}`}
+        className="pointer-events-none fixed inset-0 z-0 bg-transparent"
       />
       {/* SOFT ARMILLARY SPHERE BACKGROUND (3 Dec 2026 · the user
           asked the thing that used to spin in the menu to become

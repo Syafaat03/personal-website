@@ -2,6 +2,21 @@ import React from "react";
 import { GraduationCap, Award, BookOpen, ShieldCheck } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { ContourMark } from "./ContourMark";
+import { PageShell } from "./PageShell";
+
+/* ROUND 21 — PageShell (4 Dec 2026): same pattern as Skills —
+   standalone renders inside the shared <PageShell> (max-w 1280px,
+   centred); the embedded About-tab branch renders in a plain
+   w-full div so the wrapper is not doubled. */
+const EducationShell: React.FC<{
+  embedded: boolean;
+  children: React.ReactNode;
+}> = ({ embedded, children }) =>
+  embedded ? (
+    <div className="w-full">{children}</div>
+  ) : (
+    <PageShell>{children}</PageShell>
+  );
 
 export const EducationSection: React.FC<{ embedded?: boolean }> = ({
   embedded = false,
@@ -20,79 +35,80 @@ export const EducationSection: React.FC<{ embedded?: boolean }> = ({
       id="education"
       className={
         embedded
-          ? "pb-8"
-          : "pt-24 md:pt-28 pb-16 md:pb-32 bg-[#16120c]/80"
+          ? "pb-4"
+          : "pt-[88px] md:pt-[96px] pb-6 bg-[#16120c]/80"
       }
     >
-      <div className={embedded ? "w-full" : "w-full px-5 sm:px-10 lg:px-16 xl:px-24"}>
-        {/* Section Header, centred, like Projects but with a narrower intro (R-05). */}
-        <div className="text-center mb-10 md:mb-14">
-          <div className="reveal reveal--slide">
-            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2">
-              <ContourMark className="w-5 h-5" />
-              Credentials
-            </span>
+      <EducationShell embedded={embedded}>
+        {/* Section Header — ROUND 13 (4 Dec 2026 · user: make About
+            as simple as possible, like items, no scrolling): slimmed
+            heading + one-line intro. Hidden when embedded as an
+            About tab — the tab label already says "Education". */}
+        {!embedded && (
+          <div className="mb-5">
+            <div className="reveal reveal--slide">
+              <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2">
+                <ContourMark className="w-5 h-5" />
+                Credentials
+              </span>
 
-            <h2 className="text-5xl sm:text-6xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
-              Education &amp; Credentials
-            </h2>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
+                Education &amp; Credentials
+              </h2>
+            </div>
+            <p className="text-sm text-[#CFC6B4] leading-relaxed font-sans max-w-2xl mt-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+              Academic degree, professional certifications, AI training, and publications.
+            </p>
           </div>
-          <p className="text-base sm:text-lg text-[#CFC6B4] leading-relaxed font-sans max-w-xl mx-auto mt-4 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
-            Academic degree, professional network certifications, specialized
-            AI and automation training, and scientific publications.
-          </p>
-        </div>
+        )}
 
-        {/* Credential cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Credential BOXES (round 14, 4 Dec 2026 · user: "kok
+            manjang gituu sih, buat kotak2 ajaa gapapa tapi
+            informasi dibuat padat dan to the point"): the round-13
+            full-width rows stretched too long across the screen, so
+            each credential is now a compact BOX in a grid — 5
+            columns x 2 rows on desktop. Each box is dense and
+            to the point: icon + badge, title (max 2 lines),
+            issuer, period at the bottom. The long detail
+            paragraphs stay dropped (round 13) and the theme is
+            unchanged (Royal Classic placeholder — the user will
+            decide the theme later). All 10 boxes fit on ONE screen
+            with no scrolling. */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
           {educationAndCertifications.map((item, idx) => {
             const Icon = iconMap[item.type] || Award;
 
             return (
               <div
                 key={item.id}
-                className="reveal reveal--slide card-lift p-6 rounded-[28px] bg-[#1c1712] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
-                style={{ "--offset": idx % 4 === 1 ? "16px" : idx % 4 === 2 ? "32px" : idx % 4 === 3 ? "16px" : "0px", "--reveal-delay": `${(idx % 4) * 80}ms` } as React.CSSProperties}
+                className="reveal flex flex-col rounded-xl border border-white/10 bg-[#1c1712] p-3 hover:border-white/20 transition-all"
+                style={{ "--reveal-delay": `${idx * 40}ms` } as React.CSSProperties}
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-full border border-white/10 bg-[#B59E72]/15 flex items-center justify-center text-[#B59E72]">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="px-2.5 py-1 rounded-md bg-[#1c1712] text-xs font-medium text-[#CFC6B4] font-sans">
-                      {item.badge}
-                    </span>
+                <div className="flex items-center justify-between mb-2">
+                  <div className="w-8 h-8 shrink-0 rounded-full border border-white/10 bg-[#B59E72]/15 flex items-center justify-center text-[#B59E72]">
+                    <Icon className="w-4 h-4" />
                   </div>
-
-                  {/* Fixed 2-line slot: keeps 1-line and 2-line titles ending at the same Y */}
-                  <h3 className="text-base font-bold text-[#F2EBDD] mb-1.5 font-sans leading-[1.3]">
-                    {item.title}
-                  </h3>
-
-                  {/* Fixed 1-line slot for issuer/org */}
-                  <div className="text-xs font-medium text-[#B59E72] mb-3 font-sans ">
-                    {item.issuer}
-                  </div>
-
-                  {/* Fixed 3-line slot for the description, regardless of actual length */}
-                  {item.detail && (
-                    <p className="text-xs text-[#CFC6B4] leading-relaxed font-sans ">
-                      {item.detail}
-                    </p>
-                  )}
+                  <span className="shrink-0 px-2 py-0.5 rounded-md bg-[#B59E72]/15 text-[11px] font-medium text-[#B59E72] font-sans">
+                    {item.badge}
+                  </span>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-white/10 font-sans text-xs text-[#CFC6B4] flex items-center justify-between">
-                  <span>Period:</span>
-                  <span className="text-[#F2EBDD] font-semibold">
-                    {item.periodOrYear}
-                  </span>
+                <h3 className="text-sm font-bold text-[#F2EBDD] font-sans leading-snug line-clamp-2">
+                  {item.title}
+                </h3>
+
+                <div className="text-xs font-medium text-[#B59E72] font-sans mt-1">
+                  {item.issuer}
+                </div>
+
+                <div className="mt-auto pt-2 text-xs text-[#F2EBDD] font-semibold font-sans">
+                  {item.periodOrYear}
                 </div>
               </div>
             );
           })}
         </div>
-      </div>
+      </EducationShell>
     </section>
   );
 };

@@ -3,6 +3,7 @@ import { Eye, LineChart, Cpu } from "lucide-react";
 import { ContourMark } from "./ContourMark";
 import { SkillsSection } from "./SkillsSection";
 import { EducationSection } from "./EducationSection";
+import { PageShell } from "./PageShell";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { portfolioData } from "../data/portfolioData";
 
@@ -41,22 +42,33 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="pt-24 md:pt-28 pb-16 md:pb-32 bg-[#191410]/80"
+      className="pt-[88px] md:pt-[96px] pb-6 bg-[#191410]/80"
     >
-      <div className="w-full px-5 sm:px-10 lg:px-16 xl:px-24">
-        {/* Section Header, asymmetric: big geometric heading low-left, intro top-right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 md:mb-14">
+      {/* ROUND 21 (4 Dec 2026): PageShell — the shared wrapper for
+          all pages (max-w 1280px, centred). The old w-full px-5
+          sm:px-10 lg:px-16 xl:px-24 outer div is gone; the padding
+          now lives in PageShell. Embedded Skills/Education tabs
+          render without PageShell (their shell helpers use a plain
+          w-full div), so the wrapper is never doubled. */}
+      <PageShell>
+        {/* Section Header, asymmetric: big geometric heading low-left, intro top-right.
+            ROUND 13 (4 Dec 2026 · user: make About as simple as
+            possible, like items, no scrolling): heading slimmed
+            text-5xl/6xl → text-3xl/4xl, intro text-base/lg → text-sm,
+            margins tightened, so the header + tabs + rows fit in
+            ONE viewport with no scrolling. Intro text unchanged. */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end mb-6">
           <div className="lg:col-span-5 reveal reveal--slide">
             <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2">
               <ContourMark className="w-5 h-5" />
               About Me
             </span>
 
-            <h2 className="text-5xl sm:text-6xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#F2EBDD] tracking-tight mt-2">
               AI, Data &amp; Computer Systems
             </h2>
           </div>
-          <p className="lg:col-span-7 text-base sm:text-lg text-[#CFC6B4] leading-relaxed font-sans lg:pb-2 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
+          <p className="lg:col-span-7 text-sm text-[#CFC6B4] leading-relaxed font-sans lg:pb-1 reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}>
             {about.paragraph}
           </p>
         </div>
@@ -64,7 +76,7 @@ export const AboutSection: React.FC = () => {
         {/* Sub-tabs: Profile (this page), Skills, Education. Skills
             and Education are no longer in the orbit menu; they live
             here. */}
-        <div className="flex flex-wrap gap-2 mb-10 md:mb-12" role="tablist" aria-label="About sections">
+        <div className="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="About sections">
           {(
             [
               { id: "profile", label: "Profile" },
@@ -90,34 +102,36 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {tab === "profile" && (
-        /* Focus Pillars */
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        /* Focus Pillars — ROUND 14 (4 Dec 2026 · user: "kok manjang
+            gituu sih, buat kotak2 ajaa"): the round-13 full-width
+            rows stretched too long, so the pillars are compact
+            BOXES again in a 3-column grid (icon + title + one-line
+            description, dense). Titles and descriptions unchanged.
+            Theme unchanged (Royal Classic placeholder — the user
+            will decide the theme later). */
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
 
             return (
               <div
                 key={pillar.title}
-                className="reveal reveal--zoom card-lift p-6 rounded-[20px] bg-[#1c1712] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between"
-                style={{ "--offset": idx === 1 ? "24px" : idx === 2 ? "12px" : "0px", "--reveal-delay": `${idx * 90}ms` } as React.CSSProperties}
+                className="reveal rounded-xl border border-white/10 bg-[#1c1712] p-4 hover:border-white/20 transition-all"
+                style={{ "--reveal-delay": `${idx * 40}ms` } as React.CSSProperties}
               >
-                <div>
-                  {/* Pillar Header */}
-                  <div className="flex items-center gap-3 mb-6 pb-3 border-b border-white/10">
-                    <div className="p-2 rounded-full bg-[#B59E72]/15 text-[#B59E72]">
-                      <Icon className="w-4 h-4" />
-                    </div>
-
-                    <h3 className="text-sm font-bold text-[#F2EBDD] tracking-wide font-sans">
-                      {pillar.title}
-                    </h3>
+                <div className="flex items-center gap-2.5 mb-2">
+                  <div className="p-1.5 rounded-full bg-[#B59E72]/15 text-[#B59E72]">
+                    <Icon className="w-4 h-4" />
                   </div>
 
-                  {/* Description */}
-                  <p className="text-sm text-[#CFC6B4] leading-relaxed">
-                    {pillar.desc}
-                  </p>
+                  <h3 className="text-sm font-bold text-[#F2EBDD] tracking-wide font-sans">
+                    {pillar.title}
+                  </h3>
                 </div>
+
+                <p className="text-sm text-[#CFC6B4] leading-relaxed">
+                  {pillar.desc}
+                </p>
               </div>
             );
           })}
@@ -128,7 +142,7 @@ export const AboutSection: React.FC = () => {
             padding/background of their own) when opened as tabs. */}
         {tab === "skills" && <SkillsSection embedded />}
         {tab === "education" && <EducationSection embedded />}
-      </div>
+      </PageShell>
     </section>
   );
 };
