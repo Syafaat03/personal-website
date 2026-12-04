@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   AppWindow,
@@ -143,7 +143,98 @@ import { PageShell } from "./PageShell";
    p-5 to lg:p-4 (-8), Technologies mt-6 to lg:mt-5 (-4),
    metrics mt-6 to lg:mt-5 (-4), Visit mt-8 to lg:mt-6 (-8)
    = -52px, so DigiTanah lands at about 880px at a 900px
-   viewport (about 20px spare). Mobile overlay untouched. */
+   viewport (about 20px spare). Mobile overlay untouched.
+
+   ROUND 33 (5 Dec 2026) — HEADER-BACK BUG + DESKTOP SCROLL
+   LOCK. (a) After "Back to Projects" the list header was
+   INVISIBLE on desktop (empty header zone, measured opacity 0
+   at all four viewports on the round-32 code): the round-31
+   `hidden` class toggle made React rewrite the header's whole
+   class attribute on open/close, wiping the `is-visible` the
+   reveal observer had added imperatively — and the observer
+   had already unobserved the header, so nothing re-added it.
+   Fixed by hiding the header with an inline `display: none`
+   style toggle instead of a class toggle, so the className
+   string never changes after mount and `is-visible` survives;
+   the Back branch also re-adds `is-visible` as a guard. The
+   header is still hidden WHILE a detail is open. (b) Desktop
+   Projects page is now scroll-LOCKED (fit-gated, lg+ only):
+   while mounted and the page fits one screen,
+   documentElement overflow is hidden, so wheel / touch /
+   keyboard / programmatic scrolls cannot move the page;
+   the lock releases whenever the page does not fit (short
+   viewport, zoomed text) so content stays reachable, and
+   mobile is never locked (list scrolls by design, detail is
+   a full-screen overlay). No compaction was needed: list and
+   both details already fit exactly at 900/907/981/1080.
+
+   ROUND 34 (5 Dec 2026) — FLUID SIZING + FIT HOOK. Why: the
+   assistant kept measuring "already fits" while the user's
+   live check differed — his live site was a stale deploy,
+   AND his real viewport height varies (browser chrome,
+   window size) while previews used exact heights, so a few
+   dozen px is enough to cut the bottom row. Hand-tuning
+   pixels per viewport is done: the page now ADAPTS to the
+   user's actual viewport height, in two layers, lg+ only.
+   (1) FLUID: every lg+ vertical spacing on this page is
+   `calc(clamp(min, Xvh, base) * var(--pj-fit, 1))` — a
+   viewport-relative value that equals the round-33 base
+   EXACTLY at 900px height and above (e.g. section pt is
+   clamp(48px, 10.7vh, 96px): 10.7vh of 900 = 96.3, capped
+   to 96; the H2 title is clamp(26px, 4vh, 36px): 4vh of 900
+   = 36), and shrinks smoothly below it. At 900/907/981/
+   1080 the geometry is byte-identical to round 33, so the
+   verified fits are preserved untouched. The section is a
+   100dvh flex column (lg:min-h-[calc(100dvh-72px)] — the
+   same 72px navbar allowance App's page-view uses — header
+   shrink-0, panel shrink-0) so the page shares the real
+   viewport height; the panel is deliberately NOT flex-1 —
+   stretching the gold hud-frame to fill tall viewports
+   would change the verified look, so slack stays below the
+   panel exactly as before. (2) FIT HOOK (the effect below
+   the scroll effect): on mount, on resize, and on detail
+   open/close it measures documentElement.scrollHeight vs
+   innerHeight; if the page still overflows after the fluid
+   layer, it lowers the --pj-fit variable (set on the
+   <section>, inherited by every calc() above), re-measures,
+   and repeats — at most 3 passes, factor only ever
+   decreases within a cycle, so it converges and cannot
+   oscillate. It stops only at ZERO overflow (a 1px residue
+   would still let the page scroll 1px under the lock's +1
+   tolerance), and the 900ms settle re-check is a full refit
+   (reset to 1, re-measure): the first passes can measure
+   before webfonts settle, and fallback-font metrics wrap
+   text differently, which would otherwise leave a stale
+   over-shrunk factor. Each pass shrinks by overflow / reducible
+   (reducible = 330px list / 350px detail, the summed
+   var-driven spacing at factor 1), so the first pass lands
+   close and the second closes the gap. FLOOR: --pj-fit
+   never goes below 0.45 (lowered from 0.5 in the round-34
+   fix-up — see below), and TEXT NEVER SHRINKS — body text
+   stays 14px (text-sm), card titles 14px, only the H2
+   title (36→26px) moves, and only spacing / padding / gaps
+   are reduced. If even the floor cannot fit an extremely
+   short viewport, the factor stays at the floor and the
+   round-33 safety gate still applies: the lock releases and
+   the page scrolls, so content stays reachable instead of
+   being cut off. The lock effect depends on the fit factor,
+   so it re-runs when the hook settles and the lock engages
+   on the ADAPTED page. Mobile is untouched: the hook
+   returns early below lg, the variable stays 1, the mobile
+   list still scrolls by design and the detail is still the
+   full-screen portalled overlay.
+   ROUND 34 FIX-UP (5 Dec 2026, two defects found by the
+   independent verifier): (1) FLOOR 0.5 -> 0.45 — at 1366x768
+   the list's overflow at factor 1 is ~168px, just beyond
+   the 0.5 floor's 165px max shrink, leaving a 3px residue;
+   at 0.45 the max shrink is 181.5px. (2) RESIZE RACE — the
+   debounced resize refit measured before the factor-1
+   render committed, read overflow <= 0 on the old shrunk
+   layout and stopped, stranding an in-place resize at
+   factor 1 with overflow; refitFromOne now waits for the
+   committed data-fit-factor before measuring, and the
+   resize path gets its own 600ms shrink-only settle
+   re-check (the mount backstops cannot rescue a resize). */
 
 type TypeIcon = React.ComponentType<{ className?: string }>;
 
@@ -182,7 +273,7 @@ const ProjectDetailView: React.FC<{
     role="region"
     aria-label={`${project.title} details`}
     tabIndex={-1}
-    className="scroll-mt-32 rounded-md border border-white/10 bg-black/15 p-5 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] focus-visible:outline-none sm:p-6 lg:p-4"
+    className="scroll-mt-32 rounded-md border border-white/10 bg-black/15 p-5 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] focus-visible:outline-none sm:p-6 lg:p-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))]"
   >
     <button
       type="button"
@@ -208,11 +299,11 @@ const ProjectDetailView: React.FC<{
       </span>
     </div>
 
-    <div className="hud-divider my-5 lg:my-4" />
+    <div className="hud-divider my-5 lg:my-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))]" />
 
     {/* Three big slots — Problem / Approach / Result,
         each rendered VERBATIM from the data fields. */}
-    <div className="grid gap-4 md:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-3 lg:gap-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))]">
       {(
         [
           ["Problem", project.problem],
@@ -222,7 +313,7 @@ const ProjectDetailView: React.FC<{
       ).map(([label, text]) => (
         <div
           key={label}
-          className="rounded-md border border-white/10 bg-black/15 p-5 lg:p-4"
+          className="rounded-md border border-white/10 bg-black/15 p-5 lg:p-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))]"
         >
           <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72]">
             {label}
@@ -238,7 +329,7 @@ const ProjectDetailView: React.FC<{
         string from the data (generic Wrench icon; the
         SLOT is the icon treatment, the label is the real
         technology name). */}
-    <h4 className="mb-3 mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72] lg:mt-5">
+    <h4 className="mb-3 mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#B59E72] lg:mt-[calc(clamp(10px,2.23vh,20px)*var(--pj-fit,1))]">
       Technologies
     </h4>
     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -255,7 +346,7 @@ const ProjectDetailView: React.FC<{
 
     {/* Key metrics — compact stat row, real data. */}
     {project.keyMetrics && project.keyMetrics.length > 0 && (
-      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4 lg:mt-5">
+      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4 lg:mt-[calc(clamp(10px,2.23vh,20px)*var(--pj-fit,1))]">
         {project.keyMetrics.map((metric) => (
           <div key={metric.label}>
             <div className="font-mono text-2xl font-bold leading-none text-[#B59E72]">
@@ -274,7 +365,7 @@ const ProjectDetailView: React.FC<{
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B59E72]/20 bg-[#B59E72]/10 px-4 py-2 text-sm font-medium text-[#B59E72] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] lg:mt-6"
+        className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B59E72]/20 bg-[#B59E72]/10 px-4 py-2 text-sm font-medium text-[#B59E72] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] lg:mt-[calc(clamp(12px,2.7vh,24px)*var(--pj-fit,1))]"
       >
         <ExternalLink className="h-4 w-4" aria-hidden="true" />
         Visit Web App
@@ -421,6 +512,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       return;
     }
     if (prevSelectedRef.current) {
+      // ROUND 33 — belt-and-braces for the round-31 header bug
+      // (see the header div below): the header's `is-visible`
+      // is owned imperatively by the reveal observer, and a
+      // React className rewrite can wipe it. The style toggle
+      // above is the real fix (the className string never
+      // changes now); re-adding the class here as well makes
+      // the return path robust even if the toggle is ever
+      // changed back — it is a no-op when already present.
+      headerRef.current?.classList.add("is-visible");
       headerRef.current?.scrollIntoView({ behavior, block: "start" });
       cardRefs.current[prevSelectedRef.current]?.focus({
         preventScroll: true,
@@ -429,8 +529,295 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     prevSelectedRef.current = selectedId;
   }, [selectedId]);
 
+  // ROUND 33 (5 Dec 2026) — DESKTOP SCROLL LOCK. The user asked
+  // for the desktop Projects page to be locked ("dikunci gausa
+  // scroll"): list and desktop inline detail already fit one
+  // screen exactly at 900/907/981/1080 (measured on the
+  // round-32 code), so there is nothing to scroll to — but a
+  // transient few px of overflow (page-enter translate, font
+  // swap) could still let a wheel/trackpad nudge the page.
+  // While this page is mounted AND the viewport is lg+ AND the
+  // page actually fits, documentElement overflow is hidden, so
+  // wheel, touch, keyboard and programmatic scrolls all stay
+  // at scrollY 0. The fit gate matters: at a shorter desktop
+  // viewport (or zoomed text) where content genuinely does
+  // NOT fit, the lock is NOT applied (and is released), so
+  // content stays reachable by scrolling instead of being
+  // clipped with no recourse. Mobile is never locked: the
+  // matchMedia gate keeps the mobile list scrolling by design
+  // (2767px) and the mobile detail is a full-screen overlay
+  // with its own body lock (see the selectedId effect above);
+  // only documentElement is touched here, never body, so the
+  // two locks cannot clobber each other's saved value.
+  // Declared AFTER the scroll effect above on purpose: on a
+  // selectedId change React runs this effect's cleanup
+  // (restoring overflow) BEFORE the scroll effect's
+  // scrollIntoView, so the round-29 auto-scroll still works
+  // whenever the lock is off, and this effect then re-locks
+  // only if the new view fits. Cleanup on unmount (leaving
+  // the Projects page) restores the previous overflow value.
+  // ROUND 34 (5 Dec 2026): this effect now also depends on
+  // the fit factor (see the ROUND 34 fit-hook effect, declared
+  // between the scroll effect and this one). Every time the
+  // hook settles on a new factor, this effect re-runs, so the
+  // lock's fit check reads the ADAPTED page height — the lock
+  // engages on the shrunk-to-fit page, not on the pre-fit one.
+  // ROUND 34 (5 Dec 2026) — FIT HOOK. Runs BEFORE the
+  // round-33 lock effect (declared after this one), so the
+  // lock's fit check reads the ADAPTED page. On mount, on
+  // detail open/close ([selectedId]), and on resize, it
+  // resets --pj-fit to 1 and re-measures from the un-shrunk
+  // layout; if documentElement still overflows the viewport
+  // it lowers the factor one linear step (overflow /
+  // reducible spacing: 330px on the list, 350px on a detail)
+  // and re-measures after paint, at most 3 passes. Height is
+  // near-linear in the factor — text sizes never change, so
+  // nothing rewraps — and the factor only ever decreases
+  // inside a cycle, so the loop converges and cannot
+  // oscillate. FLOOR 0.45: if the page still overflows at the
+  // floor, the factor stays there and the round-33 safety
+  // gate releases the lock instead of cutting content. The
+  // 900ms settle re-check is a full refit (see below), so a
+  // factor measured before webfonts settle is corrected once
+  // they land; a shrink-only pass at 2500ms plus a
+  // document.fonts.ready refit guard against 1-2px of late
+  // growth after that. Below lg the hook is a no-op: the mobile list scrolls by design
+  // and the detail is a full-screen overlay. The factor lives
+  // in state (mirrored in fitFactorRef for the pass loop) so
+  // the lock effect re-runs on every settled value; it is
+  // exposed as data-fit-factor on the <section> for probing.
+  // FLOOR 0.45 (was 0.5 — ROUND 34 FIX-UP, BUG 1, 5 Dec 2026):
+  // at 1366x768 the xl 4-column cards are narrower, titles wrap
+  // to more lines and the cards grow taller, so the list's
+  // overflow at factor 1 is ~168px — just beyond the 0.5
+  // floor's 165px max shrink (330px reducible x 0.5), leaving
+  // a 3px residue the hook could never close. At 0.45 the max
+  // shrink is 330 x 0.55 = 181.5px, so the last 3px close.
+  // If the page still overflows at the floor, the factor stays
+  // there and the round-33 safety gate releases the lock instead
+  // of cutting content. Text is unaffected by the floor — body
+  // text stays 14px at any factor; only spacing shrinks.
+  const FIT_FLOOR = 0.45;
+  const FIT_MAX_PASSES = 3;
+  const [fitFactor, setFitFactor] = useState(1);
+  const fitFactorRef = useRef(1);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    let cancelled = false;
+    const timers: number[] = [];
+    let resizeTimer: number | undefined;
+    let resizeSettleTimer: number | undefined;
+
+    const overflowPx = () =>
+      document.documentElement.scrollHeight - window.innerHeight;
+    const reduciblePx = selectedId ? 350 : 330;
+
+    const setFactor = (f: number) => {
+      const next = Math.min(1, Math.max(FIT_FLOOR, f));
+      fitFactorRef.current = next;
+      setFitFactor(next);
+    };
+    const afterPaint = (fn: () => void) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!cancelled) fn();
+        });
+      });
+    };
+    // ROUND 34 FIX-UP (BUG 2, 5 Dec 2026) — wait for the reset
+    // render to COMMIT before measuring. setFactor(1) only
+    // schedules a React render; a double rAF can fire BEFORE
+    // React commits it, so runPasses would measure the OLD
+    // shrunk layout, read overflow <= 0, and stop — leaving
+    // state at 1 while the factor-1 render then lands tall
+    // (measured: in-place resize 700 -> 800 stuck at factor
+    // 1.000, scrollH 815 vs 800, lock off, still stuck 3.5s
+    // later — the mount backstops fired long ago and the
+    // resize path had no backstop of its own). The <section>
+    // exposes the COMMITTED factor as data-fit-factor, so
+    // poll it each frame (bounded — 10 frames, then measure
+    // anyway) and only then run the passes. Used by every
+    // refitFromOne call, so the mount / settle / fonts paths
+    // get the same protection.
+    const waitForFactorCommit = (
+      target: number,
+      framesLeft: number,
+      fn: () => void
+    ) => {
+      if (cancelled) return;
+      const el = document.querySelector("#projects");
+      const committed = el
+        ? parseFloat(el.getAttribute("data-fit-factor") || "1")
+        : 1;
+      if (Math.abs(committed - target) < 0.001 || framesLeft <= 0) {
+        fn();
+        return;
+      }
+      requestAnimationFrame(() =>
+        waitForFactorCommit(target, framesLeft - 1, fn)
+      );
+    };
+    // After the final pass, if the adapted page fits, put the
+    // viewport back at the top: the round-29 scrollIntoView
+    // ran on the taller pre-fit geometry and can leave
+    // scrollY > 0 with the top of the page cut off under the
+    // fixed navbar. (A no-op whenever scrollY is already 0,
+    // which is the case on every already-fitting view.)
+    const finish = () => {
+      if (!cancelled && overflowPx() <= 1 && window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+    };
+    const runPasses = (pass: number) => {
+      if (cancelled || pass > FIT_MAX_PASSES) {
+        finish();
+        return;
+      }
+      const over = overflowPx();
+      // Stop only at ZERO overflow, not <= 1: a 1px residue is
+      // still a scrollable page (the round-33 lock's +1
+      // tolerance would engage over it and let scrollY reach 1).
+      // Sub-pixel rounding can leave 1px behind after a pass;
+      // the next pass removes it (1 / reducible), bounded by
+      // FIT_MAX_PASSES.
+      if (over <= 0 || fitFactorRef.current <= FIT_FLOOR + 0.001) {
+        finish();
+        return;
+      }
+      setFactor(fitFactorRef.current - over / reduciblePx);
+      afterPaint(() => runPasses(pass + 1));
+    };
+    const refitFromOne = () => {
+      if (!mq.matches) return;
+      setFactor(1);
+      // ROUND 34 FIX-UP (BUG 2): measure only after the
+      // factor-1 render has committed (see waitForFactorCommit
+      // above) — measuring the pre-commit shrunk layout would
+      // read overflow <= 0 and strand the page at factor 1.
+      waitForFactorCommit(1, 10, () => runPasses(1));
+    };
+
+    refitFromOne();
+    // Settle re-check as a FULL refit (reset to 1, re-measure):
+    // the first passes can measure before webfonts settle, and
+    // fallback-font metrics can wrap text differently, leaving
+    // a factor smaller than the settled page needs — a
+    // shrink-only re-check could never correct that. Resetting
+    // to 1 is a no-op render when the factor is already 1 (all
+    // viewports >= 900px), and at short viewports the tall
+    // frame lasts a single paint before the passes re-shrink.
+    timers.push(
+      window.setTimeout(() => {
+        if (!cancelled && mq.matches) refitFromOne();
+      }, 900)
+    );
+    // Late-growth guard (shrink-only): a late font swap or a
+    // scrollbar rewrap can add 1-2px AFTER the 900ms refit
+    // (measured: DigiTanah at 700px read 701 after settling at
+    // 700; the thesis at 600px read 602 on a second run after
+    // 600 on the first). This only ever shrinks from the
+    // current factor, so it cannot oscillate or flash the
+    // layout, and finish() only scrolls to the top when the
+    // page actually fits.
+    timers.push(
+      window.setTimeout(() => {
+        if (!cancelled && mq.matches) runPasses(1);
+      }, 2500)
+    );
+    // Font-settling refit: webfont arrival (or failure) can
+    // rewrap text after every timer above has run;
+    // document.fonts.ready fires exactly once when the initial
+    // fonts settle, failed loads included.
+    if (document.fonts) {
+      document.fonts.ready.then(() => {
+        if (!cancelled && mq.matches) refitFromOne();
+      });
+    }
+
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      window.clearTimeout(resizeSettleTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        if (!mq.matches) {
+          setFactor(1);
+          return;
+        }
+        refitFromOne();
+        // ROUND 34 FIX-UP (BUG 2) — resize backstop: the mount
+        // path's 900ms / 2500ms / fonts.ready timers fired long
+        // ago, so a resize refit that strands the page (factor
+        // 1 with overflow) would otherwise never heal without
+        // an open/close or a reload. A shrink-only pass 600ms
+        // after the refit re-measures the settled layout and
+        // closes any residue; it can only shrink from the
+        // current factor, so it cannot oscillate or flash the
+        // layout, and finish() only scrolls to the top when the
+        // page actually fits.
+        resizeSettleTimer = window.setTimeout(() => {
+          if (!cancelled && mq.matches) runPasses(1);
+        }, 600);
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
+    mq.addEventListener("change", onResize);
+    return () => {
+      cancelled = true;
+      timers.forEach((t) => window.clearTimeout(t));
+      window.clearTimeout(resizeTimer);
+      window.clearTimeout(resizeSettleTimer);
+      window.removeEventListener("resize", onResize);
+      mq.removeEventListener("change", onResize);
+    };
+  }, [selectedId]);
+
+  const lockPrevOverflowRef = useRef<string | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const applyLock = () => {
+      const fits =
+        document.documentElement.scrollHeight <= window.innerHeight + 1;
+      if (mq.matches && fits && lockPrevOverflowRef.current === null) {
+        lockPrevOverflowRef.current =
+          document.documentElement.style.overflow;
+        document.documentElement.style.overflow = "hidden";
+      } else if (
+        (!mq.matches || !fits) &&
+        lockPrevOverflowRef.current !== null
+      ) {
+        document.documentElement.style.overflow =
+          lockPrevOverflowRef.current;
+        lockPrevOverflowRef.current = null;
+      }
+    };
+    applyLock();
+    // Re-check after the page-enter / reveal transitions settle
+    // (a translate mid-animation can briefly report overflow).
+    const settleTimer = window.setTimeout(applyLock, 900);
+    window.addEventListener("resize", applyLock);
+    mq.addEventListener("change", applyLock);
+    return () => {
+      window.clearTimeout(settleTimer);
+      window.removeEventListener("resize", applyLock);
+      mq.removeEventListener("change", applyLock);
+      if (lockPrevOverflowRef.current !== null) {
+        document.documentElement.style.overflow =
+          lockPrevOverflowRef.current;
+        lockPrevOverflowRef.current = null;
+      }
+    };
+    // ROUND 34: depends on fitFactor too — every time the
+    // fit hook settles on a new factor this effect re-runs,
+    // so the lock engages on the ADAPTED page height.
+  }, [selectedId, fitFactor]);
+
   return (
-    <section id="projects" className="pt-24 md:pt-28 lg:pt-24 pb-16 md:pb-32 lg:pb-8">
+    <section
+      id="projects"
+      data-fit-factor={fitFactor.toFixed(3)}
+      style={{ "--pj-fit": String(fitFactor) } as React.CSSProperties}
+      className="pt-24 md:pt-28 lg:flex lg:min-h-[calc(100dvh-72px)] lg:flex-col lg:pt-[calc(clamp(48px,10.7vh,96px)*var(--pj-fit,1))] pb-16 md:pb-32 lg:pb-[calc(clamp(16px,3.6vh,32px)*var(--pj-fit,1))]"
+    >
       <PageShell>
         {/* Header: same left-aligned structure as Skills /
             Experience — ornamental divider, mono label, title,
@@ -439,15 +826,39 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             (desktop AND mobile — on mobile the portalled overlay
             covers it anyway), so the detail view shows ONLY the
             selected project's own title and content, like a new
-            page. A class toggle (not conditional render) keeps
-            the .reveal/.is-visible state, so the header does not
-            replay its entrance animation when Back returns it.
-            scroll-mt-24 makes it the Back scroll target. */}
+            page. scroll-mt-24 makes it the Back scroll target.
+            ROUND 33 (5 Dec 2026): the round-31 hide was a CLASS
+            toggle (`hidden` appended to className) — and that is
+            exactly what broke the header on Back. The `.reveal`
+            entrance is owned by the IntersectionObserver hook
+            (useScrollReveal), which adds `is-visible` to the
+            element IMPERATIVELY via classList, outside React.
+            React only writes className when the string changes —
+            and opening a detail changes it (adds " hidden"), so
+            React rewrote the whole class attribute WITHOUT the
+            observer's `is-visible`; closing the detail rewrote it
+            again, still without it. The observer had already
+            unobserved the header after its first reveal and never
+            re-runs (its dep is the page, which does not change on
+            open/close), so nothing ever re-added `is-visible`:
+            the header came back display:block, in flow, at
+            opacity 0 with translateX(-20px) — an empty header
+            zone, measured in the browser on the round-32 code at
+            all four desktop viewports. The hide is therefore a
+            STYLE toggle now (`display: none` inline), not a
+            class toggle: the className string never changes after
+            mount, React never rewrites it, and the observer's
+            `is-visible` survives open and Back untouched. The
+            Back branch of the focus/scroll effect also re-adds
+            `is-visible` imperatively as a belt-and-braces guard.
+            Behaviour is unchanged: hidden WHILE the detail is
+            open, visible on the list on every return path. */}
         <div
           ref={headerRef}
-          className={`reveal reveal--slide scroll-mt-24${selected ? " hidden" : ""}`}
+          style={selected ? { display: "none" } : undefined}
+          className="reveal reveal--slide scroll-mt-24 lg:shrink-0"
         >
-          <div className="mb-6 flex items-center gap-4 lg:mb-4" aria-hidden="true">
+          <div className="mb-6 flex items-center gap-4 lg:mb-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))]" aria-hidden="true">
             <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-transparent to-[#B59E72]/50" />
             <span className="text-[10px] text-[#B59E72]">✦</span>
             <span className="h-px w-[300px] max-w-[40%] bg-gradient-to-r from-[#B59E72]/50 to-transparent" />
@@ -456,7 +867,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             <ContourMark className="h-5 w-5" />
             Featured Projects
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F2EBDD] lg:mt-1">
+          <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F2EBDD] lg:mt-1 lg:text-[clamp(26px,4vh,36px)]">
             Selected Engineering Work
           </h2>
           <p className="mt-3 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4] lg:mt-2 lg:max-w-[90ch] lg:text-sm">
@@ -470,9 +881,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         {/* World Map / Enhancement panel — one hud-frame panel for
             both stages; the list is replaced by the detail. */}
         <div
-          className="hud-frame reveal reveal--fade mt-8 scroll-mt-24 bg-[#1c1712]/70 p-5 sm:p-[21px] lg:mt-4 lg:p-4"
+          className="hud-frame reveal reveal--fade mt-8 scroll-mt-24 bg-[#1c1712]/70 p-5 sm:p-[21px] lg:mt-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))] lg:p-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))] lg:shrink-0"
         >
-          <div className="mb-5 flex items-center gap-4 lg:mb-4" aria-hidden="true">
+          <div className="mb-5 flex items-center gap-4 lg:mb-[calc(clamp(8px,1.8vh,16px)*var(--pj-fit,1))]" aria-hidden="true">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/40" />
             <span className="font-display text-[13px] tracking-[0.32em] text-[#B59E72]">
               {selected ? "✦ ENHANCEMENT ✦" : "✦ WORLD MAP ✦"}
@@ -496,7 +907,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </div>
           ) : (
             /* ============ STAGE 1 — World Map list ============ */
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[calc(clamp(4px,0.9vh,8px)*var(--pj-fit,1))] xl:grid-cols-4">
               {featuredProjects.map((project) => {
                 const isLegendary = project.id === LEGENDARY_ID;
                 const TypeIcon = TYPE_ICONS[project.type];
@@ -510,7 +921,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     aria-expanded={selectedId === project.id}
                     aria-controls={detailAriaId}
                     onClick={() => handleCardClick(project.id)}
-                    className={`group flex min-h-[44px] cursor-pointer flex-col gap-3 rounded-lg border bg-[#1c1712] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] lg:gap-2 lg:p-3 ${
+                    className={`group flex min-h-[44px] cursor-pointer flex-col gap-3 rounded-lg border bg-[#1c1712] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] lg:gap-[calc(clamp(4px,0.9vh,8px)*var(--pj-fit,1))] lg:p-[calc(clamp(8px,1.34vh,12px)*var(--pj-fit,1))] ${
                       isLegendary
                         ? "border-2 border-[#D4AF6A] bg-[#D4AF6A]/[0.08]"
                         : "border-white/10 hover:border-[#B59E72]/60"
