@@ -212,7 +212,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </span>
           <a
             href="#hero"
-            className="transition-colors hover:text-[#B59E72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72]"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#B59E72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] sm:min-h-0"
           >
             Back to Top ↑
           </a>

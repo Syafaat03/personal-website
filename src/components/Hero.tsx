@@ -1,13 +1,40 @@
 import React, { useRef, useState } from "react";
+import {
+  BrainCircuit,
+  Briefcase,
+  FolderKanban,
+  GraduationCap,
+  Mail,
+  User,
+} from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import type { PageId } from "../pages";
 
 interface HeroProps {
   motionPaused: boolean;
+  onNavigate: (page: PageId) => void;
 }
+
+/** Mobile home menu: the 6 pages reachable from Home, in reference
+    order. No Credentials item — Credentials lives on the desktop
+    orbit only. */
+const MOBILE_MENU: {
+  id: PageId;
+  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
+  title: string;
+  subtitle: string;
+}[] = [
+  { id: "about", icon: User, title: "About", subtitle: "Profile & focus" },
+  { id: "skills", icon: BrainCircuit, title: "Skills", subtitle: "Tools & competencies" },
+  { id: "projects", icon: FolderKanban, title: "Projects", subtitle: "Selected work" },
+  { id: "experience", icon: Briefcase, title: "Experience", subtitle: "Internships & roles" },
+  { id: "education", icon: GraduationCap, title: "Education", subtitle: "Degree & credentials" },
+  { id: "contact", icon: Mail, title: "Contact", subtitle: "Get in touch" },
+];
 
 export const Hero: React.FC<HeroProps> = ({
   motionPaused,
+  onNavigate,
 }) => {
   const { hero } = portfolioData;
 
@@ -80,15 +107,33 @@ export const Hero: React.FC<HeroProps> = ({
           and the App layer shows through, with the lighter 0.45
           overlay on Home. The old game-bg JPGs are no longer used. */}
       {/* ============ MOBILE HOME (below lg): full-screen character ============
-          The photo fills the whole viewport edge-to-edge, no frame, no
-          peach card, no white margins. Name at the top, role/buttons over
-          the photo, bottom arc menu floats over the bottom of the photo.
-          A dark scrim top and bottom keeps the white text readable, and
-          the content sits clear of the arc bar (pb-32). */}
-      <div className="lg:hidden relative z-10 min-h-[100dvh] flex flex-col">
-        {/* Character photo, draggable. It fills the lower 88dvh so the
-            top strip of the rendered mobile background art (gold
-            circuits) stays visible above him, like image 2. */}
+          ROUND 27 (4 Dec 2026 · mobile main-menu redesign, from the
+          user's reference image 2): the photo fills the whole
+          viewport edge-to-edge (no empty strip above it), a small
+          player card sits top-right below the fixed header, the
+          name sits directly on the photo fade above 6 vertical
+          gold-framed menu buttons, and the whole Home fits one
+          screen without scroll (stacked content ~440px at 360px
+          wide: name ~60px + 12px gap + 6 x 52px buttons + 5 x 8px
+          gaps + 16px bottom padding). The old floating GPA / AI
+          Engineer / S.Kom chips, the black name-plate box and the
+          "READY · PROFILE · MISSION" line are gone; the fixed
+          mobile arc bar (GameMenu) is gone too, so the buttons
+          live here in normal flow at the bottom (mt-auto). */}
+      <div className="lg:hidden relative z-10 min-h-[100svh] flex flex-col">
+        {/* Character photo, draggable. Full-bleed: absolute inset-0,
+            so no strip of background art shows above him.
+            ROUND 28 (fix 3): the photo sits on the RIGHT — the
+            face is at the centre of the studio image, so showing
+            its left portion (object-position 0% x) puts the face
+            and shoulders on the right of the screen, beside the
+            left-aligned menu buttons instead of behind them.
+            (10% x was tried first — the name's first line still
+            grazed the hair, so 0% moves the face ~20px further
+            right. A literal object-position right would do the
+            opposite: it would show the image's right portion and
+            push the face to the left, under the buttons.)
+            Slightly up (0% y) so the head stays high. */}
         <img
           src="/images/syafaat_photo.jpg"
           alt={`${hero.fullName}, S.Kom`}
@@ -101,7 +146,7 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerMove={onDragMove}
           onPointerUp={onDragEnd}
           onPointerCancel={onDragEnd}
-          className="absolute inset-x-0 bottom-0 h-[88dvh] w-full object-cover object-top select-none"
+          className="absolute inset-0 h-full w-full object-cover object-[0%_0%] select-none"
           style={{
             transform: `translate(${drag.x}px, ${drag.y}px) rotate(${dragTilt}deg) scale(1.08)`,
             transition: dragging
@@ -111,51 +156,89 @@ export const Hero: React.FC<HeroProps> = ({
             cursor: canDrag ? (dragging ? "grabbing" : "grab") : undefined,
           }}
         />
-        {/* Scrims so white text stays readable over the photo. */}
-        <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/60 to-transparent" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black/70 via-black/35 to-transparent" />
+        {/* Scrims so white text stays readable over the photo.
+            ROUND 28 (fix 3): the fade is ONLY on the left (behind
+            the name + menu) and at the bottom — no full-screen
+            black wash and no top fade, so the face on the right
+            stays clear and bright. */}
+        <div aria-hidden="true" className="absolute inset-y-0 left-0 w-[72%] bg-gradient-to-r from-black/80 via-black/55 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black/85 via-black/50 to-transparent" />
 
-        {/* Overlay content, above the photo: ONLY the name plate and
-            two small factual chips. No bio, no buttons, no badge pill,
-            no "Open to opportunities" line, no social links on the
-            mobile home screen: those live on their own pages (About,
-            Contact) and Download CV lives on the Contact page. The name
-            sits below his feet like a character-select name plate. */}
-        <div className="relative z-10 flex-1">
-          {/* HUD plaques, image 2: GPA on the left, AI Engineer on
-              the right, each in a gold-framed plaque (not a plain pill).
-              S.Kom stays as a small chip under the GPA plaque. */}
-          <div className="hud-panel absolute left-4 top-[28%] px-3 py-2">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#B59E72]">GPA</p>
-            <p className="font-display text-2xl font-semibold text-white leading-none mt-0.5">3.81</p>
+        {/* Player card, top-right below the fixed header (reference
+            image 2): small round photo, name, role, GPA — thin gold
+            frame, dark translucent glass. Replaces the old floating
+            GPA / AI Engineer / S.Kom chips. */}
+        <div className="absolute right-4 top-[84px] z-10 flex items-center gap-3 rounded-xl border border-[#B59E72]/60 bg-black/55 px-3 py-2 backdrop-blur-sm">
+          <img
+            src="/images/syafaat_photo.jpg"
+            alt=""
+            width={96}
+            height={96}
+            draggable={false}
+            className="h-12 w-12 shrink-0 rounded-full object-cover object-top ring-2 ring-[#B59E72]/70"
+          />
+          <div className="min-w-0">
+            <p className="truncate text-[13px] font-display font-semibold leading-tight text-white">
+              {hero.fullName}
+            </p>
+            <p className="text-[11px] leading-tight text-[#CFC6B4] mt-0.5">
+              AI Engineer
+            </p>
+            <p className="text-[11px] font-semibold leading-tight text-[#B59E72] mt-0.5">
+              GPA 3.81
+            </p>
           </div>
-          <div className="hud-panel absolute right-4 top-[40%] px-3 py-2 text-right">
-            <p className="text-[11px] font-bold tracking-wide text-[#B59E72]">AI Engineer</p>
-            <p className="text-[10px] text-[#CFC6B4] mt-0.5">Computer Vision</p>
-          </div>
-          <div className="absolute left-4 top-[38%]">
-            <span className="rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-              S.Kom · UNSRI
-            </span>
-          </div>
+        </div>
 
-          {/* Character-select name plate, below his feet. Capped width
-              so the full name always fits, and the Pause motion button
-              no longer sits over it (it moved to the top-right, App.tsx). */}
-          <div className="absolute inset-x-0 bottom-28 flex justify-center px-5">
-            <div className="max-w-[calc(100vw-2.5rem)] rounded-2xl bg-black/70 px-5 py-3 text-center backdrop-blur-sm">
-              <p className="font-display text-lg font-semibold text-white leading-tight">
-                {hero.fullName}
-              </p>
-              <p className="text-xs font-semibold text-[#B59E72] mt-0.5">
-                S.Kom · Universitas Sriwijaya
-              </p>
-              <p className="text-[10px] font-bold tracking-[0.25em] text-[#CFC6B4] mt-1.5">
-                READY · PROFILE · MISSION
-              </p>
-            </div>
-          </div>
+        {/* Bottom block, in normal flow (mt-auto): name directly on
+            the photo fade — NO black box — then the 6 vertical menu
+            buttons. No bio, no badge pill, no social links: those
+            live on their own pages (About, Contact) and Download
+            CV lives on the Contact page. ROUND 28 (fix 3): the
+            name block shares the buttons' 68% / 260px column so
+            its first line can never reach the face on the right. */}
+        <div className="relative z-10 mt-auto px-5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <p className="w-[68%] max-w-[260px] font-display text-2xl font-semibold leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            {hero.fullName}
+          </p>
+          <p className="mt-1 text-xs font-semibold tracking-[0.2em] uppercase text-[#B59E72] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+            Open to work
+          </p>
+          {/* ROUND 28 (fix 3): buttons are NOT full-width — 68%
+              (max 260px), left-aligned, 48px tall, bg-black/75 so
+              the photo never shows through, with a small gold
+              diamond (◆) at the right end like the game reference.
+              6 × 48px + gaps still fits one screen without scroll
+              (see the round-27 note above); the 48px height is the
+              shrink-before-scroll step the user asked for. */}
+          <nav aria-label="Section menu" className="mt-3 flex flex-col items-start gap-2">
+            {MOBILE_MENU.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  className="flex h-12 min-h-[48px] w-[68%] max-w-[260px] items-center gap-3 rounded-lg border border-[#B59E72]/50 bg-black/75 px-3 text-left transition-colors active:border-[#B59E72] active:bg-[#B59E72]/15 active:shadow-[0_0_18px_rgba(181,158,114,0.35)]"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B59E72]/60 bg-black/40">
+                    <Icon className="h-5 w-5 text-[#B59E72]" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-[15px] font-semibold leading-tight text-[#F2EBDD]">
+                      {item.title}
+                    </span>
+                    <span className="block text-xs leading-tight text-[#CFC6B4] mt-0.5">
+                      {item.subtitle}
+                    </span>
+                  </span>
+                  <span aria-hidden="true" className="ml-auto shrink-0 text-[10px] leading-none text-[#B59E72]">
+                    ◆
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
         </div>
       </div>
 

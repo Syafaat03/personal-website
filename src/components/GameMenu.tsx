@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   Award,
   Briefcase,
-  Crown,
   FolderKanban,
   Home,
   Mail,
@@ -63,10 +62,11 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * buttons in About and chose one combined page over a submenu.
  * #/skills and #/education still work as deep links.
  *
- * MOBILE (below lg): the fixed bottom arc bar from the game home
- * screen reference (Home raised in the middle). Tapping an icon
- * spins it once and switches to that page. The small armillary
- * mark at the bar's top-left spins on every tap and goes back to Home.
+ * MOBILE (below lg): ROUND 27 (4 Dec 2026) removed the fixed bottom
+ * arc bar entirely. Mobile navigation now lives on the Home screen
+ * itself as 6 vertical menu buttons (Hero.tsx) and on inner pages
+ * as a small "‹ Menu" header. This component renders nothing below
+ * lg anymore.
  *
  * When motion is paused (Navbar "Pause motion" control) or
  * prefers-reduced-motion is set, the rings do not turn and the
@@ -96,23 +96,6 @@ const MENU_ITEMS: MenuItem[] = [
   { id: "contact", icon: Mail },
 ];
 
-/** Mobile bottom arc: the same pages with Home in the middle, raised
- *  highest, so the row bends into a smile-shaped curve like the
- *  reference mobile game home screen. arcY is the vertical lift. */
-const MOBILE_ITEMS: (MenuItem & { arcY: number })[] = [
-  // arcY is only ever 0 or negative (lifted up): a positive lift
-  // pushed the side items' labels below the viewport, clipping them.
-  // 6 items (round 24): Credentials joins after About, on the
-  // left of Home — the arc steps up toward Home (0, -6, -12, -20)
-  // and back down on the right (-6, 0).
-  { id: "about", icon: User, arcY: 0 },
-  { id: "credentials", icon: Award, arcY: -6 },
-  { id: "projects", icon: FolderKanban, arcY: -12 },
-  { id: "home", icon: Home, arcY: -20 },
-  { id: "experience", icon: Briefcase, arcY: -6 },
-  { id: "contact", icon: Mail, arcY: 0 },
-];
-
 const MID = (MENU_ITEMS.length - 1) / 2; // 2.5, the middle of 6 items
 
 interface GameMenuProps {
@@ -126,10 +109,6 @@ export const GameMenu: React.FC<GameMenuProps> = ({
   currentPage,
   onNavigate,
 }) => {
-  /** Last tapped item + a counter that re-triggers its one-shot spin. */
-  const [tappedId, setTappedId] = useState("");
-  const [tapKey, setTapKey] = useState(0);
-
   /** Compass photo present? True until its img onError fires (the
       user uploads compass-3d.jpg himself; until then the SVG
       armillary sphere is the centrepiece instead). */
@@ -142,8 +121,6 @@ export const GameMenu: React.FC<GameMenuProps> = ({
   const [innerOk, setInnerOk] = useState(true);
 
   const goTo = (id: PageId) => {
-    setTappedId(id);
-    setTapKey((k) => k + 1);
     onNavigate(id);
   };
 
@@ -402,102 +379,10 @@ export const GameMenu: React.FC<GameMenuProps> = ({
       </div>
     </nav>
 
-    {/* Mobile game-home bar (below lg): a curved bottom arc like the
-        reference mobile game home screen. Home sits in the middle,
-        raised highest; the other pages bend down to the sides.
-        Tapping an icon spins it once and switches to that page.
-        The small armillary mark at the top-left of the bar spins on
-        every tap and goes back to the Home page when tapped itself. */}
-    <nav
-      aria-label="Section menu"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#14100b]/95 backdrop-blur-md border-t border-white/10 pb-[env(safe-area-inset-bottom)]"
-    >
-      {/* Smile-shaped curve the buttons sit on. */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-x-0 -top-4 w-full h-7 text-[#5c4928]"
-        viewBox="0 0 360 28"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        <path
-          d="M 4 24 Q 180 -16 356 24"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-      </svg>
-      {/* Armillary button: top-LEFT of the bar. It spins on every tap
-          and goes back to the Home page when tapped itself. */}
-      <button
-        type="button"
-        onClick={() => goTo("home")}
-        aria-label="Back to Home page"
-        title="Back to Home"
-        className="absolute -top-5 left-3 w-10 h-10 rounded-full bg-[#0b0a09] border-2 border-[#5c4928] flex items-center justify-center shadow-md cursor-pointer overflow-hidden"
-      >
-        <svg
-          key={tapKey}
-          viewBox="0 0 24 24"
-          className={`w-5 h-5 ${tappedId === "home" ? "game-tap-spin" : ""}`}
-          aria-hidden="true"
-          fill="none"
-          stroke="#b59e72"
-          strokeWidth="1.4"
-        >
-          <circle cx="12" cy="12" r="9" />
-          <ellipse cx="12" cy="12" rx="9" ry="3.5" />
-          <ellipse cx="12" cy="12" rx="3.5" ry="9" />
-          <circle cx="12" cy="12" r="2" fill="#b59e72" stroke="none" />
-        </svg>
-      </button>
-      <div className="flex items-end px-1 pt-4 pb-3">
-        {MOBILE_ITEMS.map((item) => {
-          // Mobile Home is the crown button in the centre of the arc,
-          // like image 2 (a gold crown, not a house).
-          const Icon = item.id === "home" ? Crown : item.icon;
-          const isActive = currentPage === item.id;
-          const isHome = item.id === "home";
-          const isTapped = tappedId === item.id;
-          return (
-            <div
-              key={item.id}
-              className="flex-1 min-w-0 flex flex-col items-center gap-1"
-              style={{ transform: `translateY(${item.arcY}px)` }}
-            >
-              <button
-                type="button"
-                onClick={() => goTo(item.id)}
-                aria-label={`Go to ${PAGE_LABELS[item.id]} page`}
-                aria-current={isActive ? "page" : undefined}
-                title={PAGE_LABELS[item.id]}
-                className={`min-h-[44px] min-w-[44px] rounded-full flex items-center justify-center border-2 transition-all duration-300 cursor-pointer ${
-                  isHome ? "w-14 h-14" : "w-11 h-11"
-                } ${
-                  isActive
-                    ? "bg-[#0b0a09] border-[#B59E72] shadow-lg shadow-black/20"
-                    : "bg-[#1c1712] border-[#5c4928] text-[#CFC6B4] shadow-md"
-                }`}
-              >
-                <Icon
-                  key={isTapped ? `${item.id}-${tapKey}` : item.id}
-                  className={`${isHome ? "w-7 h-7" : "w-6 h-6"} ${
-                    isActive ? "text-[#B59E72]" : ""
-                  } ${isTapped ? "game-tap-spin" : ""}`}
-                  aria-hidden="true"
-                />
-              </button>
-              <span
-                className={`whitespace-nowrap text-[9px] font-semibold leading-none tracking-tight ${
-                  isActive ? "text-[#B59E72]" : "text-[#CFC6B4]"
-                }`}
-              >
-                {PAGE_LABELS[item.id]}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-    </nav>
+    {/* ROUND 27 (4 Dec 2026): the mobile bottom arc bar is GONE —
+        mobile navigation now lives on the Home screen itself as 6
+        vertical menu buttons (Hero.tsx) and on inner pages as a
+        small "‹ Menu" header. No fixed bottom element remains. */}
     </>
   );
 };

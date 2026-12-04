@@ -62,7 +62,7 @@ const RAIN: Mote[] = Array.from({ length: 18 }).map(() => ({
 export const Atmosphere: React.FC = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
+    className="atmosphere pointer-events-none fixed inset-0 z-[1] overflow-hidden"
   >
     {/* Slow-moving dark fog banks. ROUND 9 (4 Dec 2026): the left
         fog bank is raised (0.045 → 0.08) — it is a PALE warm

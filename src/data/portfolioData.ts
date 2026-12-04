@@ -165,7 +165,7 @@ about: {
       number: "01",
 
       title:
-        "DEVELOPMENT OF A LESION SEGMENTATION MODEL FOR CERVICAL PRECANCER IMAGES USING YOLO AND SAM 2 (Thesis)",
+        "Development of a Lesion Segmentation Model for Cervical Precancer Images Using YOLO and SAM 2 (Thesis)",
 
       subtitle: "YOLOv11-seg × SAM 2 × SAM 3 (Adaptive Prompting)",
 

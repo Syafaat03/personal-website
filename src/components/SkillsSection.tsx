@@ -294,7 +294,11 @@ export const SkillsInventoryPanel: React.FC = () => {
             space.
             The 5 category tabs fit ONE row inside the panel
             (round 18 short labels, see TAB_SHORT above) — they
-            never overflow the panel or stretch it wider.
+            never overflow the panel or stretch it wider. ROUND 27
+            (mobile): the tab row scrolls horizontally instead
+            (flex-nowrap overflow-x-auto, hidden scrollbar,
+            shrink-0 tabs, 44px touch targets) — lg:flex-wrap
+            restores the one-row desktop layout.
             Theme: the new game-UI theme (brown-black + gold,
             serif titles, sans body); compass + GameMenu untouched. */}
         <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-3.5 py-3.5 sm:px-4">
@@ -316,7 +320,7 @@ export const SkillsInventoryPanel: React.FC = () => {
 
           {/* Category tabs — one per skill category (inventory tabs) */}
           <div
-            className="flex flex-wrap gap-2 mb-3.5"
+            className="flex flex-nowrap overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-2 mb-3.5 lg:flex-wrap lg:overflow-visible"
             role="tablist"
             aria-label="Skill categories"
           >
@@ -335,7 +339,7 @@ export const SkillsInventoryPanel: React.FC = () => {
                     setActiveCat(idx);
                     setSelectedIdx(0);
                   }}
-                  className={`min-h-[40px] px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
+                  className={`min-h-[44px] lg:min-h-[40px] shrink-0 px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
                     isActive
                       ? "bg-[#B59E72] text-[#1a1510] border border-[#B59E72]"
                       : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5 hover:border-[#B59E72]/60"
@@ -364,15 +368,16 @@ export const SkillsInventoryPanel: React.FC = () => {
               justify-start — SQUARE 120px slots, 10 per row at
               1360px (10×120 + 9×10 gap = 1290px + panel padding),
               so the second row no longer leaves a big empty space.
-              On mobile the tracks switch to minmax(80px, 1fr) —
-              one responsive class, no extra media queries — giving
-              3 full columns; the slots are w-full there
-              (sm:w-[120px] from sm up). Slot: real icon (brand
+              On mobile (round 27) the grid is exactly 4 columns
+              (repeat(4, 1fr)) — the slots are ~75px at 360px wide,
+              so the icon shrinks to w-5 h-5 there (lg:w-6) to keep
+              icon + 2-line name inside the square; the slots are
+              w-full there (sm:w-[120px] from sm up). Slot: real icon (brand
               logo in its official colour, or a lucide icon in the
               tier colour) + skill name below (max 2 lines). Border
               colour = rarity tier by skill type. */}
           <div
-            className="grid gap-2.5 justify-start grid-cols-[repeat(auto-fill,minmax(80px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))]"
+            className="grid gap-2.5 justify-start grid-cols-[repeat(4,minmax(0,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))]"
           >
             {active.skills.map((skill, skillIdx) => {
               const rarity = tierFor(skill, skillIdx);
@@ -391,7 +396,7 @@ export const SkillsInventoryPanel: React.FC = () => {
                   onMouseEnter={() => setSelectedIdx(skillIdx)}
                   onFocus={() => setSelectedIdx(skillIdx)}
                   onClick={() => setSelectedIdx(skillIdx)}
-                  className={`relative aspect-square w-full sm:w-[120px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 px-2 py-[7px] cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
+                  className={`relative aspect-square w-full min-w-0 sm:w-[120px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 px-1 sm:px-2 py-[7px] cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
                     isSelected
                       ? "shadow-[0_0_18px_rgba(181,158,114,0.45)] -translate-y-0.5"
                       : ""
@@ -409,10 +414,16 @@ export const SkillsInventoryPanel: React.FC = () => {
                       lucide icon (tier colour). No letter glyphs. */}
                   <Icon
                     aria-hidden="true"
-                    className={`w-6 h-6 ${style.glyph}`}
+                    className={`w-5 h-5 lg:w-6 lg:h-6 ${style.glyph}`}
                   />
 
-                  <span className="text-[10px] leading-tight font-medium font-sans text-[#F2EBDD] text-center line-clamp-2">
+                  {/* ROUND 28 (fix 5): at 360px the slots are ~65px
+                      wide and long labels ("Image Segmentation")
+                      touched the slot edges — 9.5px + break-words
+                      + 4px side padding on mobile (10px / px-2
+                      from sm up). The full name stays in the info
+                      panel below. */}
+                  <span className="text-[9.5px] sm:text-[10px] leading-tight font-medium font-sans text-[#F2EBDD] text-center line-clamp-2 break-words">
                     {skill}
                   </span>
 
@@ -463,17 +474,18 @@ export const SkillsInventoryPanel: React.FC = () => {
           </div>
 
           {/* Rarity legend — the tiers, stated by MEANING (round 16:
-              never "order in the list"). Gold names the 5 flagship
-              skills so the colour is concrete, not abstract. */}
+              never "order in the list"). ROUND 28 (fix 5): shortened
+              to one short line — the flagship name list and the
+              trailing clause made it wrap to four lines at 360px. */}
           <p className="text-[10px] font-sans text-[#CFC6B4]/80 text-center mt-3.5">
-            <span className="text-[#E8C97A] font-semibold">Gold</span> = Flagship (Python, PyTorch, YOLOv11-seg, SAM 2, SAM 3)
+            <span className="text-[#E8C97A] font-semibold">Gold</span> = Flagship
             {" · "}
             <span className="text-[#A78BFA] font-semibold">Purple</span> = Core
             {" · "}
             <span className="text-[#60A5FA] font-semibold">Blue</span> = Tool
             {" · "}
             <span className="text-[#4ADE80] font-semibold">Green</span> = Concept
-            {" — "}tiers describe the skill type, not a proficiency rating.
+            {" — "}skill type, not proficiency.
           </p>
         </div>
     </>

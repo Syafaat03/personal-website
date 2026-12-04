@@ -26,11 +26,39 @@ import { parseHash, pageHash, type PageId } from "./pages";
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [motionPaused, setMotionPaused] = useState(false);
-  const [page, setPage] = useState<PageId>(() => parseHash());
   const [phase, setPhase] = useState<"enter" | "leaving">("enter");
-  const pageRef = useRef<PageId>(page);
   const navTimer = useRef<number | null>(null);
   const mainRef = useRef<HTMLElement | null>(null);
+
+  // ROUND 28 (4 Dec 2026 · phone back button): the project detail
+  // gets its OWN hash entry, e.g. #/projects/digitanah, so the
+  // phone back button from a detail returns to the project list
+  // instead of jumping to the previous page. pages.ts is NOT
+  // touched — the "/<id>" suffix is parsed here, before the
+  // pages.ts lookup. NOTE: parseHash() does an exact lookup of
+  // the whole hash, so "#/projects/<id>" would fall through to
+  // "home" — parsePage() below strips the detail suffix first,
+  // and parseProjectDetail() reads the id. An unknown id is
+  // treated as no detail (ProjectsSection's find returns null
+  // and the list shows).
+  const parsePage = (): PageId => {
+    if (typeof window === "undefined") return "home";
+    const raw = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+    if (/^projects\/[\w-]+$/.test(raw)) return "projects";
+    return parseHash();
+  };
+  const parseProjectDetail = (): string | null => {
+    if (typeof window === "undefined") return null;
+    const raw = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+    const m = /^projects\/([\w-]+)$/.exec(raw);
+    return m ? m[1] : null;
+  };
+  const [page, setPage] = useState<PageId>(() => parsePage());
+  const pageRef = useRef<PageId>(page);
+  const [projectDetailId, setProjectDetailId] = useState<string | null>(() =>
+    parseProjectDetail()
+  );
+  const projectDetailRef = useRef<string | null>(projectDetailId);
 
   // Re-run scroll-reveal for every new page: each page mounts fresh
   // .reveal elements that the mount-once hook would never see.
@@ -44,10 +72,19 @@ export default function App() {
 
   // Hash changes (back/forward buttons, deep links, manual edits) swap
   // the page. navigate() below changes the hash, so this is the single
-  // place a page actually changes.
+  // place a page actually changes. ROUND 28: the project detail id
+  // is tracked here too — it can change while the page stays
+  // "projects" (card click pushes #/projects/<id>, phone Back pops
+  // it back to #/projects), so it is updated even when the page
+  // itself does not change.
   useEffect(() => {
     const onHashChange = () => {
-      const next = parseHash();
+      const nextDetail = parseProjectDetail();
+      if (nextDetail !== projectDetailRef.current) {
+        projectDetailRef.current = nextDetail;
+        setProjectDetailId(nextDetail);
+      }
+      const next = parsePage();
       if (next === pageRef.current) {
         return;
       }
@@ -97,6 +134,15 @@ export default function App() {
     },
     [motionPaused]
   );
+
+  // ROUND 28: opening a project pushes #/projects/<id> (a history
+  // entry of its own — phone Back returns to the list); closing
+  // pushes #/projects. The hashchange handler above picks both up
+  // and updates projectDetailId. This is NOT navigate(): the page
+  // stays "projects", so there is no leave transition.
+  const handleProjectSelect = useCallback((id: string | null) => {
+    window.location.hash = id ? `#/projects/${id}` : "#/projects";
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#0b0a09] text-[#F2EBDD] relative selection:bg-[#B59E72] selection:text-[#111111] font-sans overflow-x-hidden">
@@ -225,16 +271,21 @@ export default function App() {
               it, seamless depth instead of a dashboard split. */}
           <div
             key={page}
-            className={`page-view min-h-[calc(100dvh-72px)] ${
+            className={`page-view min-h-[calc(100svh-72px)] lg:min-h-[calc(100dvh-72px)] ${
               phase === "leaving" ? "page-leaving" : ""
             }`}
           >
             {page === "home" && (
-              <Hero motionPaused={motionPaused} />
+              <Hero motionPaused={motionPaused} onNavigate={navigate} />
             )}
             {page === "about" && <AboutSection />}
             {page === "credentials" && <CredentialsSection />}
-            {page === "projects" && <ProjectsSection />}
+            {page === "projects" && (
+              <ProjectsSection
+                selectedId={projectDetailId}
+                onSelect={handleProjectSelect}
+              />
+            )}
             {page === "skills" && <SkillsSection />}
             {page === "experience" && <ExperienceSection />}
             {page === "education" && <EducationSection />}
@@ -242,8 +293,10 @@ export default function App() {
           </div>
         </main>
 
-        {/* Spacer so the fixed mobile arc bar never covers content. */}
-        <div aria-hidden="true" className="h-32 lg:hidden" />
+        {/* ROUND 27 (4 Dec 2026): the h-32 spacer is gone entirely —
+            the fixed mobile arc bar it protected was removed with
+            it this round; inner pages use a small header and no
+            fixed bottom element, so nothing needs clearing. */}
       </div>
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />

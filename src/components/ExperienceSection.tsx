@@ -82,9 +82,8 @@ export const ExperienceSection: React.FC = () => {
               {/* Quest list */}
               <div
                 role="tablist"
-                aria-orientation="vertical"
                 aria-label="Experience"
-                className="flex flex-col gap-2.5"
+                className="flex flex-row gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-2.5 lg:overflow-visible lg:pb-0"
               >
                 {experiences.map((exp, idx) => {
                   const selected = exp.id === active.id;
@@ -102,7 +101,7 @@ export const ExperienceSection: React.FC = () => {
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setActiveId(exp.id)}
                       onKeyDown={(e) => onKeyDown(e, idx)}
-                      className={`relative flex w-full gap-3 rounded-md border p-2.5 text-left transition-colors ${
+                      className={`relative flex w-auto shrink-0 gap-3 rounded-full border px-4 py-2 text-left transition-colors max-lg:min-h-[44px] lg:w-full lg:rounded-md lg:p-2.5 ${
                         selected
                           ? "border-[#B59E72] bg-[#B59E72]/12"
                           : "border-white/10 bg-black/10 hover:border-[#B59E72]/50"
@@ -111,11 +110,11 @@ export const ExperienceSection: React.FC = () => {
                       {selected && (
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-[#B59E72]"
+                          className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-[#B59E72] max-lg:hidden"
                         />
                       )}
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border ${
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md border max-lg:hidden ${
                           selected
                             ? "border-[#B59E72] bg-[#B59E72]/15 text-[#B59E72]"
                             : "border-white/15 text-[#CFC6B4]"
@@ -124,13 +123,13 @@ export const ExperienceSection: React.FC = () => {
                         <Briefcase className="h-4 w-4" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[13.5px] font-semibold leading-snug text-[#F2EBDD]">
+                        <span className="block whitespace-nowrap text-[13.5px] font-semibold leading-snug text-[#F2EBDD]">
                           {exp.role}
                         </span>
-                        <span className="mt-0.5 line-clamp-3 block text-[11px] leading-snug text-[#B59E72]">
+                        <span className="mt-0.5 line-clamp-3 block text-[11px] leading-snug text-[#B59E72] max-lg:hidden">
                           {exp.institution}
                         </span>
-                        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] text-[#CFC6B4]">
+                        <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] text-[#CFC6B4] max-lg:hidden">
                           {exp.period}
                         </span>
                       </span>
@@ -139,13 +138,19 @@ export const ExperienceSection: React.FC = () => {
                 })}
               </div>
 
-              {/* Quest detail */}
+              {/* Quest detail. ROUND 28 (fix 6): on mobile the
+                  outer Quest Log panel AND this card each had a
+                  border + background + padding, so the text column
+                  narrowed inside a double frame. Below lg the card
+                  is bare (no border, background, or padding) and
+                  the outer panel's 16px padding is the only frame;
+                  lg+ keeps the card as it was. */}
               <div
                 key={active.id}
                 role="tabpanel"
                 id="exp-panel"
                 aria-labelledby={`exp-tab-${active.id}`}
-                className="rounded-md border border-white/10 bg-black/15 p-4 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] sm:p-5"
+                className="rounded-none border-0 bg-transparent p-0 [animation:page-enter_0.3s_ease_both] motion-reduce:[animation:none] lg:rounded-md lg:border lg:border-white/10 lg:bg-black/15 lg:p-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
