@@ -177,13 +177,8 @@ export const Hero: React.FC<HeroProps> = ({
           Bar are all gone from Home. Download CV lives on the
           Contact page; Contact is reached via the orbit menu.
           Motion is toggled by the small icon in the top bar
-          (Navbar). Left padding is 144px on desktop (lg:pl-36,
-          was 48px): the compass disc grew to 650px on 3 Dec 2026
-          and its buttons now reach 338px from the left edge, so
-          the name must start at 368px (224px wrapper offset +
-          144px) to clear them by ~30px. This is Home-only — the
-          other pages keep the shared lg:pl-56 offset. */}
-      <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:pl-36 lg:pr-12 xl:pl-36 xl:pr-16 h-[100dvh] min-h-[600px] overflow-hidden pt-[76px] pb-3">
+          (Navbar). */}
+      <div className="hidden lg:flex relative z-10 flex-col w-full px-5 sm:px-10 lg:px-12 xl:px-16 h-[100dvh] min-h-[600px] overflow-hidden pt-[76px] pb-3">
         <div className="grid w-full flex-1 min-h-0 grid-cols-12 gap-8 xl:gap-10 items-center py-2">
           {/* Centre: name + short tagline ONLY (3 Dec 2026
               restructure, 4 columns to 3). No buttons at all here:

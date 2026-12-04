@@ -33,18 +33,12 @@ import { ArmillarySphere } from "./ArmillarySphere";
  * sphere, no Three.js.
  *
  * The orbit geometry: 5 items, STEP degrees apart, item radius
- * 310px from a centre on the left screen edge, so only the
- * compass's right half is visible. The disc was ENLARGED
- * 3 Dec 2026 (user: "kompasnya aja yang besarin sampe menutupi
- * yang hitam itu" — enlarge the compass itself until it covers
- * the black area): 450px / 210px to 650px / 310px, centre still
- * on the left edge, so the bigger disc covers the black empty
- * area instead of leaving a large black space around it. The
- * buttons moved outward with it (same 15px inset from the rim),
- * and the Home hero's left padding grew with it (lg:pl-36) so
- * the buttons clear the first letter of the name by ~30px
- * instead of sitting on it. Buttons sit at fixed screen angles;
- * the compass
+ * 230px from a centre on the left screen edge, so only the
+ * compass's right half is visible. The orbit was shrunk 25%
+ * (3 Dec 2026 final polish: was 600px wide / 280px radius) and
+ * the content offset narrowed with it, so the outermost curve
+ * sits 32-48px clear of the first letter of the name instead of
+ * crowding it. Buttons sit at fixed screen angles; the compass
  * case stays still behind them and only its rose + needle turn.
  * The compass is a soft disc (circular mask + radial edge fade), a
  * subtle accent that never competes with the main content. There is NO divider line between the
@@ -72,12 +66,9 @@ import { ArmillarySphere } from "./ArmillarySphere";
 const STEP = 22; // degrees between neighbouring items on the wheel:
   // widened 3 Dec 2026 (was 14 with 7 items) so the 5 main icons
   // are not crowded on the orbit arc
-const RADIUS = 310; // px from the wheel centre to each menu button
-  // (was 210 on the 450px disc; enlarged 3 Dec 2026 when the disc
-  // grew to 650px, so the buttons stay on the new outer edge with
-  // the same 15px inset from the rim instead of being buried
-  // inside the bigger disc; the Home hero's left padding grew
-  // with it so the buttons still clear the name by ~30px)
+const RADIUS = 265; // px from the wheel centre to each menu button
+  // (was 230; enlarged again in round 6, 4 Dec 2026, with the
+  // 580px disc so the orbit stays on the brass near the rim)
 
 interface MenuItem {
   id: PageId;
@@ -144,41 +135,54 @@ export const GameMenu: React.FC<GameMenuProps> = ({
   return (
     <>
     {/* Desktop: the 3D brass compass, fixed on the left edge. The
-        wrapper is 650px wide, centred on the left screen edge
-        (left: -325px), so only its right half is visible — enlarged
-        3 Dec 2026 (was 450px) so it covers the black empty area
-        instead of leaving a large black space around it. The
-        compass case stays still; the buttons below are placed
-        at FIXED screen positions on its outer edge and never move. */}
+        wrapper is 580px wide, centred on the left screen edge
+        (left: -290px), so only its right half is visible. ROUND 4
+        (4 Dec 2026 · user marked the spot with a yellow arrow):
+        the black the user wants gone is the page space ABOVE the
+        compass in the top-left corner — so the disc now sits at the
+        very top of the viewport (top: 0, centre y=290, disc spans
+        y=0-580) instead of being vertically centred. ROUND 5
+        (4 Dec 2026 · user on preview 4: "itu menarik, coba agak
+        diperbesar sedikit, kompas dan menu nya"): the disc grows a
+        touch, 450px → 500px, and the menu buttons grow with it
+        (56px → 62px, orbit radius 210px → 230px) so they stay ON
+        the brass near the rim. ROUND 6 (4 Dec 2026 · user on
+        preview 5: "COBA AGAK DIBESARIN LAGI supaya lebih ke
+        notice"): one more step up, 500px → 580px, buttons 62px →
+        70px, orbit radius 230px → 265px, so the compass + menu
+        stand out more. The orbit buttons move WITH the
+        disc (same angles relative to the disc centre) — they are
+        NOT moved relative to the compass. The compass turns slowly
+        in place; the buttons below are placed at FIXED screen
+        positions on its outer edge and never move. */}
     <nav
       aria-label="Section menu"
       className="hidden lg:block fixed left-0 top-0 bottom-0 z-40 pointer-events-none"
     >
       <div
         aria-hidden="true"
-        className="absolute left-[-325px] top-1/2 -mt-[325px] h-[650px] w-[650px]"
+        className="absolute left-[-290px] top-0 h-[580px] w-[580px]"
       >
-        {/* Sharp pale cold-gold light (#FFF0D4) from the top-right of
-            the sphere, almost no ambient light (AAA lighting,
-            translated to CSS): a tight radial glow at the sphere's
-            top-right, the rest of the scene much darker. It sits
-            outside the rotating rings (a radial glow is
-            rotation-invariant, and it must not spin with them). */}
+        {/* ROUND 3 (4 Dec 2026 · user, frustrated: "masih ADA GAP.
+            UDAH HAPUS AJA ITU HITAM-HITAM DI BAWAH KOMPAS BIAR
+            GAPERLU DI ISI"): the black UNDER the compass is deleted,
+            not filled. What read as a black patch pooling under the
+            disc was the disc's own drop-shadow (0 18px 32px black,
+            offset downward) plus the dark radial glow behind it.
+            BOTH are gone now: no drop-shadow on the disc, no dark
+            glow layer behind it. The compass sits cleanly on the
+            page background — the brass melts into the page at the
+            rim, nothing black pooling beneath it. The pale
+            cold-gold top-right light stays (it is light, not
+            black). The small drop-shadow on the rose/needle layer
+            stays too — it grounds the rose on the dial, it is not
+            under the compass. */}
         <div
           aria-hidden="true"
           className="absolute inset-0 rounded-full"
           style={{
             background:
               "radial-gradient(circle at 68% 26%, rgba(255,240,212,0.18) 0%, rgba(255,240,212,0.05) 34%, transparent 62%)",
-          }}
-        />
-        {/* Warm dim centre glow (#1A1510) behind the compass. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 50%, rgba(26,21,16,0.5) 0%, rgba(26,21,16,0.2) 55%, transparent 75%)",
           }}
         />
         {/* THE CENTREPIECE: 3D BRASS COMPASS (3 Dec 2026 · replaces
@@ -248,7 +252,44 @@ export const GameMenu: React.FC<GameMenuProps> = ({
             visible on the case itself (its ring and crown sit at a
             slant), not just a phase shift. The tilt lives on this
             wrapper, NOT on the spinning needle inside, so the
-            needle still turns around the disc's own centre. */}
+            needle still turns around the disc's own centre.
+            SCALE-UP, NOT A BIGGER DISC (4 Dec 2026 · user: "batalkan
+            semua perubahan tadi... kompasnya gedein aja biar menuhin
+            gap hitam itu, jadinya menu itu ada di atas kompas"):
+            the 650px-disc enlargement (commit f75ea97f) was REVERTED
+            — the disc stays 450px and the buttons stay at 210px
+            radius and DO NOT MOVE. Root cause of the black gap: the
+            compass photo is square and the brass circle only
+            occupies ~84% of its width, so inside the 450px circular
+            mask the visible brass ended at ~189px radius while the
+            buttons sit at 210px — a black ring of the photo's own
+            dark background between brass and buttons. Fix: BOTH
+            image layers (case photo and inner rose+needle PNG) are
+            scaled 1.35x inside the mask (transform scale on the imgs
+            themselves — the rotation animation owns the inner
+            layer's transform, so the scale must live on the img,
+            not the animated div). Brass radius becomes ~255px, so
+            the brass fills the whole disc and reaches well past the
+            buttons: the menu now sits ON TOP of bright brass.
+            ROUND 2 (4 Dec 2026 · user: "ada gap hitam itu" on the
+            preview): 1.2x was not enough — the buttons straddled
+            the rim, half on brass, half hanging off into the dark
+            halo, because the radial edge fade (#000 86% →
+            transparent 98%) was already dimming the brass exactly
+            where the buttons sit (210px = 93% of the 225px disc
+            radius). So the scale went 1.2x → 1.35x AND the fade
+            was pushed later and shortened (#000 94% → transparent
+            99.5%): the brass stays bright under the buttons and
+            only melts into the background at the very rim. The
+            scale is centred, so the rose/needle stay aligned with
+            the dial (pivot stays 50% / 48.5%, off by ~1px) and the
+            hero padding does not change.
+            ROUND 3 (4 Dec 2026 · user: "masih ADA GAP. UDAH HAPUS
+            AJA ITU HITAM-HITAM DI BAWAH KOMPAS BIAR GAPERLU DI
+            ISI"): the black under the compass is DELETED, not
+            filled. The drop-shadow on the disc (0 18px 32px black)
+            and the dark radial glow behind it are removed, so no
+            black shadow or halo pools under the disc. */}
         <div
           className="absolute inset-0"
           style={{ transform: "translate(14px, -10px) rotate(-10deg)" }}
@@ -259,11 +300,10 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 aria-hidden="true"
                 className="absolute inset-0 overflow-hidden rounded-full"
                 style={{
-                  filter: "drop-shadow(0 18px 32px rgba(0,0,0,0.8))",
                   maskImage:
-                    "radial-gradient(circle at 50% 50%, #000 86%, transparent 98%)",
+                    "radial-gradient(circle at 50% 50%, #000 94%, transparent 99.5%)",
                   WebkitMaskImage:
-                    "radial-gradient(circle at 50% 50%, #000 86%, transparent 98%)",
+                    "radial-gradient(circle at 50% 50%, #000 94%, transparent 99.5%)",
                 }}
               >
                 <img
@@ -272,6 +312,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                   draggable={false}
                   onError={() => setCompassOk(false)}
                   className="h-full w-full object-cover"
+                  style={{ transform: "scale(1.35)" }}
                 />
               </div>
               {/* THE INNER LAYER: the 3D star rose + needle in ONE
@@ -299,6 +340,7 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                     className="h-full w-full object-cover"
                     style={{
                       filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.55))",
+                      transform: "scale(1.35)",
                     }}
                   />
                 </div>
@@ -332,14 +374,14 @@ export const GameMenu: React.FC<GameMenuProps> = ({
                 aria-label={`Go to ${PAGE_LABELS[item.id]} page`}
                 aria-current={isActive ? "page" : undefined}
                 title={PAGE_LABELS[item.id]}
-                className={`pointer-events-auto flex h-14 w-14 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
+                className={`pointer-events-auto flex h-[70px] w-[70px] items-center justify-center rounded-full border-2 transition-colors duration-300 ${
                   isActive
                     ? "sphere-btn-active border-[#B59E72] bg-[#0b0a09] shadow-lg shadow-black/30"
                     : "border-[#5c4928] bg-[#14100b] text-[#CFC6B4] shadow-md hover:border-[#B59E72]"
                 }`}
               >
                 <Icon
-                  className={`h-6 w-6 ${isActive ? "text-[#B59E72]" : ""}`}
+                  className={`h-[30px] w-[30px] ${isActive ? "text-[#B59E72]" : ""}`}
                   aria-hidden="true"
                 />
               </button>

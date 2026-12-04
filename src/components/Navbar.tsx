@@ -64,15 +64,24 @@ export const Navbar: React.FC<NavbarProps> = ({
               transparent over the dark hero. Full-width (3 Dec 2026):
               the bar stretches edge to edge — the old lg:left-72
               offset left the header's left end empty, and the wide
-              lg:px-16 xl:px-24 padding left both ends empty. The armillary sphere
-              wheel is vertically centred, so it never reaches up into
-              the header strip. */
+              lg:px-16 xl:px-24 padding left both ends empty. ROUND 4
+              (4 Dec 2026): the compass disc now sits at the very top
+              of the viewport, so its top-right rim passes behind the
+              header strip — the logo is therefore pushed right on
+              desktop (lg:pl-60 on the container below) to start
+              clear of the disc. */
             "bg-[#16120c]/85 backdrop-blur-md lg:bg-transparent py-5"
       }`}
     >
-      <div className="w-full px-5 sm:px-10">
+      <div className="w-full px-5 sm:px-10 lg:pl-60">
         <div className="flex items-center justify-between">
-          {/* Logo: goes to the Home page. */}
+          {/* Logo: goes to the Home page. ROUND 4 (4 Dec 2026): the
+              compass disc now sits at the very top of the viewport,
+              so on desktop the logo is pushed right (pl-60 = 240px)
+              to start clear of the disc's right edge (≈225px) —
+              otherwise the disc covers the "S" badge and the start
+              of "Syafaat Muhammad". Right-side icons stay at the
+              right edge (justify-between). */}
           <a
             href="#/home"
             onClick={(e) => {
