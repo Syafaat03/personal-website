@@ -144,8 +144,19 @@ export default function App() {
     window.location.hash = id ? `#/projects/${id}` : "#/projects";
   }, []);
 
+  // ROUND 36 (5 Dec 2026 · ROOT CAUSE of the mobile Home scroll):
+  // the root used to use the 100vh min-height utility (= the LARGE viewport
+  // on Chrome Android, toolbar hidden ≈ 971px on his 412×915 phone)
+  // while window.innerHeight is the SMALL viewport (toolbar shown,
+  // 915px) — so the document was always ~toolbar-height taller than
+  // the visible viewport, the page scrolled ~56px, and the Hero fit
+  // hook could never fix it (the overflow lived in the root, outside
+  // the hero). min-h-dvh tracks innerHeight exactly, so the root is
+  // never taller than the visible viewport; the page-view below uses
+  // 100dvh for the same reason. Desktop is unaffected (dvh == vh
+  // with no dynamic toolbar).
   return (
-    <div className="min-h-screen bg-[#0b0a09] text-[#F2EBDD] relative selection:bg-[#B59E72] selection:text-[#111111] font-sans overflow-x-hidden">
+    <div className="min-h-dvh bg-[#0b0a09] text-[#F2EBDD] relative selection:bg-[#B59E72] selection:text-[#111111] font-sans overflow-x-hidden">
       {/* Site-wide MAIN background · AAA MEDIEVAL (3 Dec 2026,
           supersedes the Royal Classic parchment): warm obsidian
           black #0B0A09, NOT navy · with a very dim warm centre glow
@@ -271,7 +282,7 @@ export default function App() {
               it, seamless depth instead of a dashboard split. */}
           <div
             key={page}
-            className={`page-view min-h-[calc(100svh-72px)] lg:min-h-[calc(100dvh-72px)] ${
+            className={`page-view min-h-[calc(100dvh-72px)] ${
               phase === "leaving" ? "page-leaving" : ""
             }`}
           >

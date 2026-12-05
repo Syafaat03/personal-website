@@ -99,7 +99,7 @@ export const Hero: React.FC<HeroProps> = ({
   // ROUND 35 (5 Dec 2026) — MOBILE HOME FIT HOOK + SCROLL LOCK.
   // Same spirit as the Projects fit logic (ProjectsSection rounds
   // 33–34), adapted to the mobile home: the bottom block is
-  // mt-auto inside a 100svh column, so the page only overflows on
+  // mt-auto inside a 100dvh column, so the page only overflows on
   // very short viewports or late font growth — but a transient few
   // px (page-enter translate, font swap) could still let a
   // wheel/trackpad nudge the page. The hook measures real overflow
@@ -207,12 +207,26 @@ export const Hero: React.FC<HeroProps> = ({
       }, 150);
     };
     window.addEventListener("resize", onResize);
+    // ROUND 36 (5 Dec 2026): the Chrome Android toolbar showing /
+    // hiding fires visualViewport resize, NOT window resize — so a
+    // toolbar change must re-fit too, or the hero keeps the old
+    // viewport's height. The window load event covers late image
+    // loads (the photo is absolute, so it cannot move layout, but
+    // the re-fit is free and keeps the hook honest).
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", onResize);
+    }
+    window.addEventListener("load", onResize);
     return () => {
       cancelled = true;
       timers.forEach((t) => window.clearTimeout(t));
       window.clearTimeout(resizeTimer);
       window.clearTimeout(resizeSettleTimer);
       window.removeEventListener("resize", onResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener("resize", onResize);
+      }
+      window.removeEventListener("load", onResize);
     };
     // Mount-only: the resize listener + settle timers cover
     // later changes; re-running on heroFit would loop.
@@ -241,8 +255,15 @@ export const Hero: React.FC<HeroProps> = ({
     apply();
     const onResize = () => apply();
     window.addEventListener("resize", onResize);
+    // ROUND 36: toolbar show/hide is a visualViewport resize.
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", onResize);
+    }
     return () => {
       window.removeEventListener("resize", onResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener("resize", onResize);
+      }
       document.documentElement.style.overflow = prev;
     };
   }, [heroFit]);
@@ -270,9 +291,17 @@ export const Hero: React.FC<HeroProps> = ({
           Engineer / S.Kom chips, the black name-plate box and the
           "READY · PROFILE · MISSION" line are gone; the fixed
           mobile arc bar (GameMenu) is gone too, so the buttons
-          live here in normal flow at the bottom (mt-auto). */}
+          live here in normal flow at the bottom (mt-auto).
+          ROUND 36 (5 Dec 2026): min-h was 100svh — the hero alone
+          fit, but the App root's 100vh still forced the document
+          ~56px taller than the phone's visible viewport. Now
+          100dvh minus the safe-area inset: the hero plus <main>'s
+          safe-area bottom padding is exactly one dynamic viewport
+          tall (in the sandbox env() is 0, so it is just 100dvh).
+          The photo is full-bleed, so there is no dead band to grow
+          into — no grow step here, unlike About. */}
       <div
-        className="lg:hidden relative z-10 min-h-[100svh] flex flex-col"
+        className="lg:hidden relative z-10 min-h-[calc(100dvh-env(safe-area-inset-bottom))] flex flex-col"
         data-hero-fit={heroFit}
         style={{ "--hero-fit": heroFit } as React.CSSProperties}
       >

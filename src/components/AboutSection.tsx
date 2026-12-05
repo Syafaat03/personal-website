@@ -206,7 +206,7 @@ export const AboutSection: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="pt-[88px] md:pt-[96px] pb-6">
+    <section id="about" className="pt-[80px] md:pt-[96px] pb-4 md:pb-6">
       {/* ROUND 22 (4 Dec 2026): PageShell — the shared wrapper for
           all pages (max-w-[1360px], left-aligned, content starts
           x=320). The old w-full px-5 sm:px-10 lg:px-16 xl:px-24
@@ -261,25 +261,69 @@ export const AboutSection: React.FC = () => {
             locks documentElement + body overflow. If even the
             0.7 floor cannot fit a viewport, the lock stays OFF
             and the page scrolls, so content stays reachable.
-            The logic lives in this ref callback (not a
-            useEffect) because round 35 may only change the
-            mobile block: React 19 re-invokes an inline ref
-            callback on every commit, so slot taps re-fit, and
-            the returned cleanup restores overflow + removes
-            the listener on detach/unmount. All passes run
-            synchronously (style write + scrollHeight read
+            ROUND 36 (5 Dec 2026 · GROW TO FILL): the user
+            reported the page still scrolled on his phone even
+            though the content was already small — "mending agak
+            di gedein dan kunci supaya gabisa scroll" — and the
+            screenshots showed a ~200px dead band below the info
+            panel. Two fixes. (1) The scroll itself shared the
+            Home root cause: App.tsx's root was 100vh
+            (large viewport), now min-h-dvh — see
+            App.tsx. (2) The fit logic now GROWS as well as
+            shrinks: when the page fits but the footer (in flow
+            after the content) ends well above the viewport
+            bottom, --ab-fit rises above 1 (cap 1.45) so the
+            portrait, slots, panel padding AND panel text grow
+            to fill the screen — text grows only, never shrinks
+            below its base size (all text sizes use
+            max(var(--ab-fit, 1), 1)). The shrink side still
+            exists for short viewports and the longest descs
+            (Campus, Python): floor 0.65, and the section's
+            mobile top/bottom padding is trimmed 88→80 /
+            24→16 (navbar is really 64px, so 80px still clears
+            it by 16px) so even the Lore view fits 360×740.
+            The loop reads the CURRENT factor from the element
+            (round 35 always restarted from 1 and could un-set
+            a good factor) and runs in two phases — shrink while
+            scrollHeight exceeds innerHeight, then grow while the
+            true dead band (innerHeight - footer height - panel
+            bottom; the footer bottom itself is pinned by the
+            .page-view min-height and does not move as the content
+            grows, so it cannot measure the band) is over 16px —
+            and a grow step that overflows is reverted, so the
+            loop can never end overflowing. It locks only if the
+            page fits. The logic lives in this ref callback (not a useEffect) because round 35 may only
+            change the mobile block: React 19 re-invokes an
+            inline ref callback on every commit, so slot taps
+            re-fit, and the returned cleanup restores overflow +
+            removes the listener on detach/unmount. All passes
+            run synchronously (style write + scrollHeight read
             forces layout), so there is no flash between the
             factor-1 measure and the adapted layout; the 900ms
             settle re-check + document.fonts.ready re-fit from
-            factor 1 in case webfonts change line wrapping. */}
+            factor 1 in case webfonts change line wrapping.
+            visualViewport resize is listened to as well as
+            window resize, so the Chrome Android toolbar
+            showing/hiding re-fits too. */}
         <div
           className="lg:hidden"
           ref={(el) => {
             if (!el) return;
             const root = document.documentElement;
             const body = document.body;
-            const FLOOR = 0.7;
+            // ROUND 36: floor 0.65 (was 0.7) + the mobile pt/pb
+            // trim above, so even the longest text (Lore) fits
+            // 360x740; CAP 1.45 for the grow side. GROWABLE is
+            // the --ab-fit-driven height at factor 1 (slots 232
+            // + portrait ~263 + panel mt/padding 36 ≈ 530) — it
+            // only sizes the grow step; every pass re-measures
+            // the real geometry, so the constant cannot mis-fit.
+            const FLOOR = 0.65;
+            const CAP = 1.45;
             const REDUCIBLE = 260;
+            const GROWABLE = 530;
+            const GROW_STEP_MAX = 0.12;
+            const FILL_MARGIN = 16;
             const lock = () => {
               root.style.overflow = "hidden";
               body.style.overflow = "hidden";
@@ -287,6 +331,22 @@ export const AboutSection: React.FC = () => {
             const unlock = () => {
               root.style.overflow = "";
               body.style.overflow = "";
+            };
+            // ROUND 36: read the CURRENT factor off the element
+            // instead of restarting from 1 — round 35's
+            // `let f = 1` measured at the old factor but then
+            // removed the variable whenever the first measure
+            // fit, un-setting a good adapted factor until the
+            // 900ms settle re-shrank it.
+            const readF = () => {
+              const v = parseFloat(
+                getComputedStyle(el).getPropertyValue("--ab-fit")
+              );
+              return Number.isFinite(v) && v > 0 ? v : 1;
+            };
+            const setF = (f: number) => {
+              if (f === 1) el.style.removeProperty("--ab-fit");
+              else el.style.setProperty("--ab-fit", String(f));
             };
             const applyFit = (fromOne = false) => {
               if (window.innerWidth >= 1024) {
@@ -296,18 +356,67 @@ export const AboutSection: React.FC = () => {
               }
               if (fromOne) el.style.removeProperty("--ab-fit");
               unlock();
-              let f = 1;
-              for (let pass = 0; pass < 4; pass++) {
+              let f = fromOne ? 1 : readF();
+              // Phase 1 — shrink until the page fits (or the floor).
+              for (let pass = 0; pass < 6; pass++) {
                 const overflow = root.scrollHeight - window.innerHeight;
                 if (overflow <= 0) break;
                 const next = Math.max(FLOOR, f - overflow / REDUCIBLE);
-                if (next >= f) break;
+                if (next >= f - 0.001) break;
                 f = next;
-                el.style.setProperty("--ab-fit", String(f));
+                setF(f);
+              }
+              // Phase 2 — grow until the screen is filled. The dead
+              // band is NOT innerHeight - footerBottom: the
+              // .page-view min-height (100dvh - 72px) pins the
+              // footer in place while the section is shorter than
+              // it, so the footer bottom does not move as the
+              // content grows (measured: footerBottom stuck at 820
+              // while f went 1 -> 1.18, and the loop oscillated
+              // grow/shrink and ended overflowing). The true dead
+              // band is innerHeight - footerHeight - panelBottom:
+              // the space between the info panel's bottom edge and
+              // where the footer would end at the viewport bottom.
+              // A grow step that overflows is REVERTED and the
+              // step is HALVED and retried — reverting outright
+              // left the factor one whole step short of the
+              // boundary (measured: 390 Lore stuck at f=1 with a
+              // 58px band because the +0.12 step overflowed).
+              // Halving converges to within a few px of the
+              // boundary instead.
+              let lastGood = f;
+              let stepCap = GROW_STEP_MAX;
+              for (let pass = 0; pass < 12; pass++) {
+                if (root.scrollHeight - window.innerHeight > 0) break;
+                const footerEl = document.querySelector("footer");
+                const panelEl = document.querySelector('[aria-live="polite"]');
+                const footerH = footerEl
+                  ? footerEl.getBoundingClientRect().height
+                  : 48;
+                const panelBottom = panelEl
+                  ? panelEl.getBoundingClientRect().bottom
+                  : window.innerHeight;
+                const slack = window.innerHeight - footerH - panelBottom;
+                if (slack <= FILL_MARGIN) break;
+                if (f >= CAP - 0.001) break;
+                const next = Math.min(
+                  CAP,
+                  f + Math.min(slack / GROWABLE, stepCap)
+                );
+                if (next <= f + 0.001) break;
+                f = next;
+                setF(f);
+                if (root.scrollHeight - window.innerHeight > 0) {
+                  f = lastGood;
+                  setF(f);
+                  stepCap /= 2;
+                  if (stepCap < 0.01) break;
+                  continue;
+                }
+                lastGood = f;
               }
               if (root.scrollHeight - window.innerHeight <= 0) lock();
               else unlock();
-              if (f >= 1) el.style.removeProperty("--ab-fit");
             };
             let resizeTimer: number | undefined;
             const onResize = () => {
@@ -316,6 +425,13 @@ export const AboutSection: React.FC = () => {
             };
             applyFit();
             window.addEventListener("resize", onResize);
+            // ROUND 36: the Chrome Android toolbar showing /
+            // hiding fires visualViewport resize, not window
+            // resize — listen to both, or a toolbar change
+            // leaves the old factor in place.
+            if (window.visualViewport) {
+              window.visualViewport.addEventListener("resize", onResize);
+            }
             const settleTimer = window.setTimeout(() => applyFit(true), 900);
             if (document.fonts?.ready) {
               document.fonts.ready.then(() => {
@@ -324,6 +440,9 @@ export const AboutSection: React.FC = () => {
             }
             return () => {
               window.removeEventListener("resize", onResize);
+              if (window.visualViewport) {
+                window.visualViewport.removeEventListener("resize", onResize);
+              }
               window.clearTimeout(resizeTimer);
               window.clearTimeout(settleTimer);
               el.style.removeProperty("--ab-fit");
@@ -334,8 +453,22 @@ export const AboutSection: React.FC = () => {
           {/* Equipment row: 48px slots · portrait · 48px slots.
               ROUND 35: slots tightened 56px → 48px and the column
               gap 12px → 8px; both are --ab-fit driven so the fit
-              hook can shrink them further on short viewports. */}
-          <div className="grid grid-cols-[48px_1fr_48px] gap-2 items-center">
+              hook can shrink them further on short viewports.
+              ROUND 36: the slot COLUMNS grow with --ab-fit too
+              (max(f, 1) — they never shrink below 48px, so the
+              labels never wrap at small factors), and the slot
+              labels + panel text grow with max(f, 1) as well:
+              text grows to fill, never shrinks below its base
+              size. The buttons themselves still use the raw
+              factor, so they shrink below 48px on short
+              viewports. */}
+          <div
+            className="grid gap-2 items-center"
+            style={{
+              gridTemplateColumns:
+                "calc(48px * max(var(--ab-fit, 1), 1)) 1fr calc(48px * max(var(--ab-fit, 1), 1))",
+            }}
+          >
             {/* Left slots — Role, Campus, GPA, Status */}
             <div
               className="flex flex-col"
@@ -351,7 +484,7 @@ export const AboutSection: React.FC = () => {
                     className="flex flex-col items-center"
                     style={{ gap: "calc(4px * var(--ab-fit, 1))" }}
                   >
-                    <span className="text-[10px] font-semibold tracking-wider uppercase text-[#B59E72] text-center leading-none">
+                    <span className="font-semibold tracking-wider uppercase text-[#B59E72] text-center leading-none" style={{ fontSize: "calc(10px * max(var(--ab-fit, 1), 1))" }}>
                       {slot.label}
                     </span>
                     <button
@@ -448,7 +581,7 @@ export const AboutSection: React.FC = () => {
                     className="flex flex-col items-center"
                     style={{ gap: "calc(4px * var(--ab-fit, 1))" }}
                   >
-                    <span className="text-[10px] font-semibold tracking-wider uppercase text-[#B59E72] text-center leading-none">
+                    <span className="font-semibold tracking-wider uppercase text-[#B59E72] text-center leading-none" style={{ fontSize: "calc(10px * max(var(--ab-fit, 1), 1))" }}>
                       {slot.label}
                     </span>
                     <button
@@ -492,20 +625,34 @@ export const AboutSection: React.FC = () => {
             }}
             aria-live="polite"
           >
-            <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono">
+            {/* ROUND 36: panel text grows with --ab-fit (max(f, 1)
+                — never below its base size) so the panel fills the
+                screen together with the portrait and slots. */}
+            <span
+              className="font-semibold text-[#B59E72] tracking-wider uppercase font-mono"
+              style={{ fontSize: "calc(12px * max(var(--ab-fit, 1), 1))" }}
+            >
               {selectedSlot ? selectedSlot.label : "Lore"}
             </span>
             {selectedSlot ? (
-              <p className="text-base text-[#F2EBDD] leading-snug mt-1">
+              <p
+                className="text-[#F2EBDD] leading-snug mt-1"
+                style={{ fontSize: "calc(16px * max(var(--ab-fit, 1), 1))" }}
+              >
                 {selectedSlot.value}
               </p>
             ) : null}
             <p
               className={
                 selectedSlot
-                  ? "text-sm text-[#CFC6B4] leading-relaxed mt-1"
-                  : "font-serif text-base text-[#EDE6D6] leading-relaxed mt-1"
+                  ? "text-[#CFC6B4] leading-relaxed mt-1"
+                  : "font-serif text-[#EDE6D6] leading-relaxed mt-1"
               }
+              style={{
+                fontSize: selectedSlot
+                  ? "calc(14px * max(var(--ab-fit, 1), 1))"
+                  : "calc(16px * max(var(--ab-fit, 1), 1))",
+              }}
             >
               {selectedSlot ? selectedSlot.desc : about.paragraph}
             </p>

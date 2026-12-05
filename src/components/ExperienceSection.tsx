@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Briefcase, Calendar, CheckCircle2, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { Briefcase, Calendar, CheckCircle2, ChevronRight, MapPin } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { ContourMark } from "./ContourMark";
 import { PageShell } from "./PageShell";
@@ -29,18 +29,11 @@ export const ExperienceSection: React.FC = () => {
     experiences.findIndex((e) => e.id === activeId)
   );
 
-  // Prev/next switcher (ROUND 35, item 8): same wrap-around step as
-  // the arrow keys, and moves focus to the newly selected tab so
-  // keyboard + screen-reader users land on the active role.
-  const goTo = (idx: number) => {
-    const next =
-      experiences[(idx + experiences.length) % experiences.length];
-    setActiveId(next.id);
-    tabRefs.current[next.id]?.focus();
-  };
-  const goPrev = () => goTo(activeIdx - 1);
-  const goNext = () => goTo(activeIdx + 1);
-
+  // ROUND 36b (5 Dec 2026): the ‹ › prev/next arrow buttons are
+  // GONE — the user asked for ONE control, and the numbered chips
+  // (01/02/03) are it. Keyboard users still move with the arrow
+  // keys on the tablist itself (onKeyDown below), which is standard
+  // tab behaviour, not a visible control.
   const onKeyDown = (e: React.KeyboardEvent, idx: number) => {
     const dir =
       e.key === "ArrowDown" || e.key === "ArrowRight"
@@ -87,12 +80,16 @@ export const ExperienceSection: React.FC = () => {
           {/* Quest log panel */}
           <div className="hud-frame reveal reveal--fade mt-5 bg-[#1c1712]/70 p-4 sm:p-4">
             {/* ROUND 35, item 8 — discoverability: the quest-log
-                header now carries the switcher affordances, so it is
-                obvious there are 3 roles. Hint label (lg+), a
-                "Role X of 3" counter, and prev/next buttons that
-                step through the roles with the same wrap-around as
-                the arrow keys. This reuses the existing divider row,
-                so it costs no extra vertical space. */}
+                header carries the "N / 3" counter next to the
+                QUEST LOG title, so it is obvious there are 3
+                roles. ROUND 36b (5 Dec 2026): the hint label and
+                the ‹ › prev/next buttons are GONE — the user
+                asked for ONE control (the numbered chips 01/02/03
+                below) and no instructional text ("terkesan catatan
+                ai banget"). The counter stays: it is a status
+                display, not an instruction. This reuses the
+                existing divider row, so it costs no extra
+                vertical space. */}
             <div className="mb-3 flex items-center gap-2.5">
               <span
                 aria-hidden="true"
@@ -103,9 +100,6 @@ export const ExperienceSection: React.FC = () => {
                 className="whitespace-nowrap font-display text-[13px] tracking-[0.32em] text-[#B59E72] max-sm:text-[12px] max-sm:tracking-[0.22em]"
               >
                 ✦ QUEST LOG ✦
-              </span>
-              <span className="hidden shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-[#CFC6B4]/85 lg:inline">
-                3 roles — tap to switch
               </span>
               <span
                 aria-hidden="true"
@@ -119,39 +113,17 @@ export const ExperienceSection: React.FC = () => {
                   Role {activeIdx + 1} of {experiences.length}
                 </span>
               </span>
-              <span className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous role"
-                  className="flex h-6 w-6 items-center justify-center rounded border border-[#B59E72]/40 text-[#E3D6BA] transition-colors hover:border-[#B59E72] hover:bg-[#B59E72]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B59E72]"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next role"
-                  className="flex h-6 w-6 items-center justify-center rounded border border-[#B59E72]/40 text-[#E3D6BA] transition-colors hover:border-[#B59E72] hover:bg-[#B59E72]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B59E72]"
-                >
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </span>
             </div>
 
             <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
-              {/* Quest list. ROUND 35, item 8: a mobile-only hint
-                  line above the chips ("3 roles — swipe & tap to
-                  switch") — mobile scrolls by design, so the extra
-                  line costs nothing there. */}
+              {/* Quest list. ROUND 36b (5 Dec 2026): no hint text
+                  here — the numbered chips (01/02/03) are the only
+                  switcher and speak for themselves. */}
               <div className="min-w-0">
-                <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#CFC6B4]/90 lg:hidden">
-                  3 roles — swipe &amp; tap to switch
-                </p>
                 <div
                   role="tablist"
                   aria-label="Experience"
-                  className="flex flex-row gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-2.5 lg:overflow-visible lg:pb-0"
+                  className="flex flex-row gap-2 lg:flex-col lg:gap-2.5 lg:overflow-visible lg:pb-0"
                 >
                 {experiences.map((exp, idx) => {
                   const selected = exp.id === active.id;
@@ -169,12 +141,28 @@ export const ExperienceSection: React.FC = () => {
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setActiveId(exp.id)}
                       onKeyDown={(e) => onKeyDown(e, idx)}
-                      className={`relative flex w-auto shrink-0 gap-3 rounded-full border px-4 py-2 text-left transition-colors max-lg:min-h-[44px] lg:w-full lg:rounded-md lg:p-2.5 ${
+                      className={`relative flex w-auto shrink-0 gap-3 rounded-full border px-4 py-2 text-left transition-colors max-lg:min-h-[44px] max-lg:flex-1 max-lg:justify-center max-lg:px-2 lg:w-full lg:rounded-md lg:p-2.5 ${
                         selected
                           ? "border-[#B59E72] bg-[#B59E72]/12"
                           : "border-white/25 bg-black/20 hover:border-[#B59E72]/60 hover:bg-[#B59E72]/5"
                       }`}
                     >
+                      {/* ROUND 36 (5 Dec 2026): the swipeable chip
+                          row is GONE. It was overflow-x-auto with
+                          full role names, and it desynced: pressing
+                          ‹ › changed the detail + counter, but the
+                          row never scrolled the newly active chip
+                          into view (user's screenshot: counter
+                          3 / 3, Perumda detail, chip row still
+                          showing 01). The row is now STATIC — 3
+                          compact numbered chips, all visible at
+                          once, no horizontal scrolling — driven by
+                          the same single activeId state as the
+                          counter and the detail, so they cannot
+                          disagree. The number is the whole chip on
+                          mobile: the role name already heads the
+                          detail below, and the desktop list (lg+)
+                          is untouched. */}
                       {selected && (
                         <span
                           aria-hidden="true"
@@ -190,18 +178,18 @@ export const ExperienceSection: React.FC = () => {
                       >
                         <Briefcase className="h-4 w-4" />
                       </span>
-                      {/* ROUND 35, item 8: numbering on the chips
-                          (mobile) — the number sits before the role
-                          name so each chip reads as one of three. */}
+                      {/* ROUND 36: on mobile the number IS the chip
+                          (role name hidden below) — larger + bolder
+                          so the three numbers read as the switcher. */}
                       <span
                         aria-hidden="true"
-                        className={`shrink-0 self-center font-mono text-[11px] tracking-[0.08em] lg:hidden ${
-                          selected ? "text-[#E3D6BA]" : "text-[#B59E72]"
+                        className={`shrink-0 self-center font-mono tracking-[0.08em] lg:hidden ${
+                          selected ? "text-[#E3D6BA] text-sm font-semibold" : "text-[#B59E72] text-[13px]"
                         }`}
                       >
                         0{idx + 1}
                       </span>
-                      <span className="min-w-0 flex-1">
+                      <span className="min-w-0 flex-1 max-lg:hidden">
                         <span className="block text-[13.5px] font-semibold leading-snug text-[#F2EBDD] max-lg:whitespace-nowrap">
                           {exp.role}
                         </span>
@@ -233,12 +221,6 @@ export const ExperienceSection: React.FC = () => {
                           <ChevronRight className="h-4 w-4 text-[#B59E72]" />
                         )}
                       </span>
-                      {!selected && (
-                        <ChevronRight
-                          aria-hidden="true"
-                          className="h-4 w-4 shrink-0 self-center text-[#B59E72]/80 lg:hidden"
-                        />
-                      )}
                     </button>
                   );
                 })}
