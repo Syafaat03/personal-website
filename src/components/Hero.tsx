@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   BrainCircuit,
   Briefcase,
@@ -96,6 +96,157 @@ export const Hero: React.FC<HeroProps> = ({
 
   const dragTilt = dragging ? clamp(drag.x * 0.08, -6, 6) : 0;
 
+  // ROUND 35 (5 Dec 2026) — MOBILE HOME FIT HOOK + SCROLL LOCK.
+  // Same spirit as the Projects fit logic (ProjectsSection rounds
+  // 33–34), adapted to the mobile home: the bottom block is
+  // mt-auto inside a 100svh column, so the page only overflows on
+  // very short viewports or late font growth — but a transient few
+  // px (page-enter translate, font swap) could still let a
+  // wheel/trackpad nudge the page. The hook measures real overflow
+  // and lowers --hero-fit (button heights + gaps + the menu's top
+  // margin only — text sizes NEVER shrink), the lock effect below
+  // then hides documentElement overflow only while Home is mounted
+  // AND the viewport is < lg AND the page actually fits. If the
+  // page genuinely does not fit, the lock is NOT applied (and is
+  // released), so content stays reachable by scrolling instead of
+  // being clipped with no recourse. Hero mounts only on Home
+  // (App.tsx renders it under page === "home"), so unmounting
+  // restores overflow. Only documentElement is touched, never
+  // body, so this cannot clobber the Projects mobile overlay's
+  // body lock. Declared BEFORE the lock effect on purpose, so
+  // the lock's fit check reads the ADAPTED page height.
+  // FLOOR 0.8: buttons stay >= 38px tall. Reducible spacing is
+  // 340px (6 x 48px buttons + 5 x 8px gaps + 12px menu margin),
+  // so the floor can absorb ~68px of overflow — far more than
+  // any real phone needs (the block is ~466px tall after the
+  // round-35b footer clearance; overflow only starts below a
+  // ~466px viewport).
+  const HERO_FIT_FLOOR = 0.8;
+  const HERO_FIT_MAX_PASSES = 3;
+  const HERO_FIT_REDUCIBLE_PX = 340;
+  const [heroFit, setHeroFit] = useState(1);
+  const heroFitRef = useRef(1);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    let cancelled = false;
+    const timers: number[] = [];
+    let resizeTimer: number | undefined;
+    let resizeSettleTimer: number | undefined;
+
+    const overflowPx = () =>
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const setFactor = (f: number) => {
+      const next = Math.min(1, Math.max(HERO_FIT_FLOOR, f));
+      heroFitRef.current = next;
+      setHeroFit(next);
+    };
+    const afterPaint = (fn: () => void) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!cancelled) fn();
+        });
+      });
+    };
+    // Wait for the reset render to COMMIT before measuring:
+    // setFactor(1) only schedules a React render, so measure
+    // only once the <div> exposes the committed factor as
+    // data-hero-fit (bounded — 10 frames, then measure anyway).
+    const waitForFactorCommit = (
+      target: number,
+      framesLeft: number,
+      fn: () => void
+    ) => {
+      if (cancelled) return;
+      const el = document.querySelector("#hero .lg\\:hidden");
+      const committed = el
+        ? parseFloat(el.getAttribute("data-hero-fit") || "1")
+        : 1;
+      if (Math.abs(committed - target) < 0.001 || framesLeft <= 0) {
+        fn();
+        return;
+      }
+      requestAnimationFrame(() =>
+        waitForFactorCommit(target, framesLeft - 1, fn)
+      );
+    };
+    const runPasses = (pass: number) => {
+      if (cancelled || !mq.matches) return;
+      const over = overflowPx();
+      if (over <= 0 || pass >= HERO_FIT_MAX_PASSES) return;
+      setFactor(
+        heroFitRef.current - over / HERO_FIT_REDUCIBLE_PX
+      );
+      afterPaint(() => runPasses(pass + 1));
+    };
+    const refitFromOne = () => {
+      if (cancelled || !mq.matches) return;
+      heroFitRef.current = 1;
+      setHeroFit(1);
+      waitForFactorCommit(1, 10, () => runPasses(0));
+    };
+
+    if (!mq.matches) return;
+    refitFromOne();
+    // Settle re-check: a factor measured before webfonts land
+    // is corrected once they arrive.
+    timers.push(window.setTimeout(() => refitFromOne(), 900));
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) refitFromOne();
+      });
+    }
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      window.clearTimeout(resizeSettleTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!cancelled) refitFromOne();
+        resizeSettleTimer = window.setTimeout(() => {
+          if (!cancelled) refitFromOne();
+        }, 900);
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelled = true;
+      timers.forEach((t) => window.clearTimeout(t));
+      window.clearTimeout(resizeTimer);
+      window.clearTimeout(resizeSettleTimer);
+      window.removeEventListener("resize", onResize);
+    };
+    // Mount-only: the resize listener + settle timers cover
+    // later changes; re-running on heroFit would loop.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ROUND 35 (5 Dec 2026) — MOBILE HOME SCROLL LOCK (round-33
+  // pattern). While Home is mounted AND the viewport is < lg AND
+  // the page fits one screen, documentElement overflow is hidden,
+  // so wheel, touch, keyboard and programmatic scrolls all stay
+  // at scrollY 0. Depends on heroFit, so every time the fit hook
+  // settles on a new factor this re-runs and the fit check reads
+  // the ADAPTED page. Cleanup restores the previous value.
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const prev = document.documentElement.style.overflow;
+    const apply = () => {
+      if (!mq.matches) {
+        document.documentElement.style.overflow = prev;
+        return;
+      }
+      const fits =
+        document.documentElement.scrollHeight <= window.innerHeight;
+      document.documentElement.style.overflow = fits ? "hidden" : prev;
+    };
+    apply();
+    const onResize = () => apply();
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      document.documentElement.style.overflow = prev;
+    };
+  }, [heroFit]);
+
   return (
     <section
       id="hero"
@@ -120,7 +271,11 @@ export const Hero: React.FC<HeroProps> = ({
           "READY · PROFILE · MISSION" line are gone; the fixed
           mobile arc bar (GameMenu) is gone too, so the buttons
           live here in normal flow at the bottom (mt-auto). */}
-      <div className="lg:hidden relative z-10 min-h-[100svh] flex flex-col">
+      <div
+        className="lg:hidden relative z-10 min-h-[100svh] flex flex-col"
+        data-hero-fit={heroFit}
+        style={{ "--hero-fit": heroFit } as React.CSSProperties}
+      >
         {/* Character photo, draggable. Full-bleed: absolute inset-0,
             so no strip of background art shows above him.
             ROUND 28 (fix 3): the photo sits on the RIGHT — the
@@ -165,24 +320,56 @@ export const Hero: React.FC<HeroProps> = ({
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black/85 via-black/50 to-transparent" />
 
         {/* Player card, top-right below the fixed header (reference
-            image 2): small round photo, name, role, GPA — thin gold
+            image 2): small round photo, name, roles, GPA — thin gold
             frame, dark translucent glass. Replaces the old floating
-            GPA / AI Engineer / S.Kom chips. */}
+            GPA / AI Engineer / S.Kom chips.
+            ROUND 35 (5 Dec 2026): ALL THREE roles, as the desktop
+            hero already shows ("AI Engineer · Data Analyst · IT
+            Support") — the old card said only "AI Engineer". The
+            roles wrap to two lines at 10px so the card keeps its
+            width (the name stays the widest line).
+            ROUND PHOTO (same round): the 48px circle showed the
+            whole body with a ~8px face lost in empty space above
+            his hair. The circle is now 56px and the photo inside
+            is cropped to his face.
+            ROUND 35b (5 Dec 2026): STILL sunk — the round-35
+            scale(1.9) only made the face ~36% of the circle wide.
+            Measured the face in the 1792x2390 studio photo
+            (visual grounding): x 765–1109px (344 wide, centre
+            52.3%), y 774–1214px (440 tall, centre 41.6%). The
+            img is object-cover in the 56px square, so the
+            rendered image is 56 x 74.7px and scale(s) shows a
+            1792/s px square window centred on transform-origin.
+            scale(3.6) shows a 498px window: face width 344/498
+            ≈ 69% of the circle, face height 440/498 ≈ 88% with
+            hair and chin inside (~6% margins). Origin 52.3%
+            44.8% centres the window on the face centre (element
+            y = 994/32 − 5.98 = 25.1px given object-position 32%
+            shifts the image up 5.98px). The scale lives on the
+            img inside an overflow-hidden round wrapper so the
+            enlarged photo cannot spill over the name text. */}
         <div className="absolute right-4 top-[84px] z-10 flex items-center gap-3 rounded-xl border border-[#B59E72]/60 bg-black/55 px-3 py-2 backdrop-blur-sm">
-          <img
-            src="/images/syafaat_photo.jpg"
-            alt=""
-            width={96}
-            height={96}
-            draggable={false}
-            className="h-12 w-12 shrink-0 rounded-full object-cover object-top ring-2 ring-[#B59E72]/70"
-          />
+          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-[#B59E72]/70">
+            <img
+              src="/images/syafaat_photo.jpg"
+              alt=""
+              width={96}
+              height={96}
+              draggable={false}
+              className="h-full w-full object-cover"
+              style={{
+                objectPosition: "50% 32%",
+                transform: "scale(3.6)",
+                transformOrigin: "52.3% 44.8%",
+              }}
+            />
+          </div>
           <div className="min-w-0">
             <p className="truncate text-[13px] font-display font-semibold leading-tight text-white">
               {hero.fullName}
             </p>
-            <p className="text-[11px] leading-tight text-[#CFC6B4] mt-0.5">
-              AI Engineer
+            <p className="text-[10px] leading-[1.4] text-[#CFC6B4] mt-0.5">
+              AI Engineer · Data Analyst · IT Support
             </p>
             <p className="text-[11px] font-sans font-semibold tabular-nums leading-tight text-[#B59E72] mt-0.5">
               GPA 3.81
@@ -197,8 +384,16 @@ export const Hero: React.FC<HeroProps> = ({
             CV lives on the Contact page. ROUND 28 (fix 3): the
             name block shares the buttons' 68% / 260px column so
             its first line can never reach the face on the right. */}
-        <div className="relative z-10 mt-auto px-5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-          <p className="w-[68%] max-w-[260px] font-display text-2xl font-semibold leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+        <div className="relative z-10 mt-auto px-5 pb-[calc(3rem+env(safe-area-inset-bottom))]">
+          {/* ROUND 35b (5 Dec 2026): bottom padding 1rem → 3rem.
+              The site-wide footer is absolute at bottom 20px on
+              Home, ~10px tall, so its top sits at H−30 — but the
+              menu buttons used to end at H−16 (pb 1rem), so the
+              credit text crossed the Contact button's lower edge.
+              Buttons now end at H−48, leaving an 18px clear gap
+              above the footer. The extra 32px is absorbed by the
+              fit hook on short viewports (it shrinks button
+              heights/gaps, never text). */}          <p className="w-[68%] max-w-[260px] font-display text-2xl font-semibold leading-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
             {hero.fullName}
           </p>
           <p className="mt-1 text-xs font-semibold tracking-[0.2em] uppercase text-[#B59E72] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
@@ -210,8 +405,12 @@ export const Hero: React.FC<HeroProps> = ({
               diamond (◆) at the right end like the game reference.
               6 × 48px + gaps still fits one screen without scroll
               (see the round-27 note above); the 48px height is the
-              shrink-before-scroll step the user asked for. */}
-          <nav aria-label="Section menu" className="mt-3 flex flex-col items-start gap-2">
+              shrink-before-scroll step the user asked for.
+              ROUND 35 (5 Dec 2026): heights/gaps/margin scale with
+              --hero-fit (see the fit hook above) so a short
+              viewport shrinks spacing instead of scrolling; text
+              sizes never change. */}
+          <nav aria-label="Section menu" className="mt-[calc(12px*var(--hero-fit,1))] flex flex-col items-start gap-[calc(8px*var(--hero-fit,1))]">
             {MOBILE_MENU.map((item) => {
               const Icon = item.icon;
               return (
@@ -219,7 +418,7 @@ export const Hero: React.FC<HeroProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => onNavigate(item.id)}
-                  className="flex h-12 min-h-[48px] w-[68%] max-w-[260px] items-center gap-3 rounded-lg border border-[#B59E72]/50 bg-black/75 px-3 text-left transition-colors active:border-[#B59E72] active:bg-[#B59E72]/15 active:shadow-[0_0_18px_rgba(181,158,114,0.35)]"
+                  className="flex h-[calc(48px*var(--hero-fit,1))] min-h-[calc(48px*var(--hero-fit,1))] w-[68%] max-w-[260px] items-center gap-3 rounded-lg border border-[#B59E72]/50 bg-black/75 px-3 text-left transition-colors active:border-[#B59E72] active:bg-[#B59E72]/15 active:shadow-[0_0_18px_rgba(181,158,114,0.35)]"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#B59E72]/60 bg-black/40">
                     <Icon className="h-5 w-5 text-[#B59E72]" aria-hidden="true" />

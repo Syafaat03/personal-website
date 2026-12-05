@@ -247,6 +247,14 @@ export const SkillsInventoryPanel: React.FC = () => {
   const { skills } = portfolioData;
   const [activeCat, setActiveCat] = useState(0);
   const active = skills[activeCat];
+  /* ROUND 35 (5 Dec 2026 · mobile lock): the 13/14-skill
+     categories get SHORTER slots below sm (aspect-[5/4] instead
+     of square) so four rows + panel chrome fit 390x844 — and
+     360x740 — with no scrolling. Smaller categories keep square
+     slots; the icon / gap / padding trims below apply to every
+     category. Every size change in this file is max-sm: (below
+     640px) — the lg+ desktop layout is untouched. */
+  const compactSlots = active.skills.length >= 13;
   /* Selected skill for the FIXED INFO PANEL (round 18) — default is
      the first skill of the active category, so the panel is never
      empty; resets to 0 whenever the tab switches. Updated on hover,
@@ -301,7 +309,7 @@ export const SkillsInventoryPanel: React.FC = () => {
             restores the one-row desktop layout.
             Theme: the new game-UI theme (brown-black + gold,
             serif titles, sans body); compass + GameMenu untouched. */}
-        <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-3.5 py-3.5 sm:px-4">
+        <div className="reveal relative rounded-lg border border-[#B59E72]/50 bg-[#221b13]/90 px-3.5 py-3.5 max-sm:py-2 sm:px-4">
           {/* Ornamental corners */}
           <span aria-hidden="true" className="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2 border-[#B59E72] rounded-tl-lg" />
           <span aria-hidden="true" className="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2 border-[#B59E72] rounded-tr-lg" />
@@ -310,7 +318,7 @@ export const SkillsInventoryPanel: React.FC = () => {
 
           {/* Panel header — the screen label, like the reference
               strip's "✦ INVENTORY ✦" divider */}
-          <div className="flex items-center gap-3 mb-3.5" aria-hidden="true">
+          <div className="flex items-center gap-3 mb-3.5 max-sm:mb-2.5" aria-hidden="true">
             <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/60" />
             <span className="font-display text-[11px] sm:text-[13px] font-bold tracking-[0.3em] text-[#B59E72] whitespace-nowrap">
               ✦&nbsp; INVENTORY &nbsp;✦
@@ -320,7 +328,7 @@ export const SkillsInventoryPanel: React.FC = () => {
 
           {/* Category tabs — one per skill category (inventory tabs) */}
           <div
-            className="flex flex-nowrap overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-2 mb-3.5 lg:flex-wrap lg:overflow-visible"
+            className="flex flex-nowrap overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-2 mb-3.5 max-sm:mb-2.5 lg:flex-wrap lg:overflow-visible"
             role="tablist"
             aria-label="Skill categories"
           >
@@ -339,7 +347,7 @@ export const SkillsInventoryPanel: React.FC = () => {
                     setActiveCat(idx);
                     setSelectedIdx(0);
                   }}
-                  className={`min-h-[44px] lg:min-h-[40px] shrink-0 px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
+                  className={`min-h-[44px] max-sm:min-h-[38px] lg:min-h-[40px] shrink-0 px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
                     isActive
                       ? "bg-[#B59E72] text-[#1a1510] border border-[#B59E72]"
                       : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5 hover:border-[#B59E72]/60"
@@ -377,7 +385,7 @@ export const SkillsInventoryPanel: React.FC = () => {
               tier colour) + skill name below (max 2 lines). Border
               colour = rarity tier by skill type. */}
           <div
-            className="grid gap-2.5 justify-start grid-cols-[repeat(4,minmax(0,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))]"
+            className="grid gap-2.5 max-sm:gap-2 justify-start grid-cols-[repeat(4,minmax(0,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(120px,1fr))]"
           >
             {active.skills.map((skill, skillIdx) => {
               const rarity = tierFor(skill, skillIdx);
@@ -396,7 +404,7 @@ export const SkillsInventoryPanel: React.FC = () => {
                   onMouseEnter={() => setSelectedIdx(skillIdx)}
                   onFocus={() => setSelectedIdx(skillIdx)}
                   onClick={() => setSelectedIdx(skillIdx)}
-                  className={`relative aspect-square w-full min-w-0 sm:w-[120px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 px-1 sm:px-2 py-[7px] cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
+                  className={`relative aspect-square ${compactSlots ? "max-sm:aspect-[5/4]" : ""} w-full min-w-0 sm:w-[120px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 max-sm:gap-1 px-1 sm:px-2 py-[7px] max-sm:py-1 cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
                     isSelected
                       ? "shadow-[0_0_18px_rgba(181,158,114,0.45)] -translate-y-0.5"
                       : ""
@@ -414,7 +422,7 @@ export const SkillsInventoryPanel: React.FC = () => {
                       lucide icon (tier colour). No letter glyphs. */}
                   <Icon
                     aria-hidden="true"
-                    className={`w-5 h-5 lg:w-6 lg:h-6 ${style.glyph}`}
+                    className={`w-5 h-5 max-sm:w-4 max-sm:h-4 lg:w-6 lg:h-6 ${style.glyph}`}
                   />
 
                   {/* ROUND 28 (fix 5): at 360px the slots are ~65px
@@ -450,7 +458,7 @@ export const SkillsInventoryPanel: React.FC = () => {
           <div
             id="skill-info"
             aria-live="polite"
-            className={`mt-3.5 rounded-md border-2 ${selectedStyle.border} ${selectedStyle.bg} px-3.5 py-2.5 flex items-center gap-3`}
+            className={`mt-3.5 max-sm:mt-2.5 rounded-md border-2 ${selectedStyle.border} ${selectedStyle.bg} px-3.5 py-2.5 max-sm:py-2 flex items-center gap-3`}
           >
             <SelectedIcon
               aria-hidden="true"
@@ -477,7 +485,7 @@ export const SkillsInventoryPanel: React.FC = () => {
               never "order in the list"). ROUND 28 (fix 5): shortened
               to one short line — the flagship name list and the
               trailing clause made it wrap to four lines at 360px. */}
-          <p className="text-[10px] font-sans text-[#CFC6B4]/80 text-center mt-3.5">
+          <p className="text-[10px] font-sans text-[#CFC6B4]/80 text-center mt-3.5 max-sm:mt-1.5">
             <span className="text-[#E8C97A] font-semibold">Gold</span> = Flagship
             {" · "}
             <span className="text-[#A78BFA] font-semibold">Purple</span> = Core
@@ -497,7 +505,7 @@ export const SkillsInventoryPanel: React.FC = () => {
    The panel is also rendered inside the combined Credentials page
    (#/credentials) as its Skills tab. */
 export const SkillsSection: React.FC = () => (
-  <section id="skills" className="pt-[88px] md:pt-[96px] pb-6">
+  <section id="skills" className="pt-[88px] md:pt-[96px] pb-6 max-sm:pb-2">
     {/* ROUND 21 (4 Dec 2026 · user: one shared PageShell for ALL
         pages — the 1026px left-aligned column left ±570px empty
         on the right of a 1920 screen): the page renders inside
@@ -510,7 +518,7 @@ export const SkillsSection: React.FC = () => (
           intro). ROUND 15 adds the ornamental title divider
           above it (shared game-UI element: hairline — ✦ —
           hairline). */}
-      <div className="mb-4">
+      <div className="mb-4 max-sm:mb-3">
         <div className="reveal reveal--slide">
           {/* Ornamental title divider */}
           <div className="flex items-center gap-3 max-w-2xl" aria-hidden="true">
@@ -519,12 +527,12 @@ export const SkillsSection: React.FC = () => (
             <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B59E72]/70 to-[#B59E72]/70" />
           </div>
 
-          <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3">
+          <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono inline-flex items-center gap-2 mt-3 max-sm:mt-2">
             <ContourMark className="w-5 h-5" />
             Expertise
           </span>
 
-          <h2 className="text-[27px] sm:text-[32px] font-semibold text-[#F2EBDD] tracking-tight mt-2">
+          <h2 className="text-[27px] max-sm:text-[24px] sm:text-[32px] font-semibold text-[#F2EBDD] tracking-tight mt-2">
             Skills &amp; Competencies
           </h2>
         </div>

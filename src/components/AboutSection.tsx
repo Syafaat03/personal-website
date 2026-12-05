@@ -71,32 +71,89 @@ export const AboutSection: React.FC = () => {
 
   /* ROUND 27 — mobile equipment slots. Values are verbatim from
      the stat rows above / portfolioData; the four tech slots all
-     carry the same "Flagship" detail. Default selected = Role. */
+     carry the same "Flagship" detail.
+     ROUND 35 (5 Dec 2026 · item 5) — per-slot descriptions: each
+     slot now carries its own `desc`, written ONLY from verified
+     facts (thesis results, graduation facts). NO slot is
+     pre-selected: selectedSlotId starts null and the info panel
+     shows the "Lore" default (about.paragraph verbatim) until
+     the user taps a slot. The old `sub` field is gone — the GPA
+     slot's detail is now its `desc`. */
   type EquipmentSlot = {
     id: string;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
     value: string;
-    sub?: string;
+    desc: string;
   };
 
   const leftSlots: EquipmentSlot[] = [
-    { id: "role", label: "Role", icon: User, value: hero.role },
-    { id: "campus", label: "Campus", icon: GraduationCap, value: "Universitas Sriwijaya (UNSRI)" },
-    { id: "gpa", label: "GPA", icon: Award, value: "3.81", sub: "Graduated with a GPA of 3.81" },
-    { id: "status", label: "Status", icon: CheckCircle2, value: "Open for opportunities" },
+    {
+      id: "role",
+      label: "Role",
+      icon: User,
+      value: hero.role,
+      desc: "AI & Computer Vision graduate in Computer Systems — builds practical solutions across AI, computer vision, data, and computer systems.",
+    },
+    {
+      id: "campus",
+      label: "Campus",
+      icon: GraduationCap,
+      value: "Universitas Sriwijaya (UNSRI)",
+      desc: "Computer Systems (S.Kom) at Universitas Sriwijaya — started August 2022, graduated 21 May 2026 with a GPA of 3.81, predicate Very Satisfactory.",
+    },
+    {
+      id: "gpa",
+      label: "GPA",
+      icon: Award,
+      value: "3.81",
+      desc: "Graduated 21 May 2026 from Universitas Sriwijaya with a GPA of 3.81.",
+    },
+    {
+      id: "status",
+      label: "Status",
+      icon: CheckCircle2,
+      value: "Open for opportunities",
+      desc: "Available immediately for AI Engineer, Data Analyst, or IT Support roles.",
+    },
   ];
 
   const rightSlots: EquipmentSlot[] = [
-    { id: "python", label: "Python", icon: PythonLogo, value: "AI & Computer Vision · Flagship" },
-    { id: "pytorch", label: "PyTorch", icon: PyTorchLogo, value: "AI & Computer Vision · Flagship" },
-    { id: "yolo", label: "YOLOv11", icon: Crosshair, value: "AI & Computer Vision · Flagship" },
-    { id: "sam2", label: "SAM 2", icon: MousePointerClick, value: "AI & Computer Vision · Flagship" },
+    {
+      id: "python",
+      label: "Python",
+      icon: PythonLogo,
+      value: "AI & Computer Vision · Flagship",
+      desc: "The working language across the thesis (cervical lesion segmentation with YOLO + SAM 2), the poultry CNN/ResNet50 classifier, the hospital readmission model, and the Tirta Musi forecasting work.",
+    },
+    {
+      id: "pytorch",
+      label: "PyTorch",
+      icon: PyTorchLogo,
+      value: "AI & Computer Vision · Flagship",
+      desc: "Trains the thesis two-stage pipeline — YOLOv11-seg for region proposal, fine-tuned SAM 2 / SAM 3 for boundary refinement — and the poultry disease CNN/ResNet50 classifier.",
+    },
+    {
+      id: "yolo",
+      label: "YOLOv11",
+      icon: Crosshair,
+      value: "AI & Computer Vision · Flagship",
+      desc: "YOLOv11-seg proposes the regions in the cervical lesion thesis — best lesion IoU 0.4959, Dice 0.6630 with contour-based prompting.",
+    },
+    {
+      id: "sam2",
+      label: "SAM 2",
+      icon: MousePointerClick,
+      value: "AI & Computer Vision · Flagship",
+      desc: "SAM 2 refines lesion boundaries in the thesis, fine-tuned (not zero-shot) with contour prompts — best lesion IoU 0.4959, Dice 0.6630; SAM 3 was also evaluated and scored lower (lesion IoU 0.4591).",
+    },
   ];
 
   const allSlots = [...leftSlots, ...rightSlots];
-  const [selectedSlotId, setSelectedSlotId] = useState("role");
-  const selectedSlot = allSlots.find((slot) => slot.id === selectedSlotId) ?? leftSlots[0];
+  const [selectedSlotId, setSelectedSlotId] = useState<string | null>(null);
+  const selectedSlot = selectedSlotId
+    ? allSlots.find((slot) => slot.id === selectedSlotId) ?? null
+    : null;
 
   /* ROUND 30 — desktop tabs for About's OWN content. Same tab
      semantics as the Credentials page: roving tabindex, Arrow
@@ -183,24 +240,117 @@ export const AboutSection: React.FC = () => {
 
         {/* ROUND 27 — Mobile equipment screen (below lg only).
             Portrait in the centre, 4 tappable slots on each
-            side, info panel below the row, then the bio as
-            plain text. The portrait markup is the same studio
-            photo, 4:5 window, edge-fade mask and scale(1.26)
-            crop as the desktop card below. Tap drives the
-            info panel — no hover-only behaviour.
+            side, info panel below the row. The portrait markup
+            is the same studio photo, 4:5 window, edge-fade mask
+            and scale(1.26) crop as the desktop card below. Tap
+            drives the info panel — no hover-only behaviour.
             ROUND 30: untouched except the "Kampus" slot label,
-            which is now "Campus" (English labels, task c). */}
-        <div className="lg:hidden">
-          {/* Equipment row: 56px slots · portrait · 56px slots */}
-          <div className="grid grid-cols-[56px_1fr_56px] gap-2 items-center">
+            which is now "Campus" (English labels, task c).
+            ROUND 35 (5 Dec 2026 · items 4–5): (a) the info panel
+            is now the description area — no slot pre-selected,
+            default shows "Lore" + about.paragraph VERBATIM, and
+            tapping a slot shows its label + value + its own
+            `desc`; the standalone bio paragraph below the panel
+            is REMOVED (it would duplicate the default lore).
+            (b) The page is fit-LOCKED on mobile: the ref
+            callback below measures documentElement.scrollHeight
+            vs innerHeight and, same spirit as the Projects fit
+            hook (round 34), shrinks the --ab-fit variable
+            (slot buttons / gaps / portrait cap / panel padding
+            only — TEXT NEVER SHRINKS) until the page fits, then
+            locks documentElement + body overflow. If even the
+            0.7 floor cannot fit a viewport, the lock stays OFF
+            and the page scrolls, so content stays reachable.
+            The logic lives in this ref callback (not a
+            useEffect) because round 35 may only change the
+            mobile block: React 19 re-invokes an inline ref
+            callback on every commit, so slot taps re-fit, and
+            the returned cleanup restores overflow + removes
+            the listener on detach/unmount. All passes run
+            synchronously (style write + scrollHeight read
+            forces layout), so there is no flash between the
+            factor-1 measure and the adapted layout; the 900ms
+            settle re-check + document.fonts.ready re-fit from
+            factor 1 in case webfonts change line wrapping. */}
+        <div
+          className="lg:hidden"
+          ref={(el) => {
+            if (!el) return;
+            const root = document.documentElement;
+            const body = document.body;
+            const FLOOR = 0.7;
+            const REDUCIBLE = 260;
+            const lock = () => {
+              root.style.overflow = "hidden";
+              body.style.overflow = "hidden";
+            };
+            const unlock = () => {
+              root.style.overflow = "";
+              body.style.overflow = "";
+            };
+            const applyFit = (fromOne = false) => {
+              if (window.innerWidth >= 1024) {
+                el.style.removeProperty("--ab-fit");
+                unlock();
+                return;
+              }
+              if (fromOne) el.style.removeProperty("--ab-fit");
+              unlock();
+              let f = 1;
+              for (let pass = 0; pass < 4; pass++) {
+                const overflow = root.scrollHeight - window.innerHeight;
+                if (overflow <= 0) break;
+                const next = Math.max(FLOOR, f - overflow / REDUCIBLE);
+                if (next >= f) break;
+                f = next;
+                el.style.setProperty("--ab-fit", String(f));
+              }
+              if (root.scrollHeight - window.innerHeight <= 0) lock();
+              else unlock();
+              if (f >= 1) el.style.removeProperty("--ab-fit");
+            };
+            let resizeTimer: number | undefined;
+            const onResize = () => {
+              window.clearTimeout(resizeTimer);
+              resizeTimer = window.setTimeout(() => applyFit(), 150);
+            };
+            applyFit();
+            window.addEventListener("resize", onResize);
+            const settleTimer = window.setTimeout(() => applyFit(true), 900);
+            if (document.fonts?.ready) {
+              document.fonts.ready.then(() => {
+                if (el.isConnected) applyFit(true);
+              });
+            }
+            return () => {
+              window.removeEventListener("resize", onResize);
+              window.clearTimeout(resizeTimer);
+              window.clearTimeout(settleTimer);
+              el.style.removeProperty("--ab-fit");
+              unlock();
+            };
+          }}
+        >
+          {/* Equipment row: 48px slots · portrait · 48px slots.
+              ROUND 35: slots tightened 56px → 48px and the column
+              gap 12px → 8px; both are --ab-fit driven so the fit
+              hook can shrink them further on short viewports. */}
+          <div className="grid grid-cols-[48px_1fr_48px] gap-2 items-center">
             {/* Left slots — Role, Campus, GPA, Status */}
-            <div className="flex flex-col gap-3">
+            <div
+              className="flex flex-col"
+              style={{ gap: "calc(8px * var(--ab-fit, 1))" }}
+            >
               {leftSlots.map((slot) => {
                 const SlotIcon = slot.icon;
                 const isSelected = selectedSlotId === slot.id;
 
                 return (
-                  <div key={slot.id} className="flex flex-col items-center gap-1">
+                  <div
+                    key={slot.id}
+                    className="flex flex-col items-center"
+                    style={{ gap: "calc(4px * var(--ab-fit, 1))" }}
+                  >
                     <span className="text-[10px] font-semibold tracking-wider uppercase text-[#B59E72] text-center leading-none">
                       {slot.label}
                     </span>
@@ -209,13 +359,17 @@ export const AboutSection: React.FC = () => {
                       onClick={() => setSelectedSlotId(slot.id)}
                       aria-pressed={isSelected}
                       aria-label={slot.label}
-                      className={`w-14 h-14 rounded-lg border flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
+                      style={{
+                        width: "calc(48px * var(--ab-fit, 1))",
+                        height: "calc(48px * var(--ab-fit, 1))",
+                      }}
+                      className={`rounded-lg border flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
                         isSelected
                           ? "border-[#B59E72] bg-[#B59E72]/25 text-[#F2EBDD]"
                           : "border-[#B59E72]/40 bg-[#1c1712] text-[#B59E72]"
                       }`}
                     >
-                      <SlotIcon className="w-6 h-6" aria-hidden="true" />
+                      <SlotIcon className="w-5 h-5" aria-hidden="true" />
                     </button>
                   </div>
                 );
@@ -232,8 +386,17 @@ export const AboutSection: React.FC = () => {
                 ray, so the hair, face, sash and medal stay fully
                 opaque), and the inner darkening layers are gone
                 on mobile — only the warm grade stays. Desktop
-                portrait below is untouched. */}
-            <div className="w-full max-w-[400px] mx-auto">
+                portrait below is untouched.
+                ROUND 35: max-width capped at 210px (was 400px —
+                the grid column is only ~222px at 390px wide, so
+                the cap barely changes the look) and --ab-fit
+                driven, so the fit hook can shrink the portrait
+                on short viewports instead of letting it push
+                the panel off-screen. */}
+            <div
+              className="w-full mx-auto"
+              style={{ maxWidth: "calc(210px * var(--ab-fit, 1))" }}
+            >
               <div
                 className="photo-card relative w-full overflow-hidden"
                 style={{
@@ -270,14 +433,21 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Right slots — Python, PyTorch, YOLOv11, SAM 2 (labels use the short YOLOv11 form so the 56px slot label stays on one line; the full YOLOv11-seg name lives in Skills/Projects) */}
-            <div className="flex flex-col gap-3">
+            {/* Right slots — Python, PyTorch, YOLOv11, SAM 2 (labels use the short YOLOv11 form so the 48px slot label stays on one line; the full YOLOv11-seg name lives in Skills/Projects) */}
+            <div
+              className="flex flex-col"
+              style={{ gap: "calc(8px * var(--ab-fit, 1))" }}
+            >
               {rightSlots.map((slot) => {
                 const SlotIcon = slot.icon;
                 const isSelected = selectedSlotId === slot.id;
 
                 return (
-                  <div key={slot.id} className="flex flex-col items-center gap-1">
+                  <div
+                    key={slot.id}
+                    className="flex flex-col items-center"
+                    style={{ gap: "calc(4px * var(--ab-fit, 1))" }}
+                  >
                     <span className="text-[10px] font-semibold tracking-wider uppercase text-[#B59E72] text-center leading-none">
                       {slot.label}
                     </span>
@@ -286,13 +456,17 @@ export const AboutSection: React.FC = () => {
                       onClick={() => setSelectedSlotId(slot.id)}
                       aria-pressed={isSelected}
                       aria-label={slot.label}
-                      className={`w-14 h-14 rounded-lg border flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
+                      style={{
+                        width: "calc(48px * var(--ab-fit, 1))",
+                        height: "calc(48px * var(--ab-fit, 1))",
+                      }}
+                      className={`rounded-lg border flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
                         isSelected
                           ? "border-[#B59E72] bg-[#B59E72]/25 text-[#F2EBDD]"
                           : "border-[#B59E72]/40 bg-[#1c1712] text-[#B59E72]"
                       }`}
                     >
-                      <SlotIcon className="w-6 h-6" aria-hidden="true" />
+                      <SlotIcon className="w-5 h-5" aria-hidden="true" />
                     </button>
                   </div>
                 );
@@ -300,27 +474,42 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Info panel — fills with the tapped slot's detail.
-              No reveal class: its content updates on tap and
-              must not depend on a scroll animation. */}
-          <div className="hud-frame hud-panel px-5 py-4 mt-4" aria-live="polite">
+          {/* Info panel — the description area. ROUND 35: no slot
+              is pre-selected, so the default shows label "Lore"
+              + about.paragraph VERBATIM (same serif styling the
+              old standalone bio had); tapping a slot shows its
+              label + value + its own description. The standalone
+              bio paragraph below the panel is gone — it would
+              duplicate the default lore. No reveal class: its
+              content updates on tap and must not depend on a
+              scroll animation. */}
+          <div
+            className="hud-frame hud-panel px-4"
+            style={{
+              marginTop: "calc(12px * var(--ab-fit, 1))",
+              paddingTop: "calc(12px * var(--ab-fit, 1))",
+              paddingBottom: "calc(12px * var(--ab-fit, 1))",
+            }}
+            aria-live="polite"
+          >
             <span className="text-xs font-semibold text-[#B59E72] tracking-wider uppercase font-mono">
-              {selectedSlot.label}
+              {selectedSlot ? selectedSlot.label : "Lore"}
             </span>
-            <p className="text-base text-[#F2EBDD] leading-snug mt-1">
-              {selectedSlot.value}
-            </p>
-            {selectedSlot.sub ? (
-              <p className="text-sm text-[#CFC6B4] leading-relaxed mt-1">
-                {selectedSlot.sub}
+            {selectedSlot ? (
+              <p className="text-base text-[#F2EBDD] leading-snug mt-1">
+                {selectedSlot.value}
               </p>
             ) : null}
+            <p
+              className={
+                selectedSlot
+                  ? "text-sm text-[#CFC6B4] leading-relaxed mt-1"
+                  : "font-serif text-base text-[#EDE6D6] leading-relaxed mt-1"
+              }
+            >
+              {selectedSlot ? selectedSlot.desc : about.paragraph}
+            </p>
           </div>
-
-          {/* Bio — plain text, no panel box around it. */}
-          <p className="font-serif text-base text-[#EDE6D6] leading-relaxed mt-5">
-            {about.paragraph}
-          </p>
         </div>
 
         {/* ROUND 30 — Character Select with tabs. Desktop only:

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Briefcase, Calendar, CheckCircle2, MapPin } from "lucide-react";
+import { Briefcase, Calendar, CheckCircle2, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
 import { ContourMark } from "./ContourMark";
 import { PageShell } from "./PageShell";
@@ -24,6 +24,22 @@ export const ExperienceSection: React.FC = () => {
   const [activeId, setActiveId] = useState(experiences[0].id);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const active = experiences.find((e) => e.id === activeId) ?? experiences[0];
+  const activeIdx = Math.max(
+    0,
+    experiences.findIndex((e) => e.id === activeId)
+  );
+
+  // Prev/next switcher (ROUND 35, item 8): same wrap-around step as
+  // the arrow keys, and moves focus to the newly selected tab so
+  // keyboard + screen-reader users land on the active role.
+  const goTo = (idx: number) => {
+    const next =
+      experiences[(idx + experiences.length) % experiences.length];
+    setActiveId(next.id);
+    tabRefs.current[next.id]?.focus();
+  };
+  const goPrev = () => goTo(activeIdx - 1);
+  const goNext = () => goTo(activeIdx + 1);
 
   const onKeyDown = (e: React.KeyboardEvent, idx: number) => {
     const dir =
@@ -70,21 +86,73 @@ export const ExperienceSection: React.FC = () => {
 
           {/* Quest log panel */}
           <div className="hud-frame reveal reveal--fade mt-5 bg-[#1c1712]/70 p-4 sm:p-4">
-            <div className="mb-3.5 flex items-center gap-4" aria-hidden="true">
-              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/40" />
-              <span className="font-display text-[13px] tracking-[0.32em] text-[#B59E72]">
+            {/* ROUND 35, item 8 — discoverability: the quest-log
+                header now carries the switcher affordances, so it is
+                obvious there are 3 roles. Hint label (lg+), a
+                "Role X of 3" counter, and prev/next buttons that
+                step through the roles with the same wrap-around as
+                the arrow keys. This reuses the existing divider row,
+                so it costs no extra vertical space. */}
+            <div className="mb-3 flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="h-px min-w-[12px] flex-1 bg-gradient-to-r from-transparent to-[#B59E72]/40"
+              />
+              <span
+                aria-hidden="true"
+                className="whitespace-nowrap font-display text-[13px] tracking-[0.32em] text-[#B59E72] max-sm:text-[12px] max-sm:tracking-[0.22em]"
+              >
                 ✦ QUEST LOG ✦
               </span>
-              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#B59E72]/40" />
+              <span className="hidden shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-[#CFC6B4]/85 lg:inline">
+                3 roles — tap to switch
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-px min-w-[12px] flex-1 bg-gradient-to-l from-transparent to-[#B59E72]/40"
+              />
+              <span className="shrink-0 whitespace-nowrap font-mono text-[11px] tracking-[0.08em] text-[#E3D6BA]">
+                <span className="sm:hidden">
+                  {activeIdx + 1} / {experiences.length}
+                </span>
+                <span className="hidden sm:inline">
+                  Role {activeIdx + 1} of {experiences.length}
+                </span>
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Previous role"
+                  className="flex h-6 w-6 items-center justify-center rounded border border-[#B59E72]/40 text-[#E3D6BA] transition-colors hover:border-[#B59E72] hover:bg-[#B59E72]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B59E72]"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Next role"
+                  className="flex h-6 w-6 items-center justify-center rounded border border-[#B59E72]/40 text-[#E3D6BA] transition-colors hover:border-[#B59E72] hover:bg-[#B59E72]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#B59E72]"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </span>
             </div>
 
             <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
-              {/* Quest list */}
-              <div
-                role="tablist"
-                aria-label="Experience"
-                className="flex flex-row gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-2.5 lg:overflow-visible lg:pb-0"
-              >
+              {/* Quest list. ROUND 35, item 8: a mobile-only hint
+                  line above the chips ("3 roles — swipe & tap to
+                  switch") — mobile scrolls by design, so the extra
+                  line costs nothing there. */}
+              <div className="min-w-0">
+                <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#CFC6B4]/90 lg:hidden">
+                  3 roles — swipe &amp; tap to switch
+                </p>
+                <div
+                  role="tablist"
+                  aria-label="Experience"
+                  className="flex flex-row gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-2.5 lg:overflow-visible lg:pb-0"
+                >
                 {experiences.map((exp, idx) => {
                   const selected = exp.id === active.id;
                   return (
@@ -104,7 +172,7 @@ export const ExperienceSection: React.FC = () => {
                       className={`relative flex w-auto shrink-0 gap-3 rounded-full border px-4 py-2 text-left transition-colors max-lg:min-h-[44px] lg:w-full lg:rounded-md lg:p-2.5 ${
                         selected
                           ? "border-[#B59E72] bg-[#B59E72]/12"
-                          : "border-white/10 bg-black/10 hover:border-[#B59E72]/50"
+                          : "border-white/25 bg-black/20 hover:border-[#B59E72]/60 hover:bg-[#B59E72]/5"
                       }`}
                     >
                       {selected && (
@@ -122,6 +190,17 @@ export const ExperienceSection: React.FC = () => {
                       >
                         <Briefcase className="h-4 w-4" />
                       </span>
+                      {/* ROUND 35, item 8: numbering on the chips
+                          (mobile) — the number sits before the role
+                          name so each chip reads as one of three. */}
+                      <span
+                        aria-hidden="true"
+                        className={`shrink-0 self-center font-mono text-[11px] tracking-[0.08em] lg:hidden ${
+                          selected ? "text-[#E3D6BA]" : "text-[#B59E72]"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[13.5px] font-semibold leading-snug text-[#F2EBDD] max-lg:whitespace-nowrap">
                           {exp.role}
@@ -133,9 +212,37 @@ export const ExperienceSection: React.FC = () => {
                           {exp.period}
                         </span>
                       </span>
+                      {/* ROUND 35, item 8: desktop numbering +
+                          chevron — the number marks the role's place
+                          in the set of 3, and the chevron on inactive
+                          items marks them as tappable, not static
+                          cards. The selected item has the gold bar
+                          already, so it shows the number only. */}
+                      <span
+                        aria-hidden="true"
+                        className="hidden shrink-0 flex-col items-end justify-between self-stretch py-0.5 lg:flex"
+                      >
+                        <span
+                          className={`font-mono text-[11px] tracking-[0.08em] ${
+                            selected ? "text-[#E3D6BA]" : "text-[#B59E72]/75"
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        {!selected && (
+                          <ChevronRight className="h-4 w-4 text-[#B59E72]" />
+                        )}
+                      </span>
+                      {!selected && (
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="h-4 w-4 shrink-0 self-center text-[#B59E72]/80 lg:hidden"
+                        />
+                      )}
                     </button>
                   );
                 })}
+                </div>
               </div>
 
               {/* Quest detail. ROUND 28 (fix 6): on mobile the

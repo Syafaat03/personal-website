@@ -698,6 +698,22 @@ about: {
     },
 
     {
+      id: "pub-1",
+      type: "publication",
+
+      title: "ARS 2025, Author & Presenter",
+
+      issuer: "Annual Research Seminar",
+
+      periodOrYear: "2025",
+
+      detail:
+        "Presented academic research on Computer Vision / AI system architecture and performance evaluation.",
+
+      badge: "Publication",
+    },
+
+    {
       id: "cert-1",
       type: "certification",
 
@@ -825,21 +841,6 @@ about: {
       badge: "Training",
     },
 
-    {
-      id: "pub-1",
-      type: "publication",
-
-      title: "ARS 2025, Author & Presenter",
-
-      issuer: "Annual Research Seminar",
-
-      periodOrYear: "2025",
-
-      detail:
-        "Presented academic research on Computer Vision / AI system architecture and performance evaluation.",
-
-      badge: "Publication",
-    },
   ] as EducationCertificationItem[],
 
   contact: {
