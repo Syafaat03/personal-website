@@ -476,7 +476,7 @@ export const Hero: React.FC<HeroProps> = ({
           RIGHT: standalone portrait photo card, taller than the
           centre text column, with the 4 selling stats in a small
           glass card overlapping its bottom-left corner.
-          Stats are factual counts only: 8 featured projects, 3
+          Stats are factual counts only: 9 featured projects, 3
           experience roles, 10 credentials, GPA 3.81 (told by the
           user 3 Dec 2026). The thesis IoU 0.4959 / Dice 0.6630
           metrics live on the Projects page. No invented numbers.
@@ -553,7 +553,7 @@ export const Hero: React.FC<HeroProps> = ({
               breathing room on the right and it never reads as a
               long horizontal strip), slightly taller than the
               centre text column and prominent, not aligned with
-              it. The 4 selling stats (GPA 3.81, Projects 8,
+              it. The 4 selling stats (GPA 3.81, Projects 9,
               Experience Roles 3, Credentials 10) live in a small
               glass card CENTRED on the photo's bottom edge,
               straddling it (32px below the edge, equal margins
@@ -713,7 +713,7 @@ export const Hero: React.FC<HeroProps> = ({
                     <span className="whitespace-nowrap text-[10px] font-medium leading-none tracking-wide text-[#CFC6B4]">GPA</span>
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">
-                    <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">8</span>
+                    <span className="font-stat tabular-nums text-2xl font-semibold leading-none text-[#F2EBDD]">9</span>
                     <span className="whitespace-nowrap text-[10px] font-medium leading-none tracking-wide text-[#CFC6B4]">Projects</span>
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">

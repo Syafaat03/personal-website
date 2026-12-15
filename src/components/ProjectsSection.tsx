@@ -7,6 +7,7 @@ import {
   ChartLine,
   Cpu,
   Crosshair,
+  Database,
   ExternalLink,
   Network,
   Wrench,
@@ -246,6 +247,7 @@ const TYPE_ICONS: Record<ProjectDetail["type"], TypeIcon> = {
   web_app: AppWindow,
   ml_classification: Brain,
   networking: Network,
+  data_analysis: Database,
 };
 
 /* The thesis project — the legendary frame is keyed on this id,
@@ -368,7 +370,7 @@ const ProjectDetailView: React.FC<{
         className="mt-8 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#B59E72]/20 bg-[#B59E72]/10 px-4 py-2 text-sm font-medium text-[#B59E72] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] lg:mt-[calc(clamp(12px,2.7vh,24px)*var(--pj-fit,1))]"
       >
         <ExternalLink className="h-4 w-4" aria-hidden="true" />
-        Visit Web App
+        {project.link.includes("github.com") ? "View GitHub Repo" : "Visit Web App"}
       </a>
     )}
   </div>
@@ -871,10 +873,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             Selected Engineering Work
           </h2>
           <p className="mt-3 max-w-[60ch] font-sans text-[15px] leading-relaxed text-[#CFC6B4] lg:mt-2 lg:max-w-[90ch] lg:text-sm">
-            Applied technical research and engineering projects specializing in
-            biomedical computer vision, statistical time-series forecasting,
-            healthcare &amp; applied machine learning, embedded IoT systems,
-            and browser-based tools for land surveying.
+            Applied technical research and engineering projects across
+            biomedical computer vision, forecasting, healthcare ML, IoT
+            systems, SQL data analysis, and land-surveying tools.
           </p>
         </div>
 
@@ -907,7 +908,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </div>
           ) : (
             /* ============ STAGE 1 — World Map list ============ */
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[calc(clamp(4px,0.9vh,8px)*var(--pj-fit,1))] xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[calc(clamp(4px,0.9vh,8px)*var(--pj-fit,1))] xl:grid-cols-5">
               {featuredProjects.map((project) => {
                 const isLegendary = project.id === LEGENDARY_ID;
                 const TypeIcon = TYPE_ICONS[project.type];
@@ -953,7 +954,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       )}
                     </span>
 
-                    <span className="text-[15px] font-semibold leading-snug text-[#F2EBDD] lg:text-sm">
+                    <span className="text-[15px] font-semibold leading-snug text-[#F2EBDD] lg:text-sm lg:leading-tight">
                       {project.title}
                     </span>
                     <span className="flex-1 text-xs leading-relaxed text-[#CFC6B4] lg:leading-snug">

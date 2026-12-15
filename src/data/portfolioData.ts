@@ -22,7 +22,8 @@ export interface ProjectDetail {
     | "networking"
     | "iot_embedded"
     | "web_app"
-    | "ml_classification";
+    | "ml_classification"
+    | "data_analysis";
 }
 
 export interface ExperienceItem {
@@ -419,9 +420,60 @@ about: {
       link: "https://tirta-musi-forecast-api.onrender.com",
     },
 
+
+    {
+      id: "land-parcel-sql",
+      number: "07",
+
+      title: "Land-Parcel Progress SQL Analysis",
+
+      subtitle: "SQLite × Synthetic Dataset, 13 Analysis Queries",
+
+      badge: "Data & SQL",
+
+      summary:
+        "A SQL mini project modelling land-parcel digitisation progress on a synthetic dataset of 24 villages and 3,675 parcels, built to practise operational reporting queries without using office data.",
+
+      problem:
+        "Progress trackers need to show more than a single completion percentage: which areas are lagging, where work is stuck between digitisation and plotting, how workload is distributed, and whether the underlying data contains anomalies.",
+
+      approach:
+        "Modelled the digitisation workflow in SQLite with kecamatan, village, and parcel tables, keeping digitised and plotted counts as separate reconciled metrics. Wrote 13 queries using aggregation, JOINs, CASE status logic with exception states, CTEs, window functions, trend analysis, and data-quality checks for zero targets, totals above target, and inconsistent dates.",
+
+      technologies: [
+        "SQL",
+        "SQLite",
+        "CTE",
+        "Window Functions",
+        "Data Quality Checks",
+        "Python",
+      ],
+
+      result:
+        "On the synthetic dataset, overall plotted progress was 61.6%, with 562 parcels digitised but not yet plotted. The analysis identified plotting, not digitisation, as the bottleneck and one sub-district lagging at 48.6% with the longest estimated completion time.",
+
+      keyMetrics: [
+        {
+          label: "SQL Queries",
+          value: "13",
+        },
+        {
+          label: "Synthetic Parcels",
+          value: "3,675",
+        },
+        {
+          label: "Villages",
+          value: "24",
+        },
+      ],
+
+      type: "data_analysis",
+      link: "https://github.com/Syafaat03/analisis-progres-digitasi-sql",
+    },
+
     {
       id: "project-05",
-      number: "07",
+      number: "08",
 
       title:
         "Classification of Cervical Precancer Lesion Images Using LAB Color Features and CatBoost Classifier (Biomedical Imaging Project)",
@@ -473,7 +525,7 @@ about: {
 
     {
       id: "project-04",
-      number: "08",
+      number: "09",
 
       title: "TaskToDo: Student Task Management App",
 
@@ -550,6 +602,7 @@ about: {
         "ARIMA",
         "Holt-Winters",
         "Data Analysis",
+        "SQL (SQLite)",
         "Time Series Forecasting",
         "Scikit-learn",
         "Pandas",
