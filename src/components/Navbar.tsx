@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={portfolioData.hero.actions.github}
               target="_blank"
               rel="noreferrer"
-              aria-label="GitHub" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#F2EBDD] transition-all text-xs flex items-center justify-center"
+              aria-label="GitHub" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#F2EBDD] transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 text-xs flex items-center justify-center"
               title="GitHub"
               id="nav-github-link"
             >
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={portfolioData.hero.actions.linkedin}
               target="_blank"
               rel="noreferrer"
-              aria-label="LinkedIn" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#B59E72] transition-all text-xs flex items-center justify-center"
+              aria-label="LinkedIn" className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#B59E72] transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 text-xs flex items-center justify-center"
               title="LinkedIn"
               id="nav-linkedin-link"
             >
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-pressed={motionPaused}
               aria-label={motionPaused ? "Resume motion" : "Pause motion"}
               title={motionPaused ? "Resume motion" : "Pause motion"}
-              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#F2EBDD] transition-all text-xs flex items-center justify-center cursor-pointer"
+              className="min-h-[44px] min-w-[44px] p-2.5 rounded-xl bg-[#16120c]/80 text-[#CFC6B4] hover:text-[#F2EBDD] transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 text-xs flex items-center justify-center cursor-pointer"
               id="nav-motion-btn"
             >
               {motionPaused ? (

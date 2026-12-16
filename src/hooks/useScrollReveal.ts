@@ -22,8 +22,14 @@ export function useScrollReveal(dep?: unknown) {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add("is-visible");
-            io.unobserve(entry.target);
+            const el = entry.target as HTMLElement;
+            el.classList.add("is-visible");
+            io.unobserve(el);
+            // Release the GPU layer once the reveal settles, so
+            // will-change does not hold memory for the page lifetime.
+            const release = () => { el.style.willChange = "auto"; };
+            el.addEventListener("transitionend", release, { once: true });
+            window.setTimeout(release, 700);
           }
         });
       },

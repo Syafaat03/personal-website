@@ -350,7 +350,7 @@ export const SkillsInventoryPanel: React.FC = () => {
                     setActiveCat(idx);
                     setSelectedIdx(0);
                   }}
-                  className={`min-h-[44px] max-sm:min-h-[38px] lg:min-h-[40px] shrink-0 px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 ${
+                  className={`min-h-[44px] max-sm:min-h-[38px] lg:min-h-[40px] shrink-0 px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 inline-flex items-center gap-2 ${
                     isActive
                       ? "bg-[#B59E72] text-[#1a1510] border border-[#B59E72]"
                       : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5 hover:border-[#B59E72]/60"
@@ -407,7 +407,7 @@ export const SkillsInventoryPanel: React.FC = () => {
                   onMouseEnter={() => setSelectedIdx(skillIdx)}
                   onFocus={() => setSelectedIdx(skillIdx)}
                   onClick={() => setSelectedIdx(skillIdx)}
-                  className={`relative aspect-square ${compactSlots ? "max-sm:aspect-[5/4]" : ""} w-full min-w-0 sm:w-[120px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 max-sm:gap-1 px-1 sm:px-2 py-[7px] max-sm:py-1 cursor-pointer transition-all hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
+                  className={`relative aspect-square ${compactSlots ? "max-sm:aspect-[5/4]" : ""} w-full min-w-0 sm:w-[120px] rounded-md border-2 ${style.border} ${style.bg} flex flex-col items-center justify-center gap-1.5 max-sm:gap-1 px-1 sm:px-2 py-[7px] max-sm:py-1 cursor-pointer transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] ${
                     isSelected
                       ? "shadow-[0_0_18px_rgba(181,158,114,0.45)] -translate-y-0.5"
                       : ""

@@ -757,7 +757,7 @@ export const AboutSection: React.FC = () => {
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveTab(tab.id)}
                     onKeyDown={(e) => onTabKeyDown(e, idx)}
-                    className={`min-h-[40px] px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-all inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
+                    className={`min-h-[40px] px-3 py-2 rounded-md font-display text-[11px] font-bold tracking-[0.12em] cursor-pointer transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] ${
                       isActive
                         ? "bg-[#B59E72] text-[#1a1510] border border-[#B59E72]"
                         : "bg-transparent border border-[#5c4928] text-[#F2EBDD] hover:bg-white/5 hover:border-[#B59E72]/60"
@@ -861,7 +861,7 @@ export const AboutSection: React.FC = () => {
                     return (
                       <div
                         key={pillar.title}
-                        className="rounded-xl border border-white/10 bg-[#1c1712] px-4 py-3.5 flex items-start gap-3 hover:border-white/20 transition-all"
+                        className="rounded-xl border border-white/10 bg-[#1c1712] px-4 py-3.5 flex items-start gap-3 hover:border-white/20 transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200"
                       >
                         <div className="p-1.5 rounded-full bg-[#B59E72]/15 text-[#B59E72] shrink-0 mt-0.5">
                           <Icon className="w-4 h-4" aria-hidden="true" />

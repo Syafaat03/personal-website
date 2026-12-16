@@ -257,7 +257,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Curriculum Vitae"
-        className="relative w-full max-w-4xl max-h-[92vh] bg-[#1c1712] border border-white/10 rounded-xl shadow-2xl flex flex-col my-auto overflow-hidden"
+        className="modal-enter relative w-full max-w-4xl max-h-[92vh] bg-[#1c1712] border border-white/10 rounded-xl shadow-2xl flex flex-col my-auto overflow-hidden"
       >
 
         {/* =====================================================
@@ -282,7 +282,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               type="button"
               onClick={handleDownloadPdf}
               disabled={isGenerating}
-              className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#B59E72] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-[#111111] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+              className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#B59E72] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed text-[#111111] font-semibold text-xs flex items-center gap-1.5 transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 cursor-pointer shadow-sm"
             >
               {isGenerating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />

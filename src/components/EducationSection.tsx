@@ -70,7 +70,7 @@ export const EducationBoxes: React.FC<{ types?: string[] }> = ({
         return (
           <div
             key={item.id}
-            className="reveal flex flex-col rounded-xl border border-white/10 bg-[#1c1712] p-3 hover:border-white/20 transition-all"
+            className="reveal flex flex-col rounded-xl border border-white/10 bg-[#1c1712] p-3 hover:border-white/20 transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200"
             style={{ "--reveal-delay": `${idx * 40}ms` } as React.CSSProperties}
           >
             <div className="flex items-center justify-between mb-2">

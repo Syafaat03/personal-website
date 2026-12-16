@@ -280,7 +280,7 @@ const ProjectDetailView: React.FC<{
     <button
       type="button"
       onClick={onBack}
-      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[#B59E72]/60 bg-[#B59E72]/12 px-4 py-2.5 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-[#E3D6BA] transition-all hover:border-[#B59E72] hover:bg-[#B59E72]/20 hover:text-[#F2EBDD] hover:shadow-[0_0_18px_rgba(181,158,114,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1712]"
+      className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-[#B59E72]/60 bg-[#B59E72]/12 px-4 py-2.5 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-[#E3D6BA] transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 hover:border-[#B59E72] hover:bg-[#B59E72]/20 hover:text-[#F2EBDD] hover:shadow-[0_0_18px_rgba(181,158,114,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1c1712]"
     >
       <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
       Back to projects
@@ -922,7 +922,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     aria-expanded={selectedId === project.id}
                     aria-controls={detailAriaId}
                     onClick={() => handleCardClick(project.id)}
-                    className={`group flex min-h-[44px] cursor-pointer flex-col gap-3 rounded-lg border bg-[#1c1712] p-5 text-left transition-all hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] lg:gap-[calc(clamp(4px,0.9vh,8px)*var(--pj-fit,1))] lg:p-[calc(clamp(8px,1.34vh,12px)*var(--pj-fit,1))] ${
+                    className={`group flex min-h-[44px] cursor-pointer flex-col gap-3 rounded-lg border bg-[#1c1712] p-5 text-left transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(181,158,114,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B59E72] focus-visible:shadow-[0_0_18px_rgba(181,158,114,0.45)] lg:gap-[calc(clamp(4px,0.9vh,8px)*var(--pj-fit,1))] lg:p-[calc(clamp(8px,1.34vh,12px)*var(--pj-fit,1))] ${
                       isLegendary
                         ? "border-2 border-[#D4AF6A] bg-[#D4AF6A]/[0.08]"
                         : "border-white/10 hover:border-[#B59E72]/60"

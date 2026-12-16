@@ -238,7 +238,7 @@ html {
 /* Hero entrance (above the fold, runs on load, staggered via --hero-delay) */
 .hero-anim {
   opacity: 0;
-  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: var(--hero-delay, 0ms);
 }
 
@@ -253,6 +253,7 @@ html {
    portrait stands upright like an archive portrait. */
 .hero-photo {
   transform: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hero-photo:hover {
   transform: rotate(0deg) translateY(-4px) scale(1.015);
@@ -267,7 +268,7 @@ html {
 .reveal {
   opacity: 0;
   transform: translateY(28px) rotate(var(--tilt, 0deg));
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -308,13 +309,13 @@ html {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .page-view {
-  animation: page-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .page-view.page-leaving {
   animation: none;
   opacity: 0;
   transform: translateY(-10px) scale(0.995);
-  transition: opacity 0.32s ease, transform 0.32s ease;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .motion-paused .page-view,
 .motion-paused .page-view.page-leaving {
@@ -437,7 +438,7 @@ html {
   pointer-events: none;
   background: linear-gradient(105deg, transparent 42%, rgba(255, 240, 212, 0.16) 50%, transparent 58%);
   transform: translateX(-130%);
-  transition: transform 0.9s ease;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .photo-card:hover .photo-glint {
   transform: translateX(130%);
@@ -488,7 +489,7 @@ html {
   to { transform: rotate(360deg); }
 }
 .game-tap-spin {
-  animation: game-tap-spin 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: game-tap-spin 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .motion-paused .game-tap-spin {
   animation: none;
@@ -516,7 +517,7 @@ html {
 
 /* Hover lift for cards (revealed or not) */
 .card-lift {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.3s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease;
 }
 .reveal.is-visible.card-lift:hover {
   transform: translateY(calc(var(--offset, 0px) - 6px)) rotate(var(--tilt, 0deg));
@@ -528,7 +529,7 @@ html {
 
 /* Project card artwork zooms gently on card hover */
 .project-visual {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .group:hover .project-visual {
   transform: scale(1.08) rotate(-1deg);
@@ -536,14 +537,15 @@ html {
 
 /* Buttons: lift + grow slightly on hover, press down on click */
 .btn-lift {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
 }
 .btn-lift:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 12px 24px -10px rgba(17, 17, 17, 0.35);
 }
 .btn-lift:active {
-  transform: translateY(0) scale(0.99);
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.12s;
 }
 
 /* Nav links: orange underline slides in from the left */
@@ -560,7 +562,7 @@ html {
   background: #f08a2e;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nav-link:hover::after {
   transform: scaleX(1);
@@ -569,6 +571,15 @@ html {
 /* Skill badges: pale yellow-green highlight on hover (template Services row) */
 .skill-badge:hover {
   background: rgba(181, 158, 114, 0.25);
+}
+
+/* Resume modal entrance: fade + slight scale from centre */
+@keyframes modal-enter {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+.modal-enter {
+  animation: modal-enter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -604,6 +615,9 @@ html {
   }
   .photo-glint {
     display: none !important;
+  }
+  .modal-enter {
+    animation: none !important;
   }
   .page-view,
   .page-view.page-leaving {

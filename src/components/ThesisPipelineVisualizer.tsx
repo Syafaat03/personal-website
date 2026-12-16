@@ -157,7 +157,7 @@ export const ThesisPipelineVisualizer: React.FC<
         {onClose && (
           <button
             onClick={onClose}
-            className="self-end md:self-center px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[#CFC6B4] hover:text-[#F2EBDD] border border-white/20 text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer"
+            className="self-end md:self-center px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[#CFC6B4] hover:text-[#F2EBDD] border border-white/20 text-xs font-medium flex items-center gap-1.5 transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
             <span>Hide Visualizer</span>
@@ -174,7 +174,7 @@ export const ThesisPipelineVisualizer: React.FC<
             <button
               key={step.id}
               onClick={() => setActiveStep(index)}
-              className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-2 relative ${
+              className={`p-3 rounded-xl border text-left transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 cursor-pointer flex flex-col justify-between gap-2 relative ${
                 isActive
                   ? "bg-black/15 border-white/20 text-[#B59E72] shadow-md shadow-black/10"
                   : "bg-[#1c1712]/90 border-white/10 text-[#CFC6B4] hover:border-white/20 hover:text-[#F2EBDD]"
@@ -380,7 +380,7 @@ export const ThesisPipelineVisualizer: React.FC<
 
               <button
                 onClick={() => setActiveStep(1)}
-                className="w-full py-2.5 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#111111] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#111111] font-semibold text-xs flex items-center justify-center gap-2 transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 cursor-pointer"
               >
                 <span>Proceed to Step 2: Prompt Generation</span>
                 <ChevronRight className="w-4 h-4" />
@@ -399,7 +399,7 @@ export const ThesisPipelineVisualizer: React.FC<
               <button
                 key={stg.id}
                 onClick={() => setPromptSubStage(idx)}
-                className={`p-2.5 rounded-lg border text-left transition-all cursor-pointer ${
+                className={`p-2.5 rounded-lg border text-left transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 cursor-pointer ${
                   promptSubStage === idx
                     ? "bg-black/15 border-white/20 text-[#B59E72] shadow-md shadow-black/10"
                     : "bg-[#1c1712] border-white/10 text-[#CFC6B4] hover:border-white/20 hover:text-[#F2EBDD]"
@@ -806,7 +806,7 @@ export const ThesisPipelineVisualizer: React.FC<
 
               <button
                 onClick={() => setActiveStep(2)}
-                className="w-full py-2.5 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#111111] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#111111] font-semibold text-xs flex items-center justify-center gap-2 transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 cursor-pointer"
               >
                 <span>Proceed to Step 3: SAM 2 / SAM 3</span>
                 <ChevronRight className="w-4 h-4" />
@@ -906,7 +906,7 @@ export const ThesisPipelineVisualizer: React.FC<
           <div className="flex justify-end pt-2">
             <button
               onClick={() => setActiveStep(3)}
-              className="px-5 py-2.5 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#111111] font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#B59E72] hover:brightness-110 text-[#111111] font-semibold text-xs flex items-center gap-2 transition-[transform,opacity,box-shadow,border-color,background-color,color,filter] duration-200 cursor-pointer"
             >
               <span>Proceed to Step 4: Metrics Evaluation</span>
               <ChevronRight className="w-4 h-4" />

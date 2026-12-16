@@ -123,14 +123,14 @@ export default function App() {
         window.location.hash = pageHash(target);
         return;
       }
-      // The leave transition plays first (~320ms), then the hash swaps the page.
+      // The leave transition plays first (~200ms), then the hash swaps the page.
       setPhase("leaving");
       if (navTimer.current !== null) {
         window.clearTimeout(navTimer.current);
       }
       navTimer.current = window.setTimeout(() => {
         window.location.hash = pageHash(target);
-      }, 340);
+      }, 220);
     },
     [motionPaused]
   );
